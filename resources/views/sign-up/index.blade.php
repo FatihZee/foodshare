@@ -162,6 +162,12 @@
         </div>
         {{-- /Repeat Password --}}
 
+        <div class="form-group">
+          <label for="">Pilih role</label>
+          <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Your password"
+            required>
+        </div>
+
         <div class="form-check">
           <input id="terms" type="checkbox" required>
           <label for="terms">I accept the <a href="#">Terms and Conditions</a></label>
