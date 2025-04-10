@@ -145,10 +145,12 @@
           <span class="error">{{ $message }}</span>
         @enderror
       </div>
+      
       <div class="form-group">
+        <label for="remember">Remember me</label> 
         <input type="checkbox" id="remember" name="remember">
-        <label for="remember">Remember me</label>
       </div>
+
       <button type="submit" class="button">Sign in</button>
     </form>
     <a href="#" class="link">Forgot password?</a>
