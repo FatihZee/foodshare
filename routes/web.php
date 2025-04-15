@@ -22,3 +22,54 @@ Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// === Route Fitur Claim ===
+require __DIR__.'/modules/claim.php';
