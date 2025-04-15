@@ -23,4 +23,9 @@ Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
 
+// landing page
+Route::post('/', [AuthController::class, 'landingPage'])->name('landing');
+Route::get('/landing', [AuthController::class, 'landingPage'])->name('landing');
+
+
 
