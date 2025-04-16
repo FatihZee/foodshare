@@ -3,12 +3,16 @@
 use App\Http\Controllers\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DonasiController;
+use App\Http\Controllers\KategoriDonasiController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-
+Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
+Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
+Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
 
 // Login
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
@@ -23,53 +27,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
 
+//kategori donasi 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// === Route Fitur Claim ===
-require __DIR__.'/modules/claim.php';
+Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
+Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
+// Menambahkan route untuk menampilkan daftar kategori donasi
+Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
