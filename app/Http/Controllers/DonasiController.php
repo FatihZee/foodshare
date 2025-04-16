@@ -42,6 +42,7 @@ class DonasiController extends Controller
             'food_name' => 'required',
             'quantity' => 'required|integer',
             'location' => 'required',
+            'maps' => 'required',
             'expiration' => 'required|date',
             'category_id' => 'required|integer',
         ]);

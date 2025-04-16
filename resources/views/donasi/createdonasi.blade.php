@@ -253,7 +253,7 @@
                                         <div class="form-group">
                                             <label for="donor_name">Nama Donatur</label>
                                             <input type="text" class="form-control form-control-user" id="donor_name", name="donor_name"
-                                                placeholder="Nama Organisasi/Kantin/Pribadi">
+                                                placeholder="Nama Organisasi/Kantin/Pribadi" required>
                                         </div>
                                         <div class="form-group">
                                             <label for="category_id">Kategori Makanan</label>
@@ -270,22 +270,27 @@
                                         <div class="form-group">
                                             <label for="makanan">Nama Makanan</label>
                                             <input type="text" class="form-control form-control-user" id="food_name", name="food_name"
-                                                placeholder="Nama Makanan">
+                                                placeholder="Nama Makanan" required>
                                         </div>
                                         <div class="form-group">
                                             <label for="quantity">Jumlah Makanan</label>
                                             <input type="number" class="form-control form-control-user" id="quantity", name="quantity"
-                                                placeholder="Jumlah Makanan">
+                                                placeholder="Jumlah Makanan" required>
                                         </div>
                                         <div class="form-group">
                                             <label for="location">Lokasi Pengambilan</label>
                                             <input type="text" class="form-control form-control-user" id="location", name="location"
-                                                placeholder="Lokasi Pengambilan">
+                                                placeholder="Lokasi Pengambilan" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="maps">Link Maps Lokasi <a href="https://www.google.com/maps" style="font-weight: 600" target="_blank">Buka Maps</a> </label>
+                                            <input type="text" class="form-control form-control-user" id="maps", name="maps"
+                                                placeholder="Link Maps Lokasi" required>
                                         </div>
                                         <div class="form-group">
                                             <label for="expiration">Tanggal Expired</label>
                                             <input type="datetime-local" class="form-control form-control-user"
-                                                id="expiration" name="expiration" placeholder="Tanggal Expired">
+                                                id="expiration" name="expiration" placeholder="Tanggal Expired" required>
                                         </div>
                                         
                                         <button type="submit" class="btn btn-primary btn-user btn-block">

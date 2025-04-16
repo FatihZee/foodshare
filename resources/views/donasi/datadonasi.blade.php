@@ -286,13 +286,12 @@
                                             <td>{{ $donasi->donor_name}}</td>
                                             <td>{{ $donasi->food_name }}</td>
                                             <td>{{ $donasi->quantity }}</td>
-                                            @foreach ($kategori as $kategori)
-                                                @if ($donasi->category_id != null)
-                                                    @if ($donasi->category_id == $kategori->id)
-                                                        <td>{{ $kategori->name }}</td>
-                                                    @endif
-                                                @endif
-                                            @endforeach
+                                            @php
+                                                $kategoriMakanan = $kategori->where('id', $donasi->category_id)->first();
+                                            @endphp
+                                            @if ($kategoriMakanan)
+                                                <td>{{ $kategoriMakanan->name }}</td>
+                                            @endif
                                             <td>{{ $donasi->location }}</td>
                                             <td>{{ $donasi->expiration }}</td>
                                             <td>{{ $donasi->status }}</td>
