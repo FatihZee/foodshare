@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DonasiController;
 use App\Http\Controllers\KategoriDonasiController;
+use App\Http\Controllers\WishlistController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,3 +34,7 @@ Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->nam
 Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
 // Menambahkan route untuk menampilkan daftar kategori donasi
 Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+
+//wishlist
+Route::get('/wishlist/create', [WishlistController::class, 'create'])->name('wishlist.create');
+Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
