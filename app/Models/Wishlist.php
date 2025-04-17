@@ -2,10 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class DonationCategory extends Model
+class Wishlist extends Model
 {
-    protected $table = 'categories'; // <- ini penting karena nama tabel bukan 'donation_categories'
-    protected $fillable = ['name'];
+    use HasFactory;
+
+    protected $fillable = [
+        'category_id',
+        'user_id',
+    ];
+
+    public function category()
+    {
+        return $this->belongsTo(KategoriDonasi::class);
+    }
 }
