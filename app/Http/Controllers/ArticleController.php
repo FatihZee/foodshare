@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controller\Controller;
+//use App\Http\Controller\Controller;
 use App\Models\Article;
 use Illuminate\Http\Request;
 
@@ -14,38 +14,44 @@ class ArticleController extends Controller
     {
         $articles = Article::latest()->get();
 
-        return view('dashboard.article.index', compact('articles'));
+        return view('article.index', compact('articles'));
     }
 
     public function create()
     {
-        return view('dashboard.article.create');
+        return view('article.create');
     }
 
     public function store (Request $request)
     {
-        $user = Auth::user();
-
+    
         $validateData = $request->validate([
-            'title' => 'required|string',
-            'content' => 'required|string'
+            'title' => 'required',
+            'content' => 'required',
+            'image' => 'required' 
         ]);
 
-        $validateData['user_id'] = $user->user_id;
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('image', 'public');
+        }
+
+        $validateData['image'] = $imagePath;
+        $validateData['user_id'] = 1;
 
         Article::create($validateData);
-        return redirect()->route('dashboard.article.index')->with('success', 'article berhasil ditambahkan');
+        return redirect()->route('article.index')->with('success', 'article berhasil ditambahkan');
 
     }
 
     public function show(Article $article)
     {
-        return view('dashboard.article.show', compact('article'));
+        return view('article.show', compact('article'));
     }
 
     public function edit(Article $article)
     {
-        return view('dashboard.article.edit', compact('article'));
+        return view('article.edit', compact('article'));
     }
 
     public function update(request $request, Article $article)
@@ -57,13 +63,13 @@ class ArticleController extends Controller
 
         $article->update($validateData);
 
-        return redirect()->route('dashboard.article.index')->with('success', 'Article Berhasil Diperbarui.');
+        return redirect()->route('article.index')->with('success', 'Article Berhasil Diperbarui.');
     }
 
     public function destroy(Article $article)
     {
         $article->delete();
 
-        return redirect()->route('dashboard.article.index')->with('Success', 'Article Berhasil Dihapus');
+        return redirect()->route('article.index')->with('Success', 'Article Berhasil Dihapus');
     }
 }

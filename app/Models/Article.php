@@ -10,10 +10,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Article extends Model
 {
     use HasFactory;
+
+    protected $table = "articles";
+
     protected $fillable = [
-        "user_id",
+        'user_id',
         "title",
-        "content"
+        "content",
+        "image"
     ];
     public function user(): BelongsTo {
         return $this->belongsTo(User::Class);
