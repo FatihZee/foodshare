@@ -14,8 +14,6 @@ class DonasiController extends Controller
         $donasi = Donasi::all();
         $kategori = KategoriDonasi::all();
 
-        // dd($kategori->toArray());
-
         // Mengembalikan view donasi.index dengan membawa data donasi
         return view('donasi.datadonasi', compact('donasi', 'kategori'));
     }
@@ -71,9 +69,8 @@ class DonasiController extends Controller
 
     public function detail(Donasi $donasi) {
         // Mengambil data donasi berdasarkan ID
-        
-
+        $kategori = KategoriDonasi::all();
         // Mengembalikan view donasi.detail dengan membawa data donasi
-        return view('donasi.detaildonasi', compact('donasi'));
+        return view('donasi.detaildonasi', compact('donasi', 'kategori'));
     }
 }

@@ -13,7 +13,10 @@ Route::get('/', function () {
 Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
 Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
 Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
-Route::get('/donasi/detail', [DonasiController::class, 'detail'])->name('donasi.detail');
+Route::get('/donasi/detail/{donasi}', [DonasiController::class, 'detail'])->name('donasi.detail');
+// Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
+// Route::post('/donasi/update/{id}', [DonasiController::class, 'update'])->name('donasi.update');
+Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
 // Login
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
