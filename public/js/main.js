@@ -10,7 +10,7 @@
   "use strict";
 
   /**
-   * Apply .scrolled class to the body as the page is scrolled down
+   * Apply .scrolled class to the body as the page is scrolled downc:\Users\Windows 11\Downloads\Dewi-1.0.0\Dewi-1.0.0\assets\vendor\aos
    */
   function toggleScrolled() {
     const selectBody = document.querySelector('body');

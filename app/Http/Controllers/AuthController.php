@@ -14,7 +14,7 @@ class AuthController extends Controller
 {
     public function loginPage()
     {
-        return view('login', ['title' => 'Login']);
+        return view('login.index', ['title' => 'Login']);
     }
 
     public function login(Request $request)
@@ -26,7 +26,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended("/dashboard-user");
+            return redirect()->intended("/index");
         }
 
         return back()->withErrors([
@@ -46,7 +46,7 @@ class AuthController extends Controller
 
     public function signUpPage()
     {
-        return view('register', ['title' => 'Sign Up']);
+        return view('register.index', ['title' => 'Sign Up']);
     }
 
     public function signUp(Request $request)

@@ -5,10 +5,16 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DonasiController;
 use App\Http\Controllers\KategoriDonasiController;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PenerimaController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('landingpage.index');
+// });
+
+Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
+
+Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
 Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
 Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
