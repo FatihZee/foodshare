@@ -13,6 +13,7 @@ Route::get('/', function () {
 Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
 Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
 Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
+Route::get('/donasi/detail', [DonasiController::class, 'detail'])->name('donasi.detail');
 
 // Login
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
