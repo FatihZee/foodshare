@@ -52,8 +52,8 @@
                     <td>{{ $donasi->status }}</td>
                     <td>
                         <a href="" class="btn btn-info" style="font-weight: 700">Detail</a>
-                        <a href="{{ route('donasi.detail', $donasi->donor_id) }}" class="btn btn-info" style="font-weight: 700">View</a>
-                        {{-- <form action="" method="post" class="d-inline">
+                        <a href="{{ route('donasi.detail', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">View</a>
+                        {{-- <form action="{{ route('donasi.detail', $donasi->id) }}" method="post" class="d-inline">
                             @csrf
                             @method('delete')
                             <button type="submit" class="btn btn-danger" style="font-weight: 700">Hapus</button>
