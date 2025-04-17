@@ -57,4 +57,23 @@ class DonasiController extends Controller
         // // Redirect ke halaman donasi.index setelah menyimpan data
         return redirect()->route('donasi.index')->with('success', 'Donasi berhasil ditambahkan.');
     }
+
+    public function delete(Request $request, $id) {
+        // Mengambil data donasi berdasarkan ID
+        $donasi = Donasi::findOrFail($id);
+
+        // Menghapus data donasi
+        $donasi->delete();
+
+        // Redirect ke halaman donasi.index setelah menghapus data
+        return redirect()->route('donasi.index')->with('success', 'Donasi berhasil dihapus.');
+    }
+
+    public function detail(Donasi $donasi) {
+        // Mengambil data donasi berdasarkan ID
+        
+
+        // Mengembalikan view donasi.detail dengan membawa data donasi
+        return view('donasi.detaildonasi', compact('donasi'));
+    }
 }
