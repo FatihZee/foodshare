@@ -37,5 +37,6 @@ Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name
 Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
 
 //wishlist
-Route::get('/wishlist/create', [WishlistController::class, 'create'])->name('wishlist.create');
-Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
+Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+Route::get('/wishlist/list', [WishlistController::class, 'list'])->name('wishlist.list');
