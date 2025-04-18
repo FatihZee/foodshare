@@ -45,6 +45,8 @@
                 </form>
             </div>
         </li>
+        
+        @include('layouts.notif')
 
         <!-- Nav Item - Alerts -->
         <li class="nav-item dropdown no-arrow">
