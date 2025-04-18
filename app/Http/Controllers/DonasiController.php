@@ -7,6 +7,8 @@ use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+date_default_timezone_set("Asia/Jakarta");
+
 class DonasiController extends Controller
 {
     public function index() {
@@ -41,13 +43,13 @@ class DonasiController extends Controller
             'quantity' => 'required|integer',
             'location' => 'required',
             'maps' => 'required',
-            'expiration' => 'required|date',
             'category_id' => 'required|integer',
         ]);
 
-        $validatedData['donor_id'] = 1;
+        $add30Minutes = strtotime("+30 minutes");
 
-        // dd($validatedData);
+        $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
+        $validatedData['donor_id'] = 1;
 
         // Menyimpan data donasi ke dalam database
         Donasi::create($validatedData);
