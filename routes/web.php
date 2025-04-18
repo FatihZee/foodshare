@@ -40,3 +40,43 @@ Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->nam
 Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
 // Menambahkan route untuk menampilkan daftar kategori donasi
 Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//---<<< ROuTES MODULES >>>---//
+require __DIR__.'/modules/claim.php';
+require __DIR__.'/modules/notification.php';
