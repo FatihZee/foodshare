@@ -24,13 +24,13 @@ class Claim extends Model
         return Carbon::parse($value)->timezone('Asia/Jakarta');
     }
 
-    // public function user()
-    // {
-    //     return $this->belongsTo(User::class);
-    // }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
-    // public function donation()
-    // {
-    //     return $this->belongsTo(Donation::class);
-    // }
+    public function donation()
+    {
+        return $this->belongsTo(Donasi::class);
+    }
 }
