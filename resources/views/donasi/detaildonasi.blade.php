@@ -1,9 +1,6 @@
 @extends('layouts.app')
 @section('content')
 
-{{-- <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">{{ $donasi->donor_name }} - {{ $donasi->location }}</h1>
-</div> --}}
 
 <div>
     <div class="card shadow mb-4">
@@ -11,11 +8,12 @@
             <h6 class="m-0 font-weight-bold text-primary mb-0">
                 {{ $donasi->donor_name }} - {{ $donasi->location }}
             </h6>
-            <form action="{{ route('donasi.delete', $donasi->id) }}" method="post" class="mb-0">
-                @csrf
-                @method('delete')
-                <button type="submit" class="btn btn-danger" style="font-weight: 700;">Hapus</button>
-            </form>
+
+            <button type="button" class="btn btn-danger" style="font-weight: 700;" data-toggle="modal"
+                data-target="#confirmDeleteModal{{ $donasi->id }}">
+                Hapus
+            </button>
+
         </div>
         <div class="card-body">
             <p>Nama makanan : {{ $donasi->food_name }}</p>
@@ -30,7 +28,33 @@
             <p>Maps : <a href="{{ $donasi->maps }}" target="_blank">{{ $donasi->maps }}</a></p>
             <p>Status : {{ $donasi->status }}</p>
             <p>Expired : {{ $donasi->expiration }}</p>
-            <a href="{{ route('donasi.index') }}" class="btn btn-info" style="font-weight: 700">Kembali ke Data Donasi</a>
+            <a href="{{ route('donasi.index') }}" class="btn btn-info" style="font-weight: 700">Kembali ke Data
+                Donasi</a>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmDeleteModal{{ $donasi->id }}" tabindex="-1" role="dialog"
+    aria-labelledby="confirmDeleteModal" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Yakin hapus data donasi?</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">Klik "Hapus" jika kamu yakin untuk menghapus : </div>
+            <div class="modal-body"><b>Data donasi : {{ $donasi->food_name }}</b></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <form action="{{ route('donasi.delete', $donasi->id) }}" method="post">
+                    @csrf
+                    @method('delete')
+                    <button type="submit" class="btn btn-danger" style="font-weight: 700;">Hapus</button>
+                </form>
+
+            </div>
         </div>
     </div>
 </div>

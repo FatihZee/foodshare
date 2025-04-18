@@ -6,6 +6,13 @@
 </a>
 </h1>
 
+@if(session('success'))
+    <div class="alert-success">
+        <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+        {{ session('success') }}
+    </div>
+@endif
+
 <!-- DataTales Example -->
 <div class="card shadow mb-4">
 <div class="card-body">
