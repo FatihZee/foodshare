@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
@@ -5,11 +6,16 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DonasiController;
 use App\Http\Controllers\KategoriDonasiController;
-use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PenerimaController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('landingpage.index');
+// });
+
+Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
+
+Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
 Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
 Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
@@ -36,7 +42,45 @@ Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name
 // Menambahkan route untuk menampilkan daftar kategori donasi
 Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
 
+
 //article
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//---<<< ROuTES MODULES >>>---//
+require __DIR__.'/modules/claim.php';
+require __DIR__.'/modules/notification.php';

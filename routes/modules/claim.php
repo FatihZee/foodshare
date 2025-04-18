@@ -11,4 +11,8 @@ Route::prefix('claims')->group(function () {
     Route::get('/{claim}/edit', [ClaimController::class, 'edit'])->name('claims.edit');
     Route::put('/{claim}', [ClaimController::class, 'update'])->name('claims.update');
     Route::delete('/{claim}', [ClaimController::class, 'destroy'])->name('claims.destroy');
+    Route::post('/{claim}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
+    Route::post('/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
 });
+
+Route::get('/donasi/{donation}/claims', [ClaimController::class, 'donationClaims'])->name('donations.claims');

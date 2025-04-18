@@ -51,8 +51,9 @@
                     <td>{{ $donasi->expiration }}</td>
                     <td>{{ $donasi->status }}</td>
                     <td>
-                        <a href="" class="btn btn-info" style="font-weight: 700">Detail</a>
                         <a href="{{ route('donasi.detail', $donasi->donor_id) }}" class="btn btn-info" style="font-weight: 700">View</a>
+                        <a href="{{ route('donations.claims', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">Klaim</a>
+
                         {{-- <form action="" method="post" class="d-inline">
                             @csrf
                             @method('delete')
