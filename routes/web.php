@@ -8,6 +8,8 @@ use App\Http\Controllers\DonasiController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\ArticleController;
 
 // Route::get('/', function () {
 //     return view('landingpage.index');
@@ -48,37 +50,10 @@ Route::get('/article', [ArticleController::class, 'index'])->name('article.index
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//wishlist
+Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+Route::get('/wishlist/list', [WishlistController::class, 'list'])->name('wishlist.list');
 
 
 //---<<< ROuTES MODULES >>>---//
