@@ -6,6 +6,13 @@
 </a>
 </h1>
 
+@if(session('success'))
+    <div class="alert-success">
+        <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+        {{ session('success') }}
+    </div>
+@endif
+
 <!-- DataTales Example -->
 <div class="card shadow mb-4">
 <div class="card-body">
@@ -51,14 +58,8 @@
                     <td>{{ $donasi->expiration }}</td>
                     <td>{{ $donasi->status }}</td>
                     <td>
-                        <a href="{{ route('donasi.detail', $donasi->donor_id) }}" class="btn btn-info" style="font-weight: 700">View</a>
-                        <a href="{{ route('donations.claims', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">Klaim</a>
-
-                        {{-- <form action="" method="post" class="d-inline">
-                            @csrf
-                            @method('delete')
-                            <button type="submit" class="btn btn-danger" style="font-weight: 700">Hapus</button>
-                        </form> --}}
+                     <a href="{{ route('donasi.detail', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">View</a>
+                     <a href="{{ route('donations.claims', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">Klaim</a>
                     </td>
                 </tr>
                 @endforeach
