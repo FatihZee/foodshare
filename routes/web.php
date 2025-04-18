@@ -3,12 +3,17 @@
 use App\Http\Controllers\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DonasiController;
+use App\Http\Controllers\KategoriDonasiController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-
+Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
+Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
+Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
+Route::get('/donasi/detail', [DonasiController::class, 'detail'])->name('donasi.detail');
 
 // Login
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
@@ -24,8 +29,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
 
 //kategori donasi 
-
-use App\Http\Controllers\KategoriDonasiController;
 
 Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
 Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
