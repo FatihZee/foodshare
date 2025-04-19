@@ -10,6 +10,8 @@ use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PenerimaController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Middleware\CheckUser;
+use App\Http\Middleware\EnsureUserHasRole;
 
 // Route::get('/', function () {
 //     return view('landingpage.index');
@@ -17,10 +19,10 @@ use App\Http\Controllers\ArticleController;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
 
-Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
+Route::get('/user', [PenerimaController::class, 'index'])->name('user.index')->middleware(['auth', EnsureUserHasRole::class.':user']);
 
-Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
-Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
+Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index')->middleware(['auth', EnsureUserHasRole::class.':admin,donatur']);
+Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create')->middleware(['auth', EnsureUserHasRole::class.':admin,donatur']);
 Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
 Route::get('/donasi/detail/{donasi}', [DonasiController::class, 'detail'])->name('donasi.detail');
 // Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
