@@ -2,8 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClaimController;
+use App\Http\Middleware\EnsureUserHasRole;
 
-Route::prefix('claims')->group(function () {
+Route::prefix('claims')->middleware(['auth', EnsureUserHasRole::class . ':'])->group(function () {
     Route::get('/', [ClaimController::class, 'index'])->name('claims.index');
     Route::get('/create', [ClaimController::class, 'create'])->name('claims.create');
     Route::post('/', [ClaimController::class, 'store'])->name('claims.store');

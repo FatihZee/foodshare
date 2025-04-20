@@ -31,11 +31,11 @@ class AuthController extends Controller
             // dd($role);
 
             if ($role == 'admin') {
-                return redirect()->intended("/admin");
+                return redirect()->intended("/dashboard");
             } elseif ($role == 'user') {
                 return redirect()->intended("/user");
             } elseif ($role == 'donatur') {
-                return redirect()->intended("/donatur");
+                return redirect()->intended("/dashboard");
             } else {
                 return redirect()->intended("/sr");
             }
