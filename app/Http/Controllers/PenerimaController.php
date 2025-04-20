@@ -14,11 +14,11 @@ class PenerimaController extends Controller
         $kategori = KategoriDonasi::all();
 
 
-        dd($donasi);
+        // dd($donasi);
         // dd($kategori->toArray());
 
         // Mengembalikan view donasi.index dengan membawa data donasi
-        // return view('user.index', compact('donasi', 'kategori'));
+        return view('user.index', compact('donasi', 'kategori'));
     }
 
 }
