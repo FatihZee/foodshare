@@ -30,12 +30,6 @@ class DonasiController extends Controller
 
     public function store(Request $request) {
         // Validasi data yang diterima dari form
-
-        // $user = Auth::user();
-        // if (!$user) {
-        //     return redirect()->route('login')->with('error', 'You must be logged in to donate.');
-        // }
-        // $donor_id = $user->id;
         
         $validatedData = $request->validate([
             'donor_name' => 'required',
@@ -49,7 +43,7 @@ class DonasiController extends Controller
         $add30Minutes = strtotime("+30 minutes");
 
         $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
-        $validatedData['donor_id'] = 1;
+        $validatedData['donor_id'] = Auth::user()->id;
 
         // Menyimpan data donasi ke dalam database
         Donasi::create($validatedData);
