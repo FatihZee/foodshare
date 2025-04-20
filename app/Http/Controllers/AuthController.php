@@ -26,7 +26,20 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended("/index");
+            $role = Auth::user()->role;
+
+            // dd($role);
+
+            if ($role == 'admin') {
+                return redirect()->intended("/dashboard");
+            } elseif ($role == 'user') {
+                return redirect()->intended("/user");
+            } elseif ($role == 'donatur') {
+                return redirect()->intended("/dashboard");
+            } else {
+                return redirect()->intended("/sr");
+            }
+            // return redirect()->intended("/user");
         }
 
         return back()->withErrors([
