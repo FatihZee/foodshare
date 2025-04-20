@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Claim;
 use App\Models\Donasi;
+use App\Models\Notification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Helpers\NotificationHelper;
 
 class ClaimController extends Controller
@@ -28,60 +30,42 @@ class ClaimController extends Controller
             'status' => 'required|string',
             'claim_time' => 'required|date',
         ]);
-    
+
         $donation = Donasi::findOrFail($request->donation_id);
-    
+
         if ($donation->quantity <= 0) {
             return back()->with('error', 'Makanan sudah habis!');
         }
-    
+
         $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
-    
-        $userData = $this->getUserData($request);
-    
-        $claim = $this->createClaim($userData, $donation, $queueNumber);
-    
-        $this->updateDonationQuantity($donation);
-    
-        $notification = NotificationHelper::formatShortNotification("Anonim", $donation->food_name, $queueNumber);
-    
-        session()->flash('success', $notification);
-    
-        \App\Models\Notification::create([
-            'user_id' => 1,
-            'message' => $notification,
-            'is_read' => false,
-            'phone' => '62' . mt_rand(8000000000, 8999999999),
-            'created_at' => now()
-        ]);
-            
-        return redirect()->route('claims.index')->with('success', $notification);
-    }
-    
 
-    private function getUserData(Request $request)
-    {
-        return [
-            'user_id' => 1,
-        ];
-    }
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-    private function createClaim($userData, $donation, $queueNumber)
-    {
-        return Claim::create([
-            'user_id' => $userData['user_id'],
+        $claim = Claim::create([
+            'user_id' => $user->id,
             'donation_id' => $donation->id,
             'queue_number' => $queueNumber,
             'status' => 'pending',
             'claim_time' => now(),
         ]);
-    }
 
-    private function updateDonationQuantity($donation)
-    {
         $donation->decrement('quantity');
-    }
 
+        $notification = NotificationHelper::formatShortNotification($user->name, $donation->food_name, $queueNumber);
+
+        session()->flash('success', $notification);
+
+        Notification::create([
+            'user_id' => $user->id,
+            'message' => $notification,
+            'is_read' => false,
+            'phone' => $user->phone ?? '628' . mt_rand(1000000000, 9999999999),
+            'created_at' => now()
+        ]);
+
+        return redirect()->route('claims.index')->with('success', $notification);
+    }
 
     public function show(Claim $claim)
     {
@@ -95,7 +79,7 @@ class ClaimController extends Controller
 
     public function update(Request $request, Claim $claim)
     {
-        $validated = $request->validate([
+        $request->validate([
             'user_id' => 'required|exists:users,id',
             'donation_id' => 'required|exists:donations,id',
             'queue_number' => 'required|integer',
@@ -103,7 +87,7 @@ class ClaimController extends Controller
             'claim_time' => 'required|date',
         ]);
 
-        $claim->update($validated);
+        $claim->update($request->all());
 
         return redirect()->route('claims.index')->with('success', 'Claim berhasil diperbarui.');
     }
@@ -114,30 +98,30 @@ class ClaimController extends Controller
 
         return redirect()->route('claims.index')->with('success', 'Claim berhasil dihapus.');
     }
-    
+
     public function donationClaims(Donasi $donation)
     {
-        $dummyUserId = 1;
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-        if ($dummyUserId !== $donation->donor_id) {
-            return redirect()->route('home')
-                ->with('error', 'Anda tidak memiliki akses ke donasi ini.');
+        if ($user->id !== $donation->donor_id) {
+            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses ke donasi ini.');
         }
 
         $claims = Claim::with('user')
             ->where('donation_id', $donation->id)
             ->get();
-            
+
         return view('claims.donation_claims', compact('donation', 'claims'));
     }
 
     public function approve(Claim $claim)
     {
-        $dummyUserId = 1;
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-        if ($dummyUserId !== $claim->donation->donor_id) {
-            return redirect()->route('home')
-                ->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
+        if ($user->id !== $claim->donation->donor_id) {
+            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
         }
 
         $claim->update(['status' => 'collected']);
@@ -147,16 +131,15 @@ class ClaimController extends Controller
 
     public function reject(Claim $claim)
     {
-        $dummyUserId = 1;
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-        if ($dummyUserId !== $claim->donation->donor_id) {
-            return redirect()->route('home')
-                ->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
+        if ($user->id !== $claim->donation->donor_id) {
+            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
         }
 
         $claim->update(['status' => 'cancelled']);
 
         return back()->with('success', 'Klaim telah ditolak.');
     }
-
 }
