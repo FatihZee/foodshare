@@ -12,50 +12,74 @@
     <hr class="sidebar-divider my-0">
 
     <!-- Nav Items -->
-    <li class="nav-item">
-        <a class="nav-link" href="dashboard.html">
+    @if (Route::is('dashboard'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
+        <a class="nav-link" href="{{ route('dashboard') }}" >
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span>
         </a>
     </li>
 
     <li class="nav-item">
-        <a class="nav-link" href="/">
+        <a class="nav-link" href="">
             <i class="fas fa-fw fa-user"></i>
             <span>User</span>
         </a>
     </li>
 
-    <li class="nav-item">
+    @if (Route::is('kategori.index'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
         <a class="nav-link" href="{{ route('kategori.index') }}">
             <i class="fas fa-fw fa-list"></i>
             <span>Kategori</span>
         </a>
     </li>    
 
-    <li class="nav-item">
+    @if (Route::is('donasi.index'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
         <a class="nav-link" href="{{ route('donasi.index') }}">
             <i class="fas fa-fw fa-hand-holding-heart"></i>
             <span>Donasi</span>
         </a>
     </li>    
 
-    <li class="nav-item">
+    @if (Route::is('claims.index'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
         <a class="nav-link" href="{{ route('claims.index') }}">
             <i class="fas fa-fw fa-file-invoice"></i>
             <span>Klaim</span>
         </a>
     </li>
 
-    <li class="nav-item">
-        <a class="nav-link" href="artikel.html">
+    @if (Route::is('article.index'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
+        <a class="nav-link" href="{{ route('article.index') }}">
             <i class="fas fa-fw fa-newspaper"></i>
             <span>Artikel</span>
         </a>
     </li>
 
-    <li class="nav-item">
-        <a class="nav-link" href="wishlist.html">
+    @if (Route::is('wishlist.list'))
+        <li class="nav-item active">
+    @else
+        <li class="nav-item">
+    @endif
+        <a class="nav-link" href="{{ route('wishlist.list') }}">
             <i class="fas fa-fw fa-heart"></i>
             <span>Wishlist</span>
         </a>
