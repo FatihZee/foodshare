@@ -37,7 +37,6 @@ Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
 Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
 
 //kategori donasi 
