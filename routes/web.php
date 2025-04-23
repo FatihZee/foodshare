@@ -19,8 +19,9 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function 
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
     // Route wishlist
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
-    Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
+    Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');
+    Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
