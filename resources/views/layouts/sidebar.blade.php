@@ -63,12 +63,12 @@
         </a>
     </li>
 
-    @if (Route::is('article.index'))
+    @if (Route::is('article.verification'))
         <li class="nav-item active">
     @else
         <li class="nav-item">
     @endif
-        <a class="nav-link" href="{{ route('article.index') }}">
+        <a class="nav-link" href="{{ route('article.verification') }}">
             <i class="fas fa-fw fa-newspaper"></i>
             <span>Artikel</span>
         </a>
