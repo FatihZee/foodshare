@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Foodshared</title>
+  <title>Foodshare</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="{{ asset('img/favicon.png') }}" rel="icon">
-  <link href="{{ asset('img/apple-touch-icon.png') }}" rel="apple-to1uch-icon">
+  {{-- <link href="{{ asset('img/favicon.png') }}" rel="icon">
+  <link href="{{ asset('img/apple-touch-icon.png') }}" rel="apple-touch-icon"> --}}
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -41,10 +41,10 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <a href="" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">FOODSHARED</h1>
+        <h1 class="sitename">FOODSHARE</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -999,11 +999,11 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">FOODSHARED</span>
+            <span class="sitename">FOODSHARE</span>
           </a>
           <div class="footer-contact pt-3">
             <p>KELOMPOK 362</p>
-            <p>Bojong soang, Bandung</p>
+            <p>Bojongsoang, Bandung</p>
             <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
           </div>
           <div class="social-links d-flex mt-4">
@@ -1013,7 +1013,7 @@
             <a href=""><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
-  </footer>
+  
         {{-- <div class="col-lg-2 col-md-3 footer-links">
           <h4>Useful Links</h4>
           <ul>
@@ -1048,10 +1048,10 @@
         </div>
 
       </div>
-    </div>
+    </div>--}}
 
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Dewi</strong> <span>All Rights Reserved</span></p>
+      <p>© <span>Copyright</span></p>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
         <!-- You can delete the links only if you've purchased the pro version. -->
@@ -1061,7 +1061,7 @@
       </div>
     </div>
 
-  </footer> --}}
+  </footer> 
 
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>

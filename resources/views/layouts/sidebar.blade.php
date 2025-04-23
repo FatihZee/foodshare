@@ -23,12 +23,19 @@
         </a>
     </li>
 
-    <li class="nav-item">
-        <a class="nav-link" href="">
-            <i class="fas fa-fw fa-user"></i>
-            <span>User</span>
-        </a>
-    </li>
+
+    @if (Auth::user()->role == 'admin')
+        @if (Route::is('user.index'))
+            <li class="nav-item active">
+        @else
+            <li class="nav-item">
+        @endif
+            <a class="nav-link" href="{{ route('user.index') }}">
+                <i class="fas fa-fw fa-users"></i>
+                <span>User</span>
+            </a>
+        </li>
+    @endif
 
     @if (Route::is('kategori.index'))
         <li class="nav-item active">
