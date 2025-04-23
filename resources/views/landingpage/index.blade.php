@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Dewi Bootstrap Template</title>
+  <title>Foodshared</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -44,15 +44,26 @@
       <a href="index.html" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">Dewi</h1>
+        <h1 class="sitename">FOODSHARED</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">List Donasi</a></li>
+          <li><a href="#services">Article</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      
+      <a class="cta-btn" href="{{ route('login') }}">Login</a>
+      <span class="separator">|</span>
+      <a class="cta-btl" href="{{ route('sign-up') }}">Sign-Up</a>
+
+    </div>
+
+    <!--  <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#team">Team</a></li>
           <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
@@ -70,15 +81,7 @@
               <li><a href="#">Dropdown 3</a></li>
               <li><a href="#">Dropdown 4</a></li>
             </ul>
-          </li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="cta-btn" href="{{ route('login') }}">Login</a>
-
-    </div>
+          </li> -->
   </header>
 
   <main class="main">
@@ -86,14 +89,15 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section dark-background">
 
-      <img src="{{ asset('img/hero-bg.jpg') }}" alt="" data-aos="fade-in">
+      <img src="{{ asset('img/Landinggpage2.jpg') }}" alt="" data-aos="fade-in">
 
       <div class="container d-flex flex-column align-items-center">
-        <h2 data-aos="fade-up" data-aos-delay="100">PLAN. LAUNCH. GROW.</h2>
-        <p data-aos="fade-up" data-aos-delay="200">We are team of talented designers making websites with Bootstrap</p>
-        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-          <a href="#about" class="btn-get-started">Get Started</a>
-          <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+        <h2 data-aos="fade-up" data-aos-delay="100">Makanan 
+          Ini Tentang Kebaikan!</h2>
+        <p data-aos="fade-up" data-aos-delay="200">Ubah makanan berlebih jadi kebaikan! 
+          Temukan atau bagikan makanan di kampus dengan mudah.</p>
+        <!<div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+          <a href="#about" class="btn-get-started">Cari Makanan</a>
         </div>
       </div>
 
@@ -105,11 +109,6 @@
         <div class="row gy-4">
           <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
             <h3>List Donasi</h3>
-            <img src="{{ asset('img/about.jpg') }}" class="img-fluid rounded-4 mb-4" alt="">
-    
-            <h1 class="h3 mb-3 text-gray-800">
-              Data Donasi 
-            </h1>
     
             <div class="card shadow mb-4">
               <div class="card-body">
@@ -183,7 +182,7 @@
               <i class="bi bi-emoji-smile color-blue flex-shrink-0"></i>
               <div>
                 <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Happy Clients</p>
+                <p>Jumlah donasi</p>
               </div>
             </div>
           </div><!-- End Stats Item -->
@@ -193,7 +192,7 @@
               <i class="bi bi-journal-richtext color-orange flex-shrink-0"></i>
               <div>
                 <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Projects</p>
+                <p>Maknan Tersedia</p>
               </div>
             </div>
           </div><!-- End Stats Item -->
@@ -203,7 +202,7 @@
               <i class="bi bi-headset color-green flex-shrink-0"></i>
               <div>
                 <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Hours Of Support</p>
+                <p>Penemrima Makanan</p>
               </div>
             </div>
           </div><!-- End Stats Item -->
@@ -213,7 +212,7 @@
               <i class="bi bi-people color-pink flex-shrink-0"></i>
               <div>
                 <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Hard Workers</p>
+                <p>Jenis Makanan</p>
               </div>
             </div>
           </div><!-- End Stats Item -->
@@ -225,15 +224,16 @@
     </section><!-- /Stats Section -->
 
     <!-- Services Section -->
+    
     <section id="services" class="services section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Featured Srvices<br></p>
+        <p>Article<br></p>
+        <h2></h2>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      {{-- <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-5">
 
@@ -290,11 +290,14 @@
 
         </div>
 
-      </div>
+      </div> --}}
+
+      
 
     </section><!-- /Services Section -->
+    
 
-    <!-- Clients Section -->
+    {{-- <!-- Clients Section -->
     <section id="clients" class="clients section light-background">
 
       <div class="container" data-aos="fade-up">
@@ -329,10 +332,10 @@
 
       </div>
 
-    </section><!-- /Clients Section -->
+    </section><!-- /Clients Section --> --}}
 
     <!-- Features Section -->
-    <section id="features" class="features section">
+    {{-- <section id="features" class="features section">
 
       <div class="container">
 
@@ -472,9 +475,9 @@
 
       </div>
 
-    </section><!-- /Features Section -->
+    </section><!-- /Features Section --> --}}
 
-    <!-- Services 2 Section -->
+    {{-- <!-- Services 2 Section -->
     <section id="services-2" class="services-2 section light-background">
 
       <!-- Section Title -->
@@ -551,7 +554,7 @@
 
       </div>
 
-    </section><!-- /Services 2 Section -->
+    </section><!-- /Services 2 Section --> --}}
 
     <!-- Testimonials Section -->
     <section id="testimonials" class="testimonials section dark-background">
@@ -666,7 +669,7 @@
 
     </section><!-- /Testimonials Section -->
 
-    <!-- Portfolio Section -->
+    {{-- <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section">
 
       <!-- Section Title -->
@@ -839,10 +842,10 @@
 
       </div>
 
-    </section><!-- /Portfolio Section -->
+    </section><!-- /Portfolio Section --> --}}
 
     <!-- Team Section -->
-    <section id="team" class="team section light-background">
+    {{-- <section id="team" class="team section light-background">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
@@ -906,7 +909,7 @@
 
       </div>
 
-    </section><!-- /Team Section -->
+    </section><!-- /Team Section --> --}}
 
     <!-- Contact Section -->
     <section id="contact" class="contact section">
@@ -996,13 +999,12 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Dewi</span>
+            <span class="sitename">FOODSHARED</span>
           </a>
           <div class="footer-contact pt-3">
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-            <p><strong>Email:</strong> <span>info@example.com</span></p>
+            <p>KELOMPOK 362</p>
+            <p>Bojong soang, Bandung</p>
+            <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
           </div>
           <div class="social-links d-flex mt-4">
             <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -1011,8 +1013,8 @@
             <a href=""><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
+  </footer>
+        {{-- <div class="col-lg-2 col-md-3 footer-links">
           <h4>Useful Links</h4>
           <ul>
             <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
@@ -1059,7 +1061,7 @@
       </div>
     </div>
 
-  </footer>
+  </footer> --}}
 
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
