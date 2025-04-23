@@ -25,7 +25,7 @@ class WishlistController extends Controller
             'user_id' => 1,
         ]);
 
-        return redirect()->route('wishlist.index')->with('success', 'Kategori berhasil disimpan ke wishlist!');
+        return redirect()->route('wishlist.list')->with('success', 'Kategori berhasil disimpan ke wishlist!');
     }
 
     public function list()
