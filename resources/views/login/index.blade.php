@@ -114,9 +114,9 @@
     <form action="{{ route('login') }}" method="POST">
       @csrf
       <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" name="email" id="email" placeholder="name@company.com" required>
-        @error('email')
+        <label for="phone">No Handpone</label>
+        <input type="phone" name="phone" id="phone" placeholder="+62xxxxxxxxxx" required>
+        @error('phone')
           <span class="error">{{ $message }}</span>
         @enderror
       </div>

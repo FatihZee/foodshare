@@ -20,11 +20,11 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'phone' => ['required', 'digits_between:10,15'],
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials)) {
+      if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $role = Auth::user()->role;
 
@@ -42,9 +42,9 @@ class AuthController extends Controller
             // return redirect()->intended("/user");
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+        //return back()->withErrors([
+          //  'phone' => 'The provided credentials do not match our records.',
+        //]);
     }
 
     public function logout(Request $request)
@@ -66,9 +66,10 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+           'email' => 'nullable|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
+            'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -104,9 +105,10 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|string|email|max:255|unique:users,email,',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
+            'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'] . $user->id,
         ]);
         $validated['role'] = 'admin';
 
