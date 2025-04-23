@@ -38,6 +38,12 @@
                 <input class="form-control" id="content" name="content" rows="10" placeholder="Tulis isi artikel di sini..." style="resize: vertical;">
             </div>
 
+            {{-- Input Youtube URL --}}
+            <div class="col-12">
+                <label for="video_url" class="form-label" style="font-weight: 700;">Url Youtube</label>
+                <input type="text" class="form-control" id="video_url" name="video_url" placeholder="Masukkan URL Youtube di sini...">
+            </div>
+
             {{-- Input Image --}}
             <div class="col-12">
                 <label for="image" class="form-label" style="font-weight: 700;">Upload Gambar</label>
