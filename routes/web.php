@@ -48,13 +48,15 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
     Route::get('/wishlist/list', [WishlistController::class, 'list'])->name('wishlist.list');
 });
 
-// Login
-Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
 
-// Sign Up
-Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
-Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
