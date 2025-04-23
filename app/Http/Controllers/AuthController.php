@@ -24,11 +24,22 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        //if (Auth::attempt(['phone' => $request->phone, 'password' => $request->password])) {
-            // Jika berhasil, arahkan ke dashboard atau halaman lain
-            //return redirect()->intended(default: '/dashboard');
+      if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            $role = Auth::user()->role;
 
-        if (Auth::attempt($credentials)){$request->session()->regenerate();return redirect()->intended("/index");
+            // dd($role);
+
+            if ($role == 'admin') {
+                return redirect()->intended("/dashboard");
+            } elseif ($role == 'user') {
+                return redirect()->intended("/user");
+            } elseif ($role == 'donatur') {
+                return redirect()->intended("/dashboard");
+            } else {
+                return redirect()->intended("/sr");
+            }
+            // return redirect()->intended("/user");
         }
 
         //return back()->withErrors([
@@ -55,7 +66,7 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-           'email' => 'required|string|email|max:255|unique:users',
+           'email' => 'nullable|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
