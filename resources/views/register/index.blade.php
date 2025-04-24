@@ -7,6 +7,12 @@
     <title>Register</title>
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Nunito', sans-serif;
             background-color: #f8f9fc;
@@ -14,43 +20,44 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
+            padding: 20px;
         }
 
         .container {
             background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            padding: 30px 25px;
             width: 100%;
+            max-width: 400px;
         }
 
         .title {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 26px;
+            font-weight: 700;
             text-align: center;
-            margin-bottom: 20px;
-            color: #333;
+            margin-bottom: 25px;
+            color: #222;
         }
 
         .form-group {
-            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
         }
 
         .form-group label {
-            display: block;
             font-size: 14px;
-            margin-bottom: 5px;
-            color: #555;
+            margin-bottom: 6px;
+            color: #444;
         }
 
         .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
+            font-size: 15px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border-color 0.3s ease;
         }
 
         .form-group input:focus {
@@ -58,15 +65,23 @@
             outline: none;
         }
 
+        small.text-danger {
+            color: red;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
         .btn {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             background-color: #007bff;
             color: #fff;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            margin-top: 5px;
         }
 
         .btn:hover {
@@ -76,7 +91,7 @@
         .link {
             display: block;
             text-align: center;
-            margin-top: 15px;
+            margin-top: 18px;
             font-size: 14px;
             color: #007bff;
             text-decoration: none;
@@ -85,6 +100,7 @@
         .link:hover {
             text-decoration: underline;
         }
+
     </style>
 </head>
 
