@@ -61,8 +61,7 @@ class AuthController extends Controller
     {
         return view('register.index', ['title' => 'Sign Up']);
     }
-
-    public function signUp(Request $request)
+        public function signUp(Request $request)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
