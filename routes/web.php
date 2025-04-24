@@ -14,6 +14,7 @@ use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
+Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
