@@ -181,7 +181,7 @@
             <div class="stats-item d-flex align-items-center w-100 h-100">
               <i class="bi bi-emoji-smile color-blue flex-shrink-0"></i>
               <div>
-                <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
+                <span data-purecounter-start="0" data-purecounter-end="{{ $JumlahDonasi }}" data-purecounter-duration="1" class="purecounter"></span>
                 <p>Jumlah donasi</p>
               </div>
             </div>
@@ -191,7 +191,7 @@
             <div class="stats-item d-flex align-items-center w-100 h-100">
               <i class="bi bi-journal-richtext color-orange flex-shrink-0"></i>
               <div>
-                <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
+                <span data-purecounter-start="0" data-purecounter-end="{{ $Makanan }}" data-purecounter-duration="1" class="purecounter"></span>
                 <p>Maknan Tersedia</p>
               </div>
             </div>
@@ -201,7 +201,7 @@
             <div class="stats-item d-flex align-items-center w-100 h-100">
               <i class="bi bi-headset color-green flex-shrink-0"></i>
               <div>
-                <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
+                <span data-purecounter-start="0" data-purecounter-end="{{$claim }}" data-purecounter-duration="1" class="purecounter"></span>
                 <p>Penemrima Makanan</p>
               </div>
             </div>
@@ -211,7 +211,7 @@
             <div class="stats-item d-flex align-items-center w-100 h-100">
               <i class="bi bi-people color-pink flex-shrink-0"></i>
               <div>
-                <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
+                <span data-purecounter-start="0" data-purecounter-end="{{ $kategorii }}" data-purecounter-duration="1" class="purecounter"></span>
                 <p>Jenis Makanan</p>
               </div>
             </div>
@@ -294,7 +294,7 @@
 
       
 
-    </section><!-- /Services Section -->
+    {{-- </section><!-- /Services Section --> --}}
     
 
     {{-- <!-- Clients Section -->
