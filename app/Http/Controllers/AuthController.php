@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -63,16 +62,16 @@ class AuthController extends Controller
         public function signUp(Request $request)
     {
         $validated = $request->validate([
+            'role' => 'required|in:user,admin,sr,donatur',
             'name' => 'required|string|max:255',
             'email' => 'nullable|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
+            
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
-
-        $validated['role'] = 'user';
 
         User::create($validated);
 
@@ -86,7 +85,6 @@ class AuthController extends Controller
     {
         return view('dashboard.user.update', ['user' => $user]);
     }
-
     /**
      * Show the form for editing the specified resource.
      */
@@ -95,7 +93,6 @@ class AuthController extends Controller
         //
         return view('users.edit', compact('user'));
     }
-
     /**
      * Update the specified resource in storage.
      */
@@ -107,6 +104,7 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'] . $user->id,
+            'role' => 'user','sr','admin','donatur',
         ]);
         $validated['role'] = 'admin';
 
