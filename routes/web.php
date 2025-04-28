@@ -14,13 +14,15 @@ use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
+Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
     // Route wishlist
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
-    Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
+    Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');
+    Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
@@ -48,13 +50,15 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
     Route::get('/wishlist/list', [WishlistController::class, 'list'])->name('wishlist.list');
 });
 
-// Login
-Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
 
-// Sign Up
-Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
-Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

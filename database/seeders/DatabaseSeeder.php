@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'user@gmail.com',
             'password' => bcrypt('12345'),
             'role' => 'user',
+            'phone' => '081234567890',
         ]);
 
         User::factory()->create([
@@ -27,6 +28,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'password' => bcrypt('12345'),
             'role' => 'admin',
+            'phone' => '123456789011',
         ]);
 
         User::factory()->create([
@@ -34,7 +36,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'donatur@gmail.com',
             'password' => bcrypt('12345'),
             'role' => 'donatur',
-
+            'phone' => '098765432112',
         ]);
 
 
