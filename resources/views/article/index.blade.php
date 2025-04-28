@@ -11,43 +11,108 @@
 
   .card-title {
     font-weight: 600;
+    transition: color 0.3s ease; 
+    border-radius: 30px;
   }
 
   .btn {
     font-weight: 500;
   }
+
+  /* Styling untuk h1 */
+  h1 {
+    text-align: center;
+    color: #ff4a17;
+    font-weight: 600;
+    margin-top: 50px;
+    margin-bottom: 40px; 
+  }
+
+  /* Styling untuk tombol tambah artikel */
+  .btn-custom {
+    background-color: #ff4a17;
+    border: none;
+    color: white;
+    font-size: 18px; 
+    padding: 10px 25px; 
+    border-radius: 5px; 
+  }
+
+  .btn-custom:hover {
+    background-color: #e04314;
+  }
+
+  /* Menambahkan jarak bawah untuk tombol */
+  .add-article-btn {
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  /* Membungkus card dan tombol agar tombol berada di bawah card */
+  .articles-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+  }
+
+  /* Styling hover pada card */
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; 
+  }
+
+  .card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+  }
+
+  /* Membungkus gambar dan konten card */
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .card-img-top {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* Membatasi hover hanya untuk gambar dan konten card, bukan judul */
+  .card-wrapper:hover .card-title {
+    color: #e04314; 
+  }
+
 </style>
 
-<h1>Ini Artikel</h1>
+<h1>Jelajahi Artikel Inspiratif di FoodShare!</h1>
 
-<div class="mb-3 d-flex gap-2">
-  <a href="{{ route('article.create') }}" class="btn btn-primary btn-sm">Tambah Article</a>
-</div>
-
-@if (session()->has('success'))
-  <div class="alert alert-success alert-dismissible fade show" role="alert">
-    <strong>Success:</strong> {{ session('success') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
-@endif
-
-<div class="row">
-  @forelse ($articles as $article)
-    <div class="col-md-4 mb-4">
-      <div class="card h-100 shadow-sm">
-        <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image" style="height: 200px; object-fit: cover;">
-        <div class="card-body d-flex flex-column">
-          <h5 class="card-title">{{ $article->title }}</h5>
-          <div class="mt-auto d-flex justify-content-between">
+<div class="articles-wrapper">
+  <!-- Daftar Artikel -->
+  <div class="row">
+    @forelse ($articles as $article)
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-wrapper">
+            <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ $article->title }}</h5>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  @empty
-    <div class="col-12 text-center py-4">
-      <p class="text-muted">No articles available.</p>
-    </div>
-  @endforelse
+    @empty
+      <div class="col-12 text-center py-4">
+        <p class="text-muted">No articles available.</p>
+      </div>
+    @endforelse
+  </div>
+
+  <!-- Tombol Tambah Artikel (selalu berada di bawah daftar artikel) -->
+  <div class="add-article-btn">
+    <a href="{{ route('article.create') }}" class="btn btn-custom btn-sm">Tambah Artikel</a>
+  </div>
 </div>
 
 <!-- Modal Delete Confirmation -->
