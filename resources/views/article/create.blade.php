@@ -6,6 +6,29 @@
     <title>Create Article</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+      .form-control {
+        border: 2px solid #ff4a17;
+        border-radius: 8px;
+      }
+
+      .form-control:focus {
+        border-color: #e04314;
+        box-shadow: 0 0 0 0.2rem rgba(255, 74, 23, 0.25);
+      }
+
+      .btn-custom {
+        background-color: #ff4a17;
+        border: none;
+        color: white;
+      }
+
+      .btn-custom:hover {
+        background-color: #e04314;
+      }
+    </style>
+
   </head>
   <body style="font-family: 'Poppins', sans-serif;">
 
@@ -16,6 +39,7 @@
         font-weight: 700;
         margin-top: 100px;
         text-align: center;
+        color: #ff4a17;
       ">
         Bagikan Tulisan dan Pengalaman Bersama FoodShare
       </h1>
@@ -35,7 +59,7 @@
             {{-- Input Content --}}
             <div class="col-12">
                 <label for="content" class="form-label" style="font-weight: 700;">Isi Artikel</label>
-                <input class="form-control" id="content" name="content" rows="10" placeholder="Tulis isi artikel di sini..." style="resize: vertical;">
+                <textarea class="form-control" id="content" name="content" rows="20" placeholder="Tulis isi artikel di sini..." style="resize: vertical;"></textarea>
             </div>
 
             {{-- Input Youtube URL --}}
@@ -52,7 +76,7 @@
             
             {{-- Button Submit --}}
             <div class="col-12 d-flex justify-content-center mt-4">
-                <button type="submit" class="btn btn-primary px-5 py-2">Submit</button>
+                <button type="submit" class="btn btn-custom px-5 py-2">Submit</button>
             </div>
 
         </form>

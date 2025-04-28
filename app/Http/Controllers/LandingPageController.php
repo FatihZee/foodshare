@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Donasi;
 use App\Models\KategoriDonasi;
+use App\Models\Article;
 use Illuminate\Http\Request;
 use function Laravel\Prompts\select;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,8 @@ class LandingPageController extends Controller
         // Mengambil semua data donasi
         $donasi = Donasi::all();
         $kategori = KategoriDonasi::all();
+     
+        $articles = Article::take(3)->get();
 
         // Mengambil data statisik
         $JumlahDonasi = DB::table('donations')
@@ -38,7 +41,7 @@ class LandingPageController extends Controller
         // dd($kategori->toArray());
 
         // Mengembalikan view donasi.index dengan membawa data donasi
-        return view('landingpage.index', compact('donasi', 'kategori',  'JumlahDonasi', 'Makanan', 'kategorii','claim'));
-
+        return view('landingpage.index', compact('donasi', 'kategori',  'JumlahDonasi', 'Makanan', 'kategorii','claim', 'articles'));
+        
     }
 }
