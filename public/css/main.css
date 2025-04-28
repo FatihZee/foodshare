@@ -247,24 +247,57 @@ h6 {
   font-weight: 700;
   color: var(--heading-color);
 }
+/* Container tombol */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Jarak antar tombol */
+}
+
+.header .auth-links { 
+  display: flex; 
+  align-items: center; /
+}
 
 .header .cta-btn,
 .header .cta-btn:focus {
-  color: var(--contrast-color);
-  font-size: 13px;
-  padding: 7px 25px;
-  margin: 0 0 0 30px;
-  border-radius: 4px;
-  transition: 0.3s;
-  text-transform: uppercase;
-  border: 2px solid var(--contrast-color);
+  color: orangered;
+  font-size: 15px; 
+  text-decoration: none; 
+  margin-right: 10px; 
+  text-transform: uppercase; 
+  border: none; 
+  background-color: transparent; 
+  padding: 0; 
 }
 
 .header .cta-btn:hover,
 .header .cta-btn:focus:hover {
+  color: var(--accent-color);
+}
+
+.header .separator { 
+  color: var(--default-color); 
+  margin-right: 10px; /
+}
+
+.header .cta-btl,
+.header .cta-btl:focus {
   color: var(--contrast-color);
-  background: var(--accent-color);
-  border-color: var(--accent-color);
+  font-size: 15px; /* Sesuaikan ukuran font jika perlu */
+  text-decoration: none; /* Menghilangkan garis bawah pada link */
+  text-transform: uppercase; /* Membuat teks menjadi huruf kapital */
+  border: none; /* Menghilangkan border default dari tombol */
+  background-color: transparent; /* Membuat background transparan */
+  padding: 0; /* Menghilangkan padding default agar hanya teks yang terlihat */
+}
+
+.header .cta-btl:hover {
+  color: var(--accent-color); /* Ubah warna saat hover jika diinginkan */
+}
+.header .cta-btn,
+.header .cta-btn {
+  margin: 25px;
 }
 
 @media (max-width: 1200px) {
@@ -272,17 +305,22 @@ h6 {
     order: 1;
   }
 
-  .header .cta-btn {
-    order: 2;
-    margin: 0 15px 0 0;
-    padding: 6px 15px;
+  .header .auth-links {
+    order: 2; /* Atur posisi auth-links */
+    margin-left: auto; /* Dorong ke kanan */
+  }
+
+  .header .cta-btn,
+  .header .cta-btl,
+  .header .separator {
+    font-size: 12px; /* Ukuran font lebih kecil pada tampilan mobile */
+    margin-right: 5px;
   }
 
   .header .navmenu {
     order: 3;
   }
 }
-
 .scrolled .header {
   box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
 }
@@ -611,6 +649,7 @@ h6 {
   color: var(--accent-color);
   border-color: var(--accent-color);
 }
+
 
 .footer h4 {
   font-size: 16px;
@@ -948,6 +987,7 @@ section,
   font-size: 48px;
   font-weight: 700;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .hero p {
@@ -1005,6 +1045,9 @@ section,
   .hero p {
     font-size: 18px;
   }
+}
+.hero a {
+  margin-top: 20px;
 }
 
 /*--------------------------------------------------------------
