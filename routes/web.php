@@ -46,8 +46,13 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
     // Route detail donasi
     Route::get('/donasi/detail/{donasi}', [DonasiController::class, 'detail'])->name('donasi.detail');
 
-    // Route Wishlist
-    Route::get('/wishlist/list', [WishlistController::class, 'list'])->name('wishlist.list');
+});
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
+
+    Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
+    Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+
 });
 
 Route::middleware(['guest'])->group(function () {
@@ -67,8 +72,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
-Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
-Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
 
 // ---<<< ROuTES MODULES >>>---//
 require __DIR__ . '/modules/claim.php';

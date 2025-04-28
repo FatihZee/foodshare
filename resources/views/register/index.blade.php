@@ -122,9 +122,9 @@
             <div class="form-group">
                 <label for="role">Role</label>
                 <select name="role" id="role" class="form-control" required>
-                    <option value="">-- Select Role --</option>
+                    <option value="" disabled selected>-- Select Role --</option>
                     <option value="user">User</option>
-                    <option value="sr">Sr</option>
+                    <option value="sr">Senior Resident</option>
                     <option value="donatur">Donatur</option>
                 </select>
                 @error('role')

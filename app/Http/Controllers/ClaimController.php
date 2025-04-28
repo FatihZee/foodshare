@@ -16,7 +16,14 @@ class ClaimController extends Controller
 {
     public function index()
     {
-        $claims = Claim::all();
+        $user = Auth::user();
+
+        if ($user->role == "user") {
+            $claims = Claim::where('user_id', $user->id)->get();
+        } else {
+            $claims = Claim::all();
+        }
+        
         return view('claims.index', compact('claims'));
     }
 
