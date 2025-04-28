@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Auth;
-
 
 class AuthController extends Controller
 {
@@ -23,27 +22,27 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-      if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $role = Auth::user()->role;
 
             // dd($role);
 
             if ($role == 'admin') {
-                return redirect()->intended("/dashboard");
+                return redirect()->intended('/dashboard');
             } elseif ($role == 'user') {
-                return redirect()->intended("/user");
+                return redirect()->intended('/user');
             } elseif ($role == 'donatur') {
-                return redirect()->intended("/dashboard");
+                return redirect()->intended('/dashboard');
             } else {
-                return redirect()->intended("/sr");
+                return redirect()->intended('/sr');
             }
             // return redirect()->intended("/user");
         }
 
-        //return back()->withErrors([
-          //  'phone' => 'The provided credentials do not match our records.',
-        //]);
+        // return back()->withErrors([
+        //  'phone' => 'The provided credentials do not match our records.',
+        // ]);
     }
 
     public function logout(Request $request)
@@ -69,7 +68,6 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
-            
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
