@@ -1,7 +1,6 @@
 @extends('layouts.app')
 @section('content')
 
-
 <div>
     <div class="card shadow mb-4">
         <div class="card-header py-3 d-flex align-items-center justify-content-between w-100">
@@ -9,10 +8,12 @@
                 {{ $donasi->donor_name }} - {{ $donasi->location }}
             </h6>
 
+            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
             <button type="button" class="btn btn-danger" style="font-weight: 700;" data-toggle="modal"
                 data-target="#confirmDeleteModal{{ $donasi->id }}">
                 Hapus
             </button>
+            @endif
 
         </div>
         <div class="card-body">
@@ -28,8 +29,10 @@
             <p>Maps : <a href="{{ $donasi->maps }}" target="_blank">{{ $donasi->maps }}</a></p>
             <p>Status : {{ $donasi->status }}</p>
             <p>Expired : {{ $donasi->expiration }}</p>
+            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
             <a href="{{ route('donasi.index') }}" class="btn btn-info" style="font-weight: 700">Kembali ke Data
                 Donasi</a>
+            @endif
         </div>
     </div>
 </div>

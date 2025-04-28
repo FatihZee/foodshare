@@ -9,9 +9,11 @@
         
 <h1 class="h3 mb-3 text-gray-800">
     Data Klaim 
+    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
     <a href="{{ route('claims.create') }}" class="btn btn-primary">
         Tambah Klaim
     </a>
+    @endif
 </h1>
 
 <div class="card shadow mb-4">
@@ -25,7 +27,9 @@
                         <th>No. Antrian</th>
                         <th>Status</th>
                         <th>Waktu Klaim</th>
+                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
                         <th>Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tfoot>
@@ -35,17 +39,21 @@
                         <th>No. Antrian</th>
                         <th>Status</th>
                         <th>Waktu Klaim</th>
+                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
                         <th>Aksi</th>
+                        @endif
                     </tr>
                 </tfoot>
                 <tbody>
-                    @foreach ($claims as $claim)
+
+                    @forelse ( $claims as $claim )
                     <tr>
-                        <td>{{ $claim->user_id }}</td>
-                        <td>{{ $claim->donation_id }}</td>
-                        <td>{{ $claim->queue_number }}</td>
-                        <td>{{ $claim->status }}</td>
-                        <td>{{ $claim->claim_time }}</td>
+                        <td>{{ $claim->user_id ?? "" }}</td>
+                        <td>{{ $claim->donation_id ?? ""}}</td>
+                        <td>{{ $claim->queue_number ?? "" }}</td>
+                        <td>{{ $claim->status ?? "" }}</td>
+                        <td>{{ $claim->claim_time ?? "" }}</td>
+                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
                         <td>
                             <a href="{{ route('claims.show', $claim) }}" class="btn btn-info btn-sm">Detail</a>
                             <a href="{{ route('claims.edit', $claim) }}" class="btn btn-warning btn-sm">Edit</a>
@@ -55,13 +63,24 @@
                                 <button onclick="return confirm('Yakin ingin menghapus klaim ini?')" class="btn btn-danger btn-sm">Hapus</button>
                             </form>
                         </td>
+                        @endif
+                        
                     </tr>
-                    @endforeach
-                    @if($claims->isEmpty())
+                    @empty
                     <tr>
                         <td colspan="6" class="text-center">Belum ada klaim.</td>
                     </tr>
-                    @endif
+                    @endforelse
+
+
+                    @foreach ($claims as $claim)
+                    
+                    @endforeach
+                    {{-- @if($claims->isEmpty())
+                    <tr>
+                        <td colspan="6" class="text-center">Belum ada klaim.</td>
+                    </tr>
+                    @endif --}}
                 </tbody>
             </table>
         </div>
