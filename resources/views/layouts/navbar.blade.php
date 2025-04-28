@@ -6,19 +6,38 @@
     </button>
 
     <!-- Topbar Search -->
+    @if (Auth::user()->role == 'user')
+    <style>
+        .nav-link {
+            color: #555 !important;
+            /* default warna */
+        }
+
+        .nav-link:hover {
+            color: black !important;
+            /* warna pas hover, misal sedikit lebih terang atau gelap */
+            font-weight: bold
+                /* atau efek lain biar keliatan ngehover */
+        }
+    </style>
     <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100">
         <ul class="navbar-nav mr-auto">
-            <li class="nav-item active">
-                <a class="nav-link" href="#" style="color: black">Home</a>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('claims.create') }}">Home</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#" style="color: black">Wishlist</a>
+                <a class="nav-link" href="{{ route('wishlist.list') }}">Wishlist</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#" style="color: black">Artikel</a>
+                <a class="nav-link" href="{{ route('article.index') }}">Artikel</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('claims.index') }}">Lihat Claim</a>
             </li>
         </ul>
     </div>
+
+    @endif
 
     <!-- Topbar Navbar -->
     <ul class="navbar-nav ml-auto">
