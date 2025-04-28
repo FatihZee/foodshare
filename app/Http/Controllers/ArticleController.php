@@ -51,7 +51,7 @@ class ArticleController extends Controller
     {
         return view('article.show', compact('article'));
     }
-
+    
     public function edit(Article $article)
     {
         return view('article.edit', compact('article'));
@@ -92,4 +92,5 @@ class ArticleController extends Controller
 
         return redirect()->back()->with('success', 'artikel berhasil diverifikasi.');
     }
+
 }

@@ -230,6 +230,24 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <p>Article<br></p>
+         <!-- Daftar Artikel -->
+  <div class="row">
+    @forelse ($articles as $article)
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-wrapper">
+            <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ $article->title }}</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    @empty
+      <div class="col-12 text-center py-4">
+        <p class="text-muted">No articles available.</p>
+      </div>
+    @endforelse
         <h2></h2>
       </div><!-- End Section Title -->
 
