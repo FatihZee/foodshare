@@ -68,7 +68,6 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
-            
         ]);
 
         $validated['password'] = Hash::make($validated['password']);

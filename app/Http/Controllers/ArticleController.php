@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 //use App\Http\Controller\Controller;
 use App\Models\Article;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
@@ -38,13 +38,15 @@ class ArticleController extends Controller
 
         $validateData['is_verified'] = false;
         
-        if (Auth()->check()) {
-            $validateData['user_id'] = Auth()->id();
+        if(Auth::id() == null) {
+            $validateData['user_id'] = null;
+        } else {
+            $validateData['user_id'] = Auth::id();
         }
 
         Article::create($validateData);
 
-        return redirect()->route('article.create')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
+        return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
     }
 
     public function show(Article $article)

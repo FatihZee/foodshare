@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\KategoriDonasi;
 use App\Models\Wishlist;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class WishlistController extends Controller
 {
@@ -22,7 +23,7 @@ class WishlistController extends Controller
 
         Wishlist::create([
             'category_id' => $request->category_id,
-            'user_id' => 1,
+            'user_id' => Auth::id(),
         ]);
 
         return redirect()->route('wishlist.list')->with('success', 'Kategori berhasil disimpan ke wishlist!');
@@ -30,7 +31,7 @@ class WishlistController extends Controller
 
     public function list()
     {
-        $wishlists = Wishlist::with('category')->get();
+        $wishlists = Wishlist::with('category')->where('user_id', Auth::id())->get();
 
         return view('wishlist.wishlist_list', compact('wishlists'));
     }
