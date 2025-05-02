@@ -1,36 +1,78 @@
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DonasiController;
+use App\Http\Controllers\DonaturDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\WishlistController;
+use App\Http\Middleware\CheckUser;
+use App\Http\Middleware\EnsureUserHasRole;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
+Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
+    Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
+
+    // Route wishlist
+    Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
+    Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');
+    Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
 });
 
-Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
-Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
-Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
-Route::get('/donasi/detail', [DonasiController::class, 'detail'])->name('donasi.detail');
+Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-// Login
-Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+    // Route Donasi
+    Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
+    Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
+    Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
+    // Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
+    // Route::post('/donasi/update/{id}', [DonasiController::class, 'update'])->name('donasi.update');
+    Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
-// Sign Up
-Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
-Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+    // Route Kategori
+    Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
+    Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
+    Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+});
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->group(function () {
+    // Route detail donasi
+    Route::get('/donasi/detail/{donasi}', [DonasiController::class, 'detail'])->name('donasi.detail');
+
+});
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
+
+    Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
+    Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+
+});
+
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/home', [AdminDashboardController::class, 'index'])->name('home');
+// article
+Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
+Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
+Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
 
-//kategori donasi 
-
-Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
-Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
-// Menambahkan route untuk menampilkan daftar kategori donasi
-Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+// ---<<< ROuTES MODULES >>>---//
+require __DIR__ . '/modules/claim.php';
+require __DIR__ . '/modules/notification.php';

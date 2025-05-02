@@ -11,6 +11,51 @@
 
     <title>FoodShare</title>
 
+    <style>
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-success .close-btn {
+            position: absolute;
+            align-items: center top: 10px;
+            right: 15px;
+            color: #155724;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            line-height: 1;
+        }
+
+        .alert-success .close-btn:hover {
+            color: #0b2e13;
+        }
+
+        #wrapper {
+            display: flex;
+            flex-direction: row;
+            min-height: 100vh;
+        }
+
+        #content-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        #content {
+            flex-grow: 1;
+        }
+    </style>
+
     <!-- Custom fonts for this template-->
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
     <link
@@ -28,14 +73,19 @@
     <div id="wrapper">
 
         <!-- Sidebar -->
+        @php
+        $user = Auth::user();
+        @endphp
+        @if ($user->role != 'user')
         @include('layouts.sidebar')
+        @endif
         <!-- End of Sidebar -->
 
         <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content-wrapper" class="d-flex flex-column flex-grow-1">
 
             <!-- Main Content -->
-            <div id="content">
+            <div id="content" class="flex-grow-1">
 
                 <!-- Topbar -->
                 @include('layouts.navbar')
@@ -54,10 +104,10 @@
             <!-- End of Main Content -->
 
             <!-- Footer -->
-            <footer class="sticky-footer bg-white">
+            <footer class="sticky-footer bg-white mt-auto">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2020</span>
+                        <span>Copyright &copy; FoodShare 2025</span>
                     </div>
                 </div>
             </footer>
@@ -88,7 +138,10 @@
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
+                    <form action="{{ route('logout') }}" method="post">
+                        @csrf
+                        <button type="submit" class="btn btn-danger" style="font-weight: 700;">Logout</button>
+                    </form>
                 </div>
             </div>
         </div>

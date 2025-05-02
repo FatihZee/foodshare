@@ -7,14 +7,14 @@ use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+date_default_timezone_set("Asia/Jakarta");
+
 class DonasiController extends Controller
 {
     public function index() {
         // Mengambil semua data donasi
         $donasi = Donasi::all();
         $kategori = KategoriDonasi::all();
-
-        // dd($kategori->toArray());
 
         // Mengembalikan view donasi.index dengan membawa data donasi
         return view('donasi.datadonasi', compact('donasi', 'kategori'));
@@ -30,12 +30,6 @@ class DonasiController extends Controller
 
     public function store(Request $request) {
         // Validasi data yang diterima dari form
-
-        // $user = Auth::user();
-        // if (!$user) {
-        //     return redirect()->route('login')->with('error', 'You must be logged in to donate.');
-        // }
-        // $donor_id = $user->id;
         
         $validatedData = $request->validate([
             'donor_name' => 'required',
@@ -43,13 +37,13 @@ class DonasiController extends Controller
             'quantity' => 'required|integer',
             'location' => 'required',
             'maps' => 'required',
-            'expiration' => 'required|date',
             'category_id' => 'required|integer',
         ]);
 
-        $validatedData['donor_id'] = 1;
+        $add30Minutes = strtotime("+30 minutes");
 
-        // dd($validatedData);
+        $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
+        $validatedData['donor_id'] = Auth::user()->id;
 
         // Menyimpan data donasi ke dalam database
         Donasi::create($validatedData);
@@ -71,9 +65,8 @@ class DonasiController extends Controller
 
     public function detail(Donasi $donasi) {
         // Mengambil data donasi berdasarkan ID
-        
-
+        $kategori = KategoriDonasi::all();
         // Mengembalikan view donasi.detail dengan membawa data donasi
-        return view('donasi.detaildonasi', compact('donasi'));
+        return view('donasi.detaildonasi', compact('donasi', 'kategori'));
     }
 }
