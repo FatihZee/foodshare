@@ -44,6 +44,7 @@ class DonasiController extends Controller
 
         $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
         $validatedData['donor_id'] = Auth::user()->id;
+        $validatedData['status'] = 'available';
 
         // Menyimpan data donasi ke dalam database
         Donasi::create($validatedData);
