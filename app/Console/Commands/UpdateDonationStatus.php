@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Models\Donasi;
 use App\Models\User;
 use App\Helpers\FonnteHelper;
+use App\Helpers\MessageFormatterHelper;
 use Carbon\Carbon;
+use Illuminate\Console\Command;
 
 class UpdateDonationStatus extends Command
 {
@@ -35,19 +36,19 @@ class UpdateDonationStatus extends Command
             $donasi->status = 'completed';
             $donasi->save();
             $this->info("Updated Donasi #{$donasi->id} to completed");
-        }
 
-        // Ambil semua user dengan role 'sr'
-        $srUsers = User::where('role', 'sr')->get();
-        $message = "Ada donasi yang telah selesai otomatis karena melebihi waktu expired.";
+            if ($donasi->quantity > 0) {
+                $message = MessageFormatterHelper::formatDonasiCompletedMessage($donasi);
+                $srUsers = User::where('role', 'sr')->get();
 
-        foreach ($srUsers as $user) {
-            if (!empty($user->phone)) {
-                $sent = FonnteHelper::sendMessage($user->phone, $message);
-                $status = $sent ? 'Berhasil' : 'Gagal';
-                $this->info("Notifikasi ke {$user->phone}: $status");
-            } else {
-                $this->warn("User ID {$user->id} tidak memiliki nomor telepon.");
+                foreach ($srUsers as $user) {
+                    if (!empty($user->phone)) {
+                        FonnteHelper::sendMessage($user->phone, $message);
+                        $this->info("Notifikasi dikirim ke {$user->phone}");
+                    } else {
+                        $this->warn("User ID {$user->id} tidak memiliki nomor telepon.");
+                    }
+                }
             }
         }
 
