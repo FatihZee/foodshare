@@ -6,6 +6,7 @@ use App\Models\Donasi;
 use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\WishlistNotifController;
 
 date_default_timezone_set("Asia/Jakarta");
 
@@ -44,9 +45,12 @@ class DonasiController extends Controller
 
         $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
         $validatedData['donor_id'] = Auth::user()->id;
+        $validatedData['status'] = 'available';
 
         // Menyimpan data donasi ke dalam database
-        Donasi::create($validatedData);
+        $donasi = Donasi::create($validatedData);
+        
+        WishlistNotifController::kirim($donasi);
 
         // // Redirect ke halaman donasi.index setelah menyimpan data
         return redirect()->route('donasi.index')->with('success', 'Donasi berhasil ditambahkan.');
