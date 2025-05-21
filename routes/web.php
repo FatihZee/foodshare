@@ -73,6 +73,15 @@ Route::get('/article', [ArticleController::class, 'index'])->name('article.index
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
 
-// ---<<< ROuTES MODULES >>>---//
+// =========================== ROUTE MODULES - FATIH =========================== //
+// Penanggung Jawab : Fatih
+// Deskripsi        : Modul routing terpisah untuk fitur klaim makanan dan notifikasi
+//                    dalam aplikasi. 
+//                    - Fitur Klaim: Menangani proses klaim makanan oleh guest dan user, 
+//                      termasuk form, penyimpanan klaim, dan struk PDF.
+//                    - Fitur Notifikasi: Menangani pengiriman dan manajemen notifikasi 
+//                      kepada pengguna terkait status klaim dan update donasi.
+// Lokasi           : routes/web.php (terstruktur modular)
+// ============================================================================= //
 require __DIR__ . '/modules/claim.php';
 require __DIR__ . '/modules/notification.php';
