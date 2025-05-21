@@ -100,6 +100,10 @@
                     Logout</button>
                 </form> --}}
 
+                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                    Edit Profile
+                </a>
                 <button class="dropdown-item" href="" data-toggle="modal" data-target="#logoutModal">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout

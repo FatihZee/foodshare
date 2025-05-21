@@ -8,6 +8,7 @@ use App\Http\Controllers\DonaturDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -73,6 +74,13 @@ Route::get('/article', [ArticleController::class, 'index'])->name('article.index
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
 
+//Edit Profile
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'backFromProfile'])->name('profile.back');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+});
 // ---<<< ROuTES MODULES >>>---//
 require __DIR__ . '/modules/claim.php';
 require __DIR__ . '/modules/notification.php';
