@@ -56,7 +56,7 @@ class DonasiController extends Controller
         return redirect()->route('donasi.index')->with('success', 'Donasi berhasil ditambahkan.');
     }
 
-    public function delete(Request $request, $id) {
+    public function delete($id) {
         // Mengambil data donasi berdasarkan ID
         $donasi = Donasi::findOrFail($id);
 
@@ -72,5 +72,30 @@ class DonasiController extends Controller
         $kategori = KategoriDonasi::all();
         // Mengembalikan view donasi.detail dengan membawa data donasi
         return view('donasi.detaildonasi', compact('donasi', 'kategori'));
+    }
+
+    public function edit(Donasi $donasi) {
+
+        $kategori = KategoriDonasi::all();
+        
+        return view('donasi.edit', compact('donasi', 'kategori'));
+    }
+
+    public function update (Request $request, Donasi $donasi) {
+        $validatedData = $request->validate([
+            'donor_name' => 'required',
+            'food_name' => 'required',
+            'quantity' => 'required|integer',
+            'location' => 'required',
+            'maps' => 'required',
+            'category_id' => 'required|integer',
+        ]);
+
+        // dd($validatedData);
+
+        $donasi->update($validatedData);
+        $kategori = KategoriDonasi::all();
+
+        return redirect()->route('donasi.detail', compact('donasi', 'kategori'))->with('UpdateDonasi', 'Data updated successfully.');
     }
 }

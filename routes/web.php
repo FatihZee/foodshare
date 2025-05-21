@@ -32,8 +32,8 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
     Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
     Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
-    // Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
-    // Route::post('/donasi/update/{id}', [DonasiController::class, 'update'])->name('donasi.update');
+    Route::get('/donasi/edit/{donasi}', [DonasiController::class, 'edit'])->name('donasi.edit');
+    Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
     // Route Kategori
