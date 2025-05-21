@@ -21,7 +21,8 @@ class PenerimaController extends Controller
         // return view('user.index', compact('donasi', 'kategori'));
 
         $donations = Donasi::all();
-        return view('claims.create', compact('donations'));
+        $categories = KategoriDonasi::all();
+        return view('claims.create', compact('donations', 'categories'));
 
     }
 

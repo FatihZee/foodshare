@@ -18,7 +18,6 @@ class EnsureUserHasRole
         // Fix: explode kalau hanya ada 1 parameter dan ada koma
         if (count($roles) === 1 && str_contains($roles[0], ',')) {
             $roles = explode(',', $roles[0]);
-            dd($roles);
         }
     
         if (!in_array($request->user()?->role, $roles)) {
