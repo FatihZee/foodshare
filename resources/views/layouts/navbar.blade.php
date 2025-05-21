@@ -23,7 +23,7 @@
     <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('claims.create') }}">Home</a>
+                <a class="nav-link" href="{{ route('user.index') }}">Home</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('wishlist.list') }}">Wishlist</a>
