@@ -20,6 +20,20 @@ Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.inde
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
+    
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
+
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     // Route wishlist
     Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
     Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');

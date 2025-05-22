@@ -5,7 +5,7 @@
     <h2>Edit Profil</h2>
     
     {{-- Tampilkan pesan sukses --}}
-    @if (session('success'))
+    @if (session(key: 'success'))
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
