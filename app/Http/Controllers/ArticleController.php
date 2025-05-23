@@ -49,8 +49,9 @@ class ArticleController extends Controller
         return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
     }
 
-    public function show(Article $article)
+    public function show($id)
     {
+        $article = Article::findOrFail($id);
         return view('article.show', compact('article'));
     }
     

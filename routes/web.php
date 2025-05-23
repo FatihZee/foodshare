@@ -72,6 +72,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.show');
+
 
 // ---<<< ROuTES MODULES >>>---//
 require __DIR__ . '/modules/claim.php';
