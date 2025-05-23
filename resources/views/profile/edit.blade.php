@@ -38,7 +38,7 @@
             <label for="phone">phone</label>
             <input type="text"name="phone" class="form-control" value="{{ old('phone', $user->phone) }}">
         </div>
-        {{-- <div class="mb-3">
+        <div class="mb-3">
             <label for="password">Password lama (opsional)</label>
             <input type="password" name="password" class="form-control">
         </div>
@@ -50,7 +50,7 @@
         <div class="mb-3">
             <label for="password_confirmation">Konfirmasi Password Baru</label>
             <input type="password" name="password_confirmation" class="form-control">
-        </div> --}}
+        </div>
 
         
         {{-- kembali --}}
