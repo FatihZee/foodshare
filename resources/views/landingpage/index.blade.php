@@ -55,9 +55,8 @@
           <li><a href="#about">List Donasi</a></li>
           <li><a href="#services">Article</a></li>
           <li><a href="#contact">Contact</a></li>
-          <a class="cta-btn" href="{{ route('login') }}">Login</a>
-          <span class="separator">|</span>
-          <a class="cta-btl" href="{{ route('sign-up') }}">Sign-Up</a>
+          <li><a href="{{ route('login') }}" class="icon-link icon-link-hover" style="--bs-link-hover-color-rgb: 25, 135, 84;">Login</a></li>
+          <li><a href="{{ route('sign-up') }}" class="icon-link icon-link-hover" style="--bs-link-hover-color-rgb: 25, 135, 84;">Sign-Up</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
