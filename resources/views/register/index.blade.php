@@ -140,7 +140,7 @@
             </div>
             <div class="form-group">
                 <label for="email">Your Email</label>
-                <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="john@gmail.com" required>
+                <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="john@gmail.com">
                 @error('email')
                 <small class="text-danger">{{ $message }}</small>
                 @enderror
