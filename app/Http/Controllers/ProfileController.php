@@ -33,7 +33,7 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'nullable|email|max:255',
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
-            // 'password' => 'nullable|string|min:6|confirmed', // password harus dikonfirmasi (input password_confirmation)
+            'password' => 'nullable|string|min:6|confirmed', // password harus dikonfirmasi (input password_confirmation)
         ]);
 
         $user = Auth::user();
@@ -46,10 +46,10 @@ class ProfileController extends Controller
         if ($request->phone) {
             $user->phone = $request->phone;
         }
-        // // Jika password diisi, hash dan update
-        // if ($request->filled('password')) {
-        //     $user->password = Hash::make($request->password);
-        // }
+        // Jika password diisi, hash dan update
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
 
 
 

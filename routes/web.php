@@ -95,6 +95,16 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
 });
-// ---<<< ROuTES MODULES >>>---//
+
+// =========================== ROUTE MODULES - FATIH =========================== //
+// Penanggung Jawab : Fatih
+// Deskripsi        : Modul routing terpisah untuk fitur klaim makanan dan notifikasi
+//                    dalam aplikasi. 
+//                    - Fitur Klaim: Menangani proses klaim makanan oleh guest dan user, 
+//                      termasuk form, penyimpanan klaim, dan struk PDF.
+//                    - Fitur Notifikasi: Menangani pengiriman dan manajemen notifikasi 
+//                      kepada pengguna terkait status klaim dan update donasi.
+// Lokasi           : routes/web.php (terstruktur modular)
+// ============================================================================= //
 require __DIR__ . '/modules/claim.php';
 require __DIR__ . '/modules/notification.php';
