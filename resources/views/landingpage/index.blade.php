@@ -180,14 +180,20 @@
             <div class="card-body">
               <p><strong>Donatur:</strong> {{ $donation->donor_name }}</p>
               <p><strong>Jumlah:</strong> {{ $donation->quantity }}</p>
+
               @php
               $kategoriMakanan = $kategori->where('id', $donation->category_id)->first();
               @endphp
+
               @if ($kategoriMakanan)
               <p><strong>Jenis:</strong> {{ $kategoriMakanan->name ?? 'N/A' }}</p>
               @endif
+
               <p><strong>Lokasi:</strong> {{ $donation->location }}</p>
               <p><strong>Kadaluwarsa:</strong> {{ $donation->expiration }}</p>
+
+              @auth
+              <!-- Jika user login -->
               <form action="{{ route('claims.store') }}" method="POST">
                 @csrf
                 <input type="hidden" name="donation_id" value="{{ $donation->id }}">
@@ -195,6 +201,12 @@
                 <input type="hidden" name="claim_time" value="{{ now() }}">
                 <button type="submit" class="btn btn-success btn-block">Klaim Makanan</button>
               </form>
+              @endauth
+
+              @guest
+              <!-- Jika guest (tidak login) -->
+              <a href="{{ route('claims.guest.form', $donation->id) }}" class="btn btn-warning btn-block">Klaim Sebagai Tamu</a>
+              @endguest
             </div>
           </div>
         </div>

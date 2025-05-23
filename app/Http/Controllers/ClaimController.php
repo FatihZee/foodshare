@@ -11,6 +11,7 @@ use App\Helpers\ClaimMessageHelper;
 use App\Helpers\NotificationHelper;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ClaimController extends Controller
 {
@@ -91,7 +92,7 @@ class ClaimController extends Controller
         $user = Auth::user();
 
         if ($user->id !== $donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses ke donasi ini.');
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses ke donasi ini.');
         }
 
         $claims = Claim::with('user')
@@ -104,7 +105,7 @@ class ClaimController extends Controller
     public function approve(Claim $claim)
     {
         if (Auth::id() !== $claim->donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
         }
 
         $claim->update(['status' => 'collected']);
@@ -115,14 +116,60 @@ class ClaimController extends Controller
     public function reject(Claim $claim)
     {
         if (Auth::id() !== $claim->donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
         }
 
         $claim->update(['status' => 'cancelled']);
 
         return back()->with('success', 'Klaim telah ditolak.');
     }
+    
+    public function guestClaimForm(Donasi $donation)
+    {
+        if ($donation->quantity <= 0) {
+            return redirect()->route('home')->with('error', 'Makanan sudah habis.');
+        }
 
+        $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
+
+        return view('claims.guest_claim_form', compact('donation', 'queueNumber'));
+    }
+
+    public function guestClaimStore(Request $request, Donasi $donation)
+    {
+        if ($donation->quantity <= 0) {
+            return back()->with('error', 'Makanan sudah habis!');
+        }
+
+        $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
+        $guestName = 'Guest' . now()->format('Ymd') . '_' . $queueNumber;
+        $claimTime = now('Asia/Jakarta');
+
+        Claim::create([
+            'user_id' => null,
+            'donation_id' => $donation->id,
+            'queue_number' => $queueNumber,
+            'status' => 'pending',
+            'claim_time' => $claimTime,
+            'claimer_name' => $guestName,
+        ]);
+
+        $donation->decrement('quantity');
+        if ($donation->quantity <= 0) {
+            $donation->update(['status' => 'completed']);
+        }
+
+        $pdfData = [
+            'donation' => $donation,
+            'guestName' => $guestName,
+            'claimTime' => $claimTime,
+            'queueNumber' => $queueNumber,
+        ];
+
+        $pdf = Pdf::loadView('claims.guest_claim_receipt', $pdfData);
+        return $pdf->download("Struk_Klaim_$guestName.pdf");
+    }
+    
     // ===== PRIVATE METHODS ===== //
 
     private function validateClaimRequest(Request $request)
