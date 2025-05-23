@@ -55,9 +55,8 @@
           <li><a href="#about">List Donasi</a></li>
           <li><a href="#services">Article</a></li>
           <li><a href="#contact">Contact</a></li>
-          <a class="cta-btn" href="{{ route('login') }}">Login</a>
-          <span class="separator">|</span>
-          <a class="cta-btl" href="{{ route('sign-up') }}">Sign-Up</a>
+          <li><a href="{{ route('login') }}" class="icon-link icon-link-hover" style="--bs-link-hover-color-rgb: 25, 135, 84;">Login</a></li>
+          <li><a href="{{ route('sign-up') }}" class="icon-link icon-link-hover" style="--bs-link-hover-color-rgb: 25, 135, 84;">Sign-Up</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -115,7 +114,7 @@
           <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
             <h3>List Donasi</h3>
 
-            <div class="card shadow mb-4">
+            {{-- <div class="card shadow mb-4">
               <div class="card-body">
                 <div class="table-responsive">
                   <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
@@ -147,30 +146,73 @@
                       @foreach ($donasi as $item)
                       <tr>
                         <td>{{ $item->donor_name }}</td>
-                        <td>{{ $item->food_name }}</td>
-                        <td>{{ $item->quantity }}</td>
-                        <td>
-                          @php
-                          $kategoriMakanan = $kategori->where('id', $item->category_id)->first();
-                          @endphp
-                          {{ $kategoriMakanan ? $kategoriMakanan->name : '-' }}
-                        </td>
-                        <td>{{ $item->location }}</td>
-                        <td>{{ $item->expiration }}</td>
-                        <td>{{ $item->status }}</td>
-                        <td>
-                          <a href="#" class="btn btn-info">Detail</a>
-                          <a href="{{ route('donasi.detail', $item->donor_id) }}" class="btn btn-info">View</a>
-                        </td>
-                      </tr>
-                      @endforeach
-                    </tbody>
-                  </table>
-                </div> <!-- /.table-responsive -->
-              </div> <!-- /.card-body -->
-            </div> <!-- /.card -->
+            <td>{{ $item->food_name }}</td>
+            <td>{{ $item->quantity }}</td>
+            <td>
+              @php
+              $kategoriMakanan = $kategori->where('id', $item->category_id)->first();
+              @endphp
+              {{ $kategoriMakanan ? $kategoriMakanan->name : '-' }}
+            </td>
+            <td>{{ $item->location }}</td>
+            <td>{{ $item->expiration }}</td>
+            <td>{{ $item->status }}</td>
+            <td>
+              <a href="#" class="btn btn-info">Detail</a>
+              <a href="{{ route('donasi.detail', $item->donor_id) }}" class="btn btn-info">View</a>
+            </td>
+            </tr>
+            @endforeach
+            </tbody>
+            </table>
+          </div> <!-- /.table-responsive -->
+        </div> <!-- /.card-body -->
+      </div> <!-- /.card --> --}}
+
+      <div class="row">
+        @foreach ($donasi as $donation)
+        <div class="col-md-4 mb-4">
+          <div class="card shadow">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">{{ $donation->food_name }}</h6>
+            </div>
+            <div class="card-body">
+              <p><strong>Donatur:</strong> {{ $donation->donor_name }}</p>
+              <p><strong>Jumlah:</strong> {{ $donation->quantity }}</p>
+
+              @php
+              $kategoriMakanan = $kategori->where('id', $donation->category_id)->first();
+              @endphp
+
+              @if ($kategoriMakanan)
+              <p><strong>Jenis:</strong> {{ $kategoriMakanan->name ?? 'N/A' }}</p>
+              @endif
+
+              <p><strong>Lokasi:</strong> {{ $donation->location }}</p>
+              <p><strong>Kadaluwarsa:</strong> {{ $donation->expiration }}</p>
+
+              @auth
+              <!-- Jika user login -->
+              <form action="{{ route('claims.store') }}" method="POST">
+                @csrf
+                <input type="hidden" name="donation_id" value="{{ $donation->id }}">
+                <input type="hidden" name="status" value="pending">
+                <input type="hidden" name="claim_time" value="{{ now() }}">
+                <button type="submit" class="btn btn-success btn-block">Klaim Makanan</button>
+              </form>
+              @endauth
+
+              @guest
+              <!-- Jika guest (tidak login) -->
+              <a href="{{ route('claims.guest.form', $donation->id) }}" class="btn btn-warning btn-block">Klaim Sebagai Tamu</a>
+              @endguest
+            </div>
           </div>
         </div>
+        @endforeach
+      </div>
+      </div>
+      </div>
       </div>
     </section>
     <!-- /About Section -->
@@ -239,28 +281,28 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <p>Article<br></p>
-         <!-- Daftar Artikel -->
-  <div class="row">
-    @forelse ($articles as $article)
-      <div class="col-md-4 mb-4">
-        <div class="card shadow-sm">
-          <div class="card-wrapper">
-            <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title">{{ $article->title }}</h5>
+        <!-- Daftar Artikel -->
+        <div class="row">
+          @forelse ($articles as $article)
+          <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+              <div class="card-wrapper">
+                <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">{{ $article->title }}</h5>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    @empty
-      <div class="col-12 text-center py-4">
-        <p class="text-muted">No articles available.</p>
-      </div>
-    @endforelse
-        <h2></h2>
-      </div><!-- End Section Title -->
+          @empty
+          <div class="col-12 text-center py-4">
+            <p class="text-muted">No articles available.</p>
+          </div>
+          @endforelse
+          <h2></h2>
+        </div><!-- End Section Title -->
 
-      {{-- <div class="container" data-aos="fade-up" data-aos-delay="100">
+        {{-- <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-5">
 

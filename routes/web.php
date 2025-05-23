@@ -47,8 +47,8 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
     Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
     Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
-    // Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
-    // Route::post('/donasi/update/{id}', [DonasiController::class, 'update'])->name('donasi.update');
+    Route::get('/donasi/edit/{donasi}', [DonasiController::class, 'edit'])->name('donasi.edit');
+    Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
     // Route Kategori
@@ -95,6 +95,16 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
 });
-// ---<<< ROuTES MODULES >>>---//
+
+// =========================== ROUTE MODULES - FATIH =========================== //
+// Penanggung Jawab : Fatih
+// Deskripsi        : Modul routing terpisah untuk fitur klaim makanan dan notifikasi
+//                    dalam aplikasi. 
+//                    - Fitur Klaim: Menangani proses klaim makanan oleh guest dan user, 
+//                      termasuk form, penyimpanan klaim, dan struk PDF.
+//                    - Fitur Notifikasi: Menangani pengiriman dan manajemen notifikasi 
+//                      kepada pengguna terkait status klaim dan update donasi.
+// Lokasi           : routes/web.php (terstruktur modular)
+// ============================================================================= //
 require __DIR__ . '/modules/claim.php';
 require __DIR__ . '/modules/notification.php';
