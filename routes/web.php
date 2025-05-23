@@ -8,6 +8,7 @@ use App\Http\Controllers\DonaturDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -18,6 +19,20 @@ Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.inde
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
+
+    
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
+
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Route wishlist
     Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
@@ -72,6 +87,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
+
+//Edit Profile
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'backFromProfile'])->name('profile.back');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+});
 
 // =========================== ROUTE MODULES - FATIH =========================== //
 // Penanggung Jawab : Fatih
