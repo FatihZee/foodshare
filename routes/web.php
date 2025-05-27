@@ -11,6 +11,7 @@ use App\Http\Controllers\PenerimaController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Controllers\AppRatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
@@ -23,6 +24,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function 
     Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
     Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');
     Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::delete('/wishlist/{id}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
@@ -72,6 +74,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
+
+//rating
+Route::get('/app-rating', [AppRatingController::class, 'index'])->name('app_rating.index');
+Route::get('/app-rating/create', [AppRatingController::class, 'create'])->name('app_rating.create');
+Route::post('/app-rating', [AppRatingController::class, 'store'])->name('app_rating.store');
+Route::delete('/app-rating/{id}', [AppRatingController::class, 'destroy'])->name('app_rating.destroy');
+Route::post('/app-rating', [AppRatingController::class, 'store'])->name('app_rating.store');
+
 
 // ---<<< ROuTES MODULES >>>---//
 require __DIR__ . '/modules/claim.php';
