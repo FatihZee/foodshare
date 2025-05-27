@@ -24,12 +24,12 @@
     </li>
 
     @if (Auth::user()->role == 'admin')
-    @if (Route::is('user.index'))
+    @if (Route::is('user.listUser'))
     <li class="nav-item active">
         @else
     <li class="nav-item">
         @endif
-        <a class="nav-link" href="{{ route('user.index') }}">
+        <a class="nav-link" href="{{ route('user.listUser') }}">
             <i class="fas fa-fw fa-users"></i>
             <span>User</span>
         </a>
