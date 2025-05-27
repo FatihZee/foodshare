@@ -68,6 +68,10 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
     Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
 
+    Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
+    Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
+
+
 });
 
 Route::middleware(['guest'])->group(function () {
