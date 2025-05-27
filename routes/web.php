@@ -51,7 +51,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
 
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
-    Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+    Route::post('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
 
 });
 
@@ -73,6 +73,12 @@ Route::get('/article', [ArticleController::class, 'index'])->name('article.index
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.show');
+Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
+Route::put('/article/{article}', [ArticleController::class, 'update'])->name('article.update');
+Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
+
+
+
 
 
 // ---<<< ROuTES MODULES >>>---//
