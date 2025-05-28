@@ -31,21 +31,18 @@
                     @forelse($wishlists as $wishlist)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $wishlist->category->name }}</td>
+                            <td>{{ $wishlist->category->nama_kategori ?? $wishlist->category->name ?? '-' }}</td>
                             <td>
-                                {{-- Contoh tombol aksi --}}
-                                {{-- <a href="{{ route('wishlist.edit', $wishlist->id) }}" class="btn btn-warning btn-sm">Edit</a> --}}
-                                {{-- <form action="{{ route('wishlist.destroy', $wishlist->id) }}" method="POST" style="display:inline;">
+                                <form action="{{ route('wishlist.destroy', $wishlist->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin hapus wishlist ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin hapus?')">Hapus</button>
-                                </form> --}}
-                                <span class="text-muted">-</span>
+                                    <button class="btn btn-danger btn-sm">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center">Tidak ada wishlist.</td>
+                            <td colspan="3" class="text-center">Tidak ada wishlist.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -53,6 +50,5 @@
         </div>
     </div>
 </div>
-
 
 @endsection

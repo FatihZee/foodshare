@@ -1887,3 +1887,6 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+.star-orange { color: #ff4a17 !important; }
+.star-grey { color: #ccc !important; }
