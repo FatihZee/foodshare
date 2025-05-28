@@ -9,9 +9,20 @@ class AppRatingController extends Controller
 {
     public function index()
     {
-        $ratings = AppRating::with('user')->latest()->get();
+        // $ratings = AppRating::with('user')->latest()->get();
     
-        
+        if (Auth::check()) {
+            $user = Auth::user();
+            if ($user->role === 'admin') {
+                // Admin can see all ratings
+                $ratings = AppRating::all();
+            } else {
+                // Non-admin users see their own ratings
+                $user_id = $user->id;
+                $ratings = AppRating::where('user_id', $user_id)->get();
+            }
+        } 
+
         // $user_id = Auth::where('id', $ratings->user_id)->get();
         return view('app_rating.index', compact('ratings'));
     }
