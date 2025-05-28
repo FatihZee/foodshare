@@ -23,7 +23,7 @@
     <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('claims.create') }}">Home</a>
+                <a class="nav-link" href="{{ route('user.index') }}">Home</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('wishlist.list') }}">Wishlist</a>
@@ -78,28 +78,11 @@
             </a>
             <!-- Dropdown - User Information -->
             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
-                {{-- <a class="dropdown-item" href="#">
-                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Profile
-                </a>
-                <a class="dropdown-item" href="#">
-                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Settings
-                </a>
-                <a class="dropdown-item" href="#">
+
+                <a class="dropdown-item" href="{{ route('profile.edit') }}">
                     <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Activity Log
+                    Edit Profile
                 </a>
-                <div class="dropdown-divider"></div> --}}
-
-                {{-- <form action="{{ route('logout') }}" method="post" class="dropdown-item" data-toggle="modal"
-                data-target="#logoutModal">
-                @csrf
-                <button type="submit" class="dropdown-item"><i
-                        class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Logout</button>
-                </form> --}}
-
                 <button class="dropdown-item" href="" data-toggle="modal" data-target="#logoutModal">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout

@@ -11,19 +11,17 @@ use App\Helpers\ClaimMessageHelper;
 use App\Helpers\NotificationHelper;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ClaimController extends Controller
 {
     public function index()
     {
         $user = Auth::user();
+        $claims = $user->role === "user"
+            ? Claim::where('user_id', $user->id)->get()
+            : Claim::all();
 
-        if ($user->role == "user") {
-            $claims = Claim::where('user_id', $user->id)->get();
-        } else {
-            $claims = Claim::all();
-        }
-        
         return view('claims.index', compact('claims'));
     }
 
@@ -36,13 +34,10 @@ class ClaimController extends Controller
     public function store(Request $request)
     {
         try {
-            $request->validate([
-                'donation_id' => 'required|exists:donations,id',
-                'status' => 'required|string',
-                'claim_time' => 'required|date',
-            ]);
+            $this->validateClaimRequest($request);
 
             $donation = Donasi::findOrFail($request->donation_id);
+            $user = Auth::user();
 
             if ($donation->quantity <= 0) {
                 return back()->with('error', 'Makanan sudah habis!');
@@ -50,56 +45,16 @@ class ClaimController extends Controller
 
             $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
 
-            /** @var \App\Models\User $user */
-            $user = Auth::user();
-            $phoneNumber = $user->phone;
+            $claim = $this->createClaim($user, $donation, $queueNumber);
+            $this->updateDonationStock($donation);
+            $this->sendNotifications($user, $donation, $queueNumber);
 
-            $claim = Claim::create([
-                'user_id' => $user->id,
-                'donation_id' => $donation->id,
-                'queue_number' => $queueNumber,
-                'status' => 'pending',
-                'claim_time' => now(),
-            ]);
-
-            $donation->decrement('quantity');
-            
-            if ($donation->quantity <= 0) {
-                $donation->update(['status' => 'completed']);
-            }
-
-            $notification = NotificationHelper::formatShortNotification($user->name, $donation->food_name, $queueNumber);
-
-            Notification::create([
-                'user_id' => $user->id,
-                'message' => $notification,
-                'is_read' => false,
-                'phone' => $phoneNumber,
-                'created_at' => now()
-            ]);
-
-            try {
-                $whatsappMessage = ClaimMessageHelper::generateClaimMessage($user->name, $donation, $queueNumber);
-                $sendResult = FonnteHelper::sendMessage($phoneNumber, $whatsappMessage);
-
-                if ($sendResult) {
-                    Log::info("WhatsApp berhasil dikirim ke $phoneNumber untuk klaim #$queueNumber");
-                } else {
-                    Log::warning("Gagal mengirim WhatsApp ke $phoneNumber untuk klaim #$queueNumber");
-                }
-            } catch (\Exception $e) {
-                Log::error("Error saat mengirim WhatsApp: " . $e->getMessage());
-            }
-
-            session()->flash('success', $notification);
-            return redirect()->route('claims.index')->with('success', $notification);
-
+            return redirect()->route('claims.index')->with('success', 'Klaim berhasil dibuat.');
         } catch (\Exception $e) {
-            Log::error("Error pada proses claim: " . $e->getMessage());
+            Log::error("Error saat memproses klaim: " . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan. Silakan coba lagi.');
         }
     }
-
 
     public function show(Claim $claim)
     {
@@ -129,17 +84,15 @@ class ClaimController extends Controller
     public function destroy(Claim $claim)
     {
         $claim->delete();
-
         return redirect()->route('claims.index')->with('success', 'Claim berhasil dihapus.');
     }
 
     public function donationClaims(Donasi $donation)
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if ($user->id !== $donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses ke donasi ini.');
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses ke donasi ini.');
         }
 
         $claims = Claim::with('user')
@@ -151,11 +104,8 @@ class ClaimController extends Controller
 
     public function approve(Claim $claim)
     {
-        /** @var \App\Models\User $user */
-        $user = Auth::user();
-
-        if ($user->id !== $claim->donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
+        if (Auth::id() !== $claim->donation->donor_id) {
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses untuk menyetujui klaim ini.');
         }
 
         $claim->update(['status' => 'collected']);
@@ -165,15 +115,116 @@ class ClaimController extends Controller
 
     public function reject(Claim $claim)
     {
-        /** @var \App\Models\User $user */
-        $user = Auth::user();
-
-        if ($user->id !== $claim->donation->donor_id) {
-            return redirect()->route('home')->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
+        if (Auth::id() !== $claim->donation->donor_id) {
+            return redirect()->route('landingpage.index')->with('error', 'Anda tidak memiliki akses untuk menolak klaim ini.');
         }
 
         $claim->update(['status' => 'cancelled']);
 
         return back()->with('success', 'Klaim telah ditolak.');
+    }
+    
+    public function guestClaimForm(Donasi $donation)
+    {
+        if ($donation->quantity <= 0) {
+            return redirect()->route('home')->with('error', 'Makanan sudah habis.');
+        }
+
+        $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
+
+        return view('claims.guest_claim_form', compact('donation', 'queueNumber'));
+    }
+
+    public function guestClaimStore(Request $request, Donasi $donation)
+    {
+        if ($donation->quantity <= 0) {
+            return back()->with('error', 'Makanan sudah habis!');
+        }
+
+        $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
+        $guestName = 'Guest' . now()->format('Ymd') . '_' . $queueNumber;
+        $claimTime = now('Asia/Jakarta');
+
+        Claim::create([
+            'user_id' => null,
+            'donation_id' => $donation->id,
+            'queue_number' => $queueNumber,
+            'status' => 'pending',
+            'claim_time' => $claimTime,
+            'claimer_name' => $guestName,
+        ]);
+
+        $donation->decrement('quantity');
+        if ($donation->quantity <= 0) {
+            $donation->update(['status' => 'completed']);
+        }
+
+        $pdfData = [
+            'donation' => $donation,
+            'guestName' => $guestName,
+            'claimTime' => $claimTime,
+            'queueNumber' => $queueNumber,
+        ];
+
+        $pdf = Pdf::loadView('claims.guest_claim_receipt', $pdfData);
+        return $pdf->download("Struk_Klaim_$guestName.pdf");
+    }
+    
+    // ===== PRIVATE METHODS ===== //
+
+    private function validateClaimRequest(Request $request)
+    {
+        $request->validate([
+            'donation_id' => 'required|exists:donations,id',
+            'status' => 'required|string',
+            'claim_time' => 'required|date',
+        ]);
+    }
+
+    private function createClaim($user, $donation, $queueNumber)
+    {
+        return Claim::create([
+            'user_id' => $user->id,
+            'donation_id' => $donation->id,
+            'queue_number' => $queueNumber,
+            'status' => 'pending',
+            'claim_time' => now(),
+        ]);
+    }
+
+    private function updateDonationStock(Donasi $donation)
+    {
+        $donation->decrement('quantity');
+
+        if ($donation->quantity <= 0) {
+            $donation->update(['status' => 'completed']);
+        }
+    }
+
+    private function sendNotifications($user, $donation, $queueNumber)
+    {
+        $phone = $user->phone;
+        $message = NotificationHelper::formatShortNotification($user->name, $donation->food_name, $queueNumber);
+
+        Notification::create([
+            'user_id' => $user->id,
+            'message' => $message,
+            'is_read' => false,
+            'phone' => $phone,
+            'created_at' => now()
+        ]);
+
+        try {
+            $waMessage = ClaimMessageHelper::generateClaimMessage($user->name, $donation, $queueNumber);
+            $result = FonnteHelper::sendMessage($phone, $waMessage);
+
+            if ($result) {
+                Log::info("WhatsApp berhasil dikirim ke $phone untuk klaim #$queueNumber");
+            } else {
+                Log::warning("Gagal mengirim WhatsApp ke $phone untuk klaim #$queueNumber");
+            }
+        } catch (\Exception $e) {
+            Log::error("Error kirim WhatsApp: " . $e->getMessage());
+        }
     }
 }

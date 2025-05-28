@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppRating;
 use App\Models\Donasi;
 use App\Models\KategoriDonasi;
 use App\Models\Article;
@@ -34,14 +35,14 @@ class LandingPageController extends Controller
                         ->select('status')
                         ->count();
         
-
+        $ratings = AppRating::all();
 
 
         // dd($donasi);
         // dd($kategori->toArray());
 
         // Mengembalikan view donasi.index dengan membawa data donasi
-        return view('landingpage.index', compact('donasi', 'kategori',  'JumlahDonasi', 'Makanan', 'kategorii','claim', 'articles'));
+        return view('landingpage.index', compact('donasi', 'kategori',  'JumlahDonasi', 'Makanan', 'kategorii','claim', 'articles', 'ratings'));
         
     }
 }
