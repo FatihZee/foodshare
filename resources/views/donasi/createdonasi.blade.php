@@ -3,7 +3,7 @@
 
 <h1 class="h3 mb-3 text-gray-800">Tambah Data Donasi <a href="{{ route('donasi.index') }}" class="btn btn-primary">
         <div class=""></div> Lihat Data Donasi
-    </a></h1>
+</a></h1>
 
 <div class="card o-hidden border-0 shadow-lg">
     <div class="card-body p-0">
