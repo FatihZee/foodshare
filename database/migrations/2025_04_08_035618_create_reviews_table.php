@@ -9,10 +9,9 @@ return new class extends Migration {
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->nullable();
             $table->integer('rating')->checkBetween(1, 5);
             $table->text('comment')->nullable();
-            $table->string('photo')->nullable();
             $table->timestamps();
         });
     }
