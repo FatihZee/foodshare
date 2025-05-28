@@ -11,3 +11,4 @@ class DonaturDashboardController extends Controller
         return view('dashboard');
     }
 }
+

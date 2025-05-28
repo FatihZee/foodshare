@@ -23,7 +23,7 @@
     <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('claims.create') }}">Home</a>
+                <a class="nav-link" href="{{ route('user.index') }}">Home</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('wishlist.list') }}">Wishlist</a>
@@ -100,6 +100,10 @@
                     Logout</button>
                 </form> --}}
 
+                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                    Edit Profile
+                </a>
                 <button class="dropdown-item" href="" data-toggle="modal" data-target="#logoutModal">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout

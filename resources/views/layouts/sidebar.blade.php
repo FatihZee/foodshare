@@ -1,7 +1,7 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center">
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-laugh-wink"></i>
         </div>
@@ -24,18 +24,19 @@
     </li>
 
     @if (Auth::user()->role == 'admin')
-    @if (Route::is('user.index'))
+    @if (Route::is('user.listUser'))
     <li class="nav-item active">
         @else
     <li class="nav-item">
         @endif
-        <a class="nav-link" href="{{ route('user.index') }}">
+        <a class="nav-link" href="{{ route('user.listUser') }}">
             <i class="fas fa-fw fa-users"></i>
             <span>User</span>
         </a>
     </li>
     @endif
 
+    @if (Auth::user()->role == 'admin')
     @if (Route::is('kategori.index'))
     <li class="nav-item active">
         @else
@@ -46,6 +47,7 @@
             <span>Kategori</span>
         </a>
     </li>
+    @endif
 
     @if (Route::is('donasi.index'))
     <li class="nav-item active">
@@ -66,6 +68,13 @@
         <a class="nav-link" href="{{ route('claims.index') }}">
             <i class="fas fa-fw fa-file-invoice"></i>
             <span>Klaim</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('app_rating.index') }}">
+            <i class="fas fa-star"></i>
+            Rating
         </a>
     </li>
 
@@ -91,6 +100,7 @@
             <span>Artikel</span>
         </a>
     </li>
+
     @endif
 
     {{-- @if (Route::is('wishlist.list'))

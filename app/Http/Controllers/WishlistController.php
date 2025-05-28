@@ -35,4 +35,12 @@ class WishlistController extends Controller
 
         return view('wishlist.wishlist_list', compact('wishlists'));
     }
+
+    public function destroy($id)
+    {
+        $wishlist = Wishlist::where('user_id', Auth::id())->findOrFail($id);
+        $wishlist->delete();
+
+    return redirect()->route('wishlist.list')->with('success', 'Wishlist berhasil dihapus!');
+    }
 }

@@ -8,9 +8,11 @@ use App\Http\Controllers\DonaturDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Controllers\AppRatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
@@ -19,10 +21,25 @@ Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.inde
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
     Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
+    
+Route::middleware(['guest'])->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    // Sign Up
+    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
+    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
+});
+
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     // Route wishlist
     Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
     Route::get('/wishlist/create', [WishlistController::class, 'index'])->name('wishlist.create');
     Route::post('/wishlist/store', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::delete('/wishlist/{id}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
@@ -32,15 +49,24 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
     Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
     Route::post('/donasi/store', [DonasiController::class, 'store'])->name('donasi.store');
-    // Route::get('/donasi/edit/{id}', [DonasiController::class, 'edit'])->name('donasi.edit');
-    // Route::post('/donasi/update/{id}', [DonasiController::class, 'update'])->name('donasi.update');
+    Route::get('/donasi/edit/{donasi}', [DonasiController::class, 'edit'])->name('donasi.edit');
+    Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
     // Route Kategori
     Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
     Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
     Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+    // Edit kategori
+    Route::get('/kategori/{id}/edit', [KategoriDonasiController::class, 'edit'])->name('kategori.edit');
+    Route::put('/kategori/{id}', [KategoriDonasiController::class, 'update'])->name('kategori.update');
+
+    // Hapus kategori
+    Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
+
 });
+
+
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->group(function () {
     // Route detail donasi
@@ -52,6 +78,10 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
 
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
     Route::post('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+
+    Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
+    Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
+
 
 });
 
@@ -81,6 +111,30 @@ Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name
 
 
 
-// ---<<< ROuTES MODULES >>>---//
+//rating
+Route::get('/app-rating', [AppRatingController::class, 'index'])->name('app_rating.index');
+Route::get('/app-rating/create', [AppRatingController::class, 'create'])->name('app_rating.create');
+Route::post('/app-rating', [AppRatingController::class, 'store'])->name('app_rating.store');
+Route::delete('/app-rating/{id}', [AppRatingController::class, 'destroy'])->name('app_rating.destroy');
+Route::post('/app-rating', [AppRatingController::class, 'store'])->name('app_rating.store');
+
+//Edit Profile
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'backFromProfile'])->name('profile.back');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+});
+
+// =========================== ROUTE MODULES - FATIH =========================== //
+// Penanggung Jawab : Fatih
+// Deskripsi        : Modul routing terpisah untuk fitur klaim makanan dan notifikasi
+//                    dalam aplikasi. 
+//                    - Fitur Klaim: Menangani proses klaim makanan oleh guest dan user, 
+//                      termasuk form, penyimpanan klaim, dan struk PDF.
+//                    - Fitur Notifikasi: Menangani pengiriman dan manajemen notifikasi 
+//                      kepada pengguna terkait status klaim dan update donasi.
+// Lokasi           : routes/web.php (terstruktur modular)
+// ============================================================================= //
 require __DIR__ . '/modules/claim.php';
 require __DIR__ . '/modules/notification.php';

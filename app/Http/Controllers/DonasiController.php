@@ -6,6 +6,7 @@ use App\Models\Donasi;
 use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\WishlistNotifController;
 
 date_default_timezone_set("Asia/Jakarta");
 
@@ -44,15 +45,18 @@ class DonasiController extends Controller
 
         $validatedData['expiration'] = date("Y-m-d H:i:s", $add30Minutes);
         $validatedData['donor_id'] = Auth::user()->id;
+        $validatedData['status'] = 'available';
 
         // Menyimpan data donasi ke dalam database
-        Donasi::create($validatedData);
+        $donasi = Donasi::create($validatedData);
+        
+        WishlistNotifController::kirim($donasi);
 
         // // Redirect ke halaman donasi.index setelah menyimpan data
         return redirect()->route('donasi.index')->with('success', 'Donasi berhasil ditambahkan.');
     }
 
-    public function delete(Request $request, $id) {
+    public function delete($id) {
         // Mengambil data donasi berdasarkan ID
         $donasi = Donasi::findOrFail($id);
 
@@ -68,5 +72,30 @@ class DonasiController extends Controller
         $kategori = KategoriDonasi::all();
         // Mengembalikan view donasi.detail dengan membawa data donasi
         return view('donasi.detaildonasi', compact('donasi', 'kategori'));
+    }
+
+    public function edit(Donasi $donasi) {
+
+        $kategori = KategoriDonasi::all();
+        
+        return view('donasi.edit', compact('donasi', 'kategori'));
+    }
+
+    public function update (Request $request, Donasi $donasi) {
+        $validatedData = $request->validate([
+            'donor_name' => 'required',
+            'food_name' => 'required',
+            'quantity' => 'required|integer',
+            'location' => 'required',
+            'maps' => 'required',
+            'category_id' => 'required|integer',
+        ]);
+
+        // dd($validatedData);
+
+        $donasi->update($validatedData);
+        $kategori = KategoriDonasi::all();
+
+        return redirect()->route('donasi.detail', compact('donasi', 'kategori'))->with('UpdateDonasi', 'Data updated successfully.');
     }
 }

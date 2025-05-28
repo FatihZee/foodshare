@@ -21,3 +21,6 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
 
     Route::get('/donasi/{donation}/claims', [ClaimController::class, 'donationClaims'])->name('donations.claims');
 });
+
+Route::get('/claim/guest/{donation}', [ClaimController::class, 'guestClaimForm'])->name('claims.guest.form');
+Route::post('/claim/guest/{donation}', [ClaimController::class, 'guestClaimStore'])->name('claims.guest.store');

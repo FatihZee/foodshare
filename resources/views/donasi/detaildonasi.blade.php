@@ -1,6 +1,20 @@
 @extends('layouts.app')
 @section('content')
 
+<style>
+    .buttonwithhover {
+        color: white !important;
+        /* default warna */
+    }
+
+    .buttonwithhover:hover {
+        color: black !important;
+        /* warna pas hover, misal sedikit lebih terang atau gelap */
+        font-weight: bold
+            /* atau efek lain biar keliatan ngehover */
+    }
+</style>
+
 <div>
     <div class="card shadow mb-4">
         <div class="card-header py-3 d-flex align-items-center justify-content-between w-100">
@@ -30,8 +44,10 @@
             <p>Status : {{ $donasi->status }}</p>
             <p>Expired : {{ $donasi->expiration }}</p>
             @if (Auth::user()->role == 'admin' || Auth::user()->role == 'donatur')
-            <a href="{{ route('donasi.index') }}" class="btn btn-info" style="font-weight: 700">Kembali ke Data
+            <a href="{{ route('donasi.index') }}" class="btn btn-info buttonwithhover" style="font-weight: 700">Kembali ke Data
                 Donasi</a>
+
+            <a href="{{ route('donasi.edit', $donasi->id) }}" class="btn btn-warning buttonwithhover" style="font-weight: 700;">Edit Data Donasi</a>
             @endif
         </div>
     </div>
