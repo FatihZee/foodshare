@@ -15,7 +15,6 @@ use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Controllers\AppRatingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
@@ -53,11 +52,11 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
-    // Route Kategori
-    Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
-    Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
-    Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+
+
 });
+
+
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->group(function () {
     // Route detail donasi
@@ -68,11 +67,21 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
 
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
-    Route::patch('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+    Route::post('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
 
     Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
     Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
 
+        // Route Kategori
+    Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
+    Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
+    Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+    // Edit kategori
+    Route::get('/kategori/{id}/edit', [KategoriDonasiController::class, 'edit'])->name('kategori.edit');
+    Route::put('/kategori/{id}', [KategoriDonasiController::class, 'update'])->name('kategori.update');
+
+    // Hapus kategori
+    Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
 
 });
 
@@ -93,6 +102,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
 Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
+Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.show');
+Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
+Route::put('/article/{article}', [ArticleController::class, 'update'])->name('article.update');
+Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
+
+
+
+
 
 //rating
 Route::get('/app-rating', [AppRatingController::class, 'index'])->name('app_rating.index');
