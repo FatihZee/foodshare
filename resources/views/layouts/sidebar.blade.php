@@ -114,13 +114,6 @@
     </a>
     </li> --}}
 
-    <li class="nav-item">
-        <a class="nav-link" href="rating.html">
-            <i class="fas fa-fw fa-star"></i>
-            <span>Rating</span>
-        </a>
-    </li>
-
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">
 
