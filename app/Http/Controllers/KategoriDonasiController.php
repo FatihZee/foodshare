@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class KategoriDonasiController extends Controller
 {
+    // Menampilkan daftar kategori donasi
+    public function indexdonasi()
+    {
+        $kategoriDonasi = KategoriDonasi::all();
+        return view('kategori.indexdonasi', compact('kategoriDonasi'));
+    }
+
     // Menampilkan form untuk membuat kategori
     public function create()
     {
@@ -24,17 +31,36 @@ class KategoriDonasiController extends Controller
             'name' => $request->name,
         ]);
         
-        return redirect()->route('kategori.index')->with('success', 'Kategori Donasi berhasil dibuat!');
+        return redirect()->route('kategori.index')->with('success', 'Kategori Donasi berhasil ditambah!');
     }
 
-    // Menampilkan daftar kategori donasi
-    public function indexdonasi()
+    // Menampilkan form edit
+    public function edit($id)
     {
-        // Mengambil semua data kategori donasi
-        $kategoriDonasi = KategoriDonasi::all();
-        
-        // Mengembalikan view kategori.index dengan membawa data kategoriDonasi
-        return view('kategori.indexdonasi', compact('kategoriDonasi'));
+        $kategori = KategoriDonasi::findOrFail($id);
+        return view('kategori.edit', compact('kategori'));
+    }
 
+    // Memperbarui data kategori
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $kategori = KategoriDonasi::findOrFail($id);
+        $kategori->name = $request->name;
+        $kategori->save();
+
+        return redirect()->route('kategori.index')->with('success', 'Kategori Donasi berhasil diperbarui!');
+    }
+
+    // Menghapus data kategori
+    public function destroy($id)
+    {
+        $kategori = KategoriDonasi::findOrFail($id);
+        $kategori->delete();
+
+        return redirect()->route('kategori.index')->with('success', 'Kategori Donasi berhasil dihapus!');
     }
 }
