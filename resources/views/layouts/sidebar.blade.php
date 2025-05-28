@@ -71,12 +71,18 @@
         </a>
     </li>
 
+@if (Auth::user()->role == 'admin')
+    @if (Route::is('app_rating.index'))
+    <li class="nav-item active">
+        @else
     <li class="nav-item">
-        <a class="nav-link" href="{{ route('app_rating.index') }}">
+        @endif
+       <a class="nav-link" href="{{ route('app_rating.index') }}">
             <i class="fas fa-star"></i>
             Rating
         </a>
     </li>
+    @endif
 
     @if (Auth::user()->role == 'admin')
     @if (Route::is('article.verification'))
