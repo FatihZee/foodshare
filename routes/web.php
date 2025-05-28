@@ -15,7 +15,6 @@ use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Controllers\AppRatingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [LandingPageController::class, 'index'])->name('homepage');
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
