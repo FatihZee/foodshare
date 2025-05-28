@@ -49,8 +49,9 @@ class ArticleController extends Controller
         return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
     }
 
-    public function show(Article $article)
+    public function show($id)
     {
+        $article = Article::findOrFail($id);
         return view('article.show', compact('article'));
     }
     
@@ -61,21 +62,32 @@ class ArticleController extends Controller
 
     public function update(request $request, Article $article)
     {
-        $validateData = $request->validate([
-            'title' => 'required|string',
-            'content' => 'required|string'
+       $request->validate([
+        'title' => 'required|string|max:255',
+        'content' => 'required|string',
+        'video_url' => 'nullable|url',
+        'image' => 'nullable|image|max:2048',
         ]);
 
-        $article->update($validateData);
+        $article->title = $request->title;
+        $article->content = $request->content;
+        $article->video_url = $request->video_url;
 
-        return redirect()->route('article.index')->with('success', 'Article Berhasil Diperbarui.');
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('articles', 'public');
+            $article->image = $path;
+        }
+
+        $article->save();
+
+        return redirect()->route('article.verification')->with('success', 'Artikel berhasil diperbarui.');
     }
 
     public function destroy(Article $article)
     {
         $article->delete();
 
-        return redirect()->route('article.index')->with('Success', 'Article Berhasil Dihapus');
+        return redirect()->route('article.verification')->with('Success', 'Article Berhasil Dihapus');
     }
 
     public function verificationPage()
@@ -93,6 +105,9 @@ class ArticleController extends Controller
 
 
         return redirect()->back()->with('success', 'artikel berhasil diverifikasi.');
+        
+        // $article = Article::all();
+        // return view('article.verification', compact('article'));
     }
 
 }

@@ -97,7 +97,9 @@
           <div class="card-wrapper">
             <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
             <div class="card-body d-flex flex-column">
-              <h5 class="card-title">{{ $article->title }}</h5>
+                <a href="{{ route('article.show', $article->id) }}" class="text-decoration-none text-dark">
+                <h5 class="card-title">{{ $article->title }}</h5>
+                </a>
             </div>
           </div>
         </div>
