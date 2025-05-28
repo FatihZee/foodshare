@@ -68,6 +68,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
 
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
     Route::post('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+    Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
 
     Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
     Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
@@ -105,9 +106,7 @@ Route::post('/article/store', [ArticleController::class, 'store'])->name('articl
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.show');
 Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
 Route::put('/article/{article}', [ArticleController::class, 'update'])->name('article.update');
-Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
-
-
+Route::get('/article/usermanage', [ArticleController::class, 'userManage'])->name('article.usermanage');
 
 
 

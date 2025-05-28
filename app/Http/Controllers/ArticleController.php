@@ -60,27 +60,34 @@ class ArticleController extends Controller
         return view('article.edit', compact('article'));
     }
 
-    public function update(request $request, Article $article)
+    public function update(Request $request, Article $article)
     {
-       $request->validate([
+    $request->validate([
         'title' => 'required|string|max:255',
         'content' => 'required|string',
         'video_url' => 'nullable|url',
         'image' => 'nullable|image|max:2048',
-        ]);
+    ]);
 
-        $article->title = $request->title;
-        $article->content = $request->content;
-        $article->video_url = $request->video_url;
+    $article->title = $request->title;
+    $article->content = $request->content;
+    $article->video_url = $request->video_url;
 
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('articles', 'public');
-            $article->image = $path;
-        }
+    if ($request->hasFile('image')) {
+        $path = $request->file('image')->store('articles', 'public');
+        $article->image = $path;
+    }
 
-        $article->save();
+    $article->is_verified = false; // Set is_verified to false when updating
 
+    $article->save();
+
+    // Cek role user
+    if (Auth::user()->role === 'admin') {
         return redirect()->route('article.verification')->with('success', 'Artikel berhasil diperbarui.');
+    } else {
+        return redirect()->route('article.index')->with('success', 'Artikel berhasil diperbarui.');
+    }
     }
 
     public function destroy(Article $article)
@@ -105,9 +112,13 @@ class ArticleController extends Controller
 
 
         return redirect()->back()->with('success', 'artikel berhasil diverifikasi.');
+    }
+
+    public function userManage() {
+        $user = Auth::user();
+        $articles = \App\Models\Article::where('user_id', $user->id)->get();
         
-        // $article = Article::all();
-        // return view('article.verification', compact('article'));
+        return view('article.usermanage', compact('articles'));
     }
 
 }
