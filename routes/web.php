@@ -52,16 +52,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
-    // Route Kategori
-    Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
-    Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
-    Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
-    // Edit kategori
-    Route::get('/kategori/{id}/edit', [KategoriDonasiController::class, 'edit'])->name('kategori.edit');
-    Route::put('/kategori/{id}', [KategoriDonasiController::class, 'update'])->name('kategori.update');
 
-    // Hapus kategori
-    Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
 
 });
 
@@ -81,6 +72,16 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
     Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
     Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
 
+        // Route Kategori
+    Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
+    Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
+    Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
+    // Edit kategori
+    Route::get('/kategori/{id}/edit', [KategoriDonasiController::class, 'edit'])->name('kategori.edit');
+    Route::put('/kategori/{id}', [KategoriDonasiController::class, 'update'])->name('kategori.update');
+
+    // Hapus kategori
+    Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
 
 });
 
