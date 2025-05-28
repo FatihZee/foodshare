@@ -147,7 +147,7 @@
             </div>
             <div class="form-group">
                 <label for="phone">Your Phone</label>
-                <input type="text" name="phone" id="phone" value="{{ old('phone') }}" placeholder="+62xxxxxxxxxx" required>
+                <input type="text" name="phone" id="phone" value="{{ old('phone', ) }}" placeholder="62xxxxxxxxx" required>
                 @error('phone')
                 <small class="text-danger">{{ $message }}</small>
                 @enderror
