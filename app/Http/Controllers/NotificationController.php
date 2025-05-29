@@ -9,7 +9,7 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = Notification::where('user_id', 1)
+        $notifications = Notification::where('user_id', auth()->id())
             ->latest()
             ->take(10)
             ->get();
@@ -19,7 +19,7 @@ class NotificationController extends Controller
 
     public function markAsRead(Request $request)
     {
-        Notification::where('user_id', 1)
+        Notification::where('user_id', auth()->id())
             ->where('is_read', false)
             ->update(['is_read' => true]);
 

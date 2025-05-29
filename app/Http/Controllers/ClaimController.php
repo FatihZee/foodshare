@@ -49,7 +49,6 @@ class ClaimController extends Controller
             $donation = Donasi::findOrFail($request->donation_id);
             $user = Auth::user();
 
-            // Tambahan: Cek apakah user sudah login
             if (!$user) {
                 return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
             }
