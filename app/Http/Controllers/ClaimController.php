@@ -27,8 +27,18 @@ class ClaimController extends Controller
 
     public function create()
     {
-        $donations = Donasi::all();
-        return view('claims.create', compact('donations'));
+        $donations = Donasi::with('category')->where('status', 'available')->get();
+
+        $claimedDonationIds = [];
+
+        if (Auth::check()) {
+            $claimedDonationIds = Claim::where('user_id', Auth::id())
+                ->pluck('donation_id')
+                ->map(fn($id) => (int) $id)
+                ->toArray();
+        }
+
+        return view('claims.create', compact('donations', 'claimedDonationIds'));
     }
 
     public function store(Request $request)
@@ -39,8 +49,21 @@ class ClaimController extends Controller
             $donation = Donasi::findOrFail($request->donation_id);
             $user = Auth::user();
 
+            // Tambahan: Cek apakah user sudah login
+            if (!$user) {
+                return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+            }
+
             if ($donation->quantity <= 0) {
                 return back()->with('error', 'Makanan sudah habis!');
+            }
+
+            $existingClaim = Claim::where('user_id', $user->id)
+                ->where('donation_id', $donation->id)
+                ->first();
+
+            if ($existingClaim) {
+                return back()->with('error', 'Anda sudah pernah klaim donasi ini.');
             }
 
             $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
