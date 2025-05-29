@@ -42,8 +42,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(function () {
-    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-
     // Route Donasi
     Route::get('/donasi', [DonasiController::class, 'index'])->name('donasi.index');
     Route::get('/donasi/create', [DonasiController::class, 'getCreateForm'])->name('donasi.create');
@@ -53,6 +51,10 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
 
 
+});
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':donatur'])->group(function () {
+    Route::get('/donatur/dashboard', [DonaturDashboardController::class, 'index'])->name('dashboard.donatur');
 
 });
 
@@ -66,8 +68,11 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->g
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
 
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard.admin');
+
     Route::get('/article/verify', [ArticleController::class, 'verificationPage'])->name('article.verification');
     Route::post('/article/verify/{id}', [ArticleController::class, 'verify'])->name('article.verify');
+    Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
 
     Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
     Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
@@ -105,9 +110,7 @@ Route::post('/article/store', [ArticleController::class, 'store'])->name('articl
 Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.show');
 Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
 Route::put('/article/{article}', [ArticleController::class, 'update'])->name('article.update');
-Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
-
-
+Route::get('/article/usermanage', [ArticleController::class, 'userManage'])->name('article.usermanage');
 
 
 
