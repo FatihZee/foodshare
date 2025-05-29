@@ -29,18 +29,32 @@
   }
 
   /* Styling untuk tombol tambah artikel */
-  .btn-custom {
+  .btn-custom-orange {
     background-color: #ff4a17;
-    border: none;
     color: white;
-    font-size: 18px; 
-    padding: 10px 25px; 
-    border-radius: 5px; 
+    border: none;
+    padding: 12px 32px;
+    font-size: 18px;
+    border-radius: 8px;
   }
 
-  .btn-custom:hover {
+  .btn-custom-orange:hover {
     background-color: #e04314;
   }
+
+  .btn-custom-grey {
+    background-color: #444444;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+
+  .btn-custom-grey:hover {
+    background-color: #444444;
+  }
+
 
   /* Menambahkan jarak bawah untuk tombol */
   .add-article-btn {
@@ -111,39 +125,11 @@
     @endforelse
   </div>
 
-  <!-- Tombol Tambah Artikel (selalu berada di bawah daftar artikel) -->
-  <div class="add-article-btn">
-    <a href="{{ route('article.create') }}" class="btn btn-custom btn-sm">Tambah Artikel</a>
+  <div class="d-flex justify-content-center mt-5">
+    <a href="{{ route('article.create') }}" class="btn btn-custom-orange me-10">Tambah Artikel</a>
+    <a href="{{ route('article.usermanage') }}" class="btn btn-custom-grey">Lihat Daftar Article</a>
   </div>
+
 </div>
-
-<!-- Modal Delete Confirmation -->
-<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-body text-center">
-        <p class="fs-5">Are you sure you want to delete this article?</p>
-        <div class="d-flex justify-content-center gap-3">
-          <button type="button" class="btn btn-success" id="confirmDeleteBtn">Yes, Delete</button>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  let deleteForm;
-  function confirmDelete(event, form) {
-    event.preventDefault();
-    deleteForm = form;
-    const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
-    modal.show();
-  }
-
-  document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
-    if (deleteForm) deleteForm.submit();
-  });
-</script>
 
 @endsection
