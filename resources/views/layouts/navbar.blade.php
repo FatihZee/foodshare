@@ -34,6 +34,9 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('claims.index') }}">Lihat Claim</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('app_rating.index') }}">Reviews</a>
+            </li>
         </ul>
     </div>
 

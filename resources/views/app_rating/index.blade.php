@@ -13,15 +13,21 @@
                 @if(Auth::user()->role === 'admin')
                     <th>Aksi</th>
                 @endif
-
-                
             </tr>
         </thead>
         <tbody>
             @forelse($ratings as $rating)
                 <tr>
                     <td>{{ $rating->user->name ?? 'Anonymous'}}</td>
-                    <td>{{ $rating->rating }}</td>
+                    <td>
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= $rating->rating)
+                                <span style="color: #ff4a17">★</span>
+                            @else
+                                <span style="color: #ccc">☆</span>
+                            @endif
+                        @endfor
+                    </td>
                     <td>{{ $rating->comment }}</td>
                     <td>{{ $rating->created_at->format('d-m-Y H:i') }}</td>
                     <td>
@@ -39,7 +45,6 @@
                     <td colspan="5" class="text-center">Belum ada rating.</td>
                 </tr>
             @endforelse
-
         </tbody>
     </table>
 </div>
