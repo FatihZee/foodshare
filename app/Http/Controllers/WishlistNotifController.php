@@ -6,6 +6,7 @@ use App\Models\Wishlist;
 use App\Models\Donasi;
 use Illuminate\Support\Facades\Log;
 use App\Helpers\FonnteHelper;
+use App\Helpers\WishlistMessageHelper;
 
 class WishlistNotifController extends Controller
 {
@@ -36,7 +37,7 @@ class WishlistNotifController extends Controller
             }
 
             $phone = preg_replace('/^0/', '62', $user->phone);
-            $message = "Hai {$user->name}, ada donasi baru untuk kategori yang kamu minati: *{$donasi->food_name}*. Segera cek!";
+            $message = WishlistMessageHelper::generateWishlistMessage($user, $donasi);
 
             Log::info("WishlistNotif: Kirim WA ke {$user->name} ({$phone})");
 

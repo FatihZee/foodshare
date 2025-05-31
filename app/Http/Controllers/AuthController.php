@@ -26,14 +26,12 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $role = Auth::user()->role;
 
-            // dd($role);
-
             if ($role == 'admin') {
-                return redirect()->intended('/dashboard');
+                return redirect()->intended('/admin/dashboard');
             } elseif ($role == 'user') {
                 return redirect()->intended('/user');
             } elseif ($role == 'donatur') {
-                return redirect()->intended('/dashboard');
+                return redirect()->intended('/donatur/dashboard');
             } else {
                 return redirect()->intended('/sr');
             }
@@ -55,20 +53,27 @@ class AuthController extends Controller
         return redirect('/');
     }
 
+    //melakukan registrasi user
     public function signUpPage()
     {
         return view('register.index', ['title' => 'Sign Up']);
     }
         public function signUp(Request $request)
     {
+        // Pastikan array $messages didefinisikan DI SINI, sebelum $request->validate()
+        $messages = [
+            'phone.regex' => 'Nomor telepon harus dimulai dengan "62".',
+        ];
+
+        // Pastikan Anda meneruskan $messages sebagai argumen kedua ke validate()
         $validated = $request->validate([
             'role' => 'required|in:user,admin,sr,donatur',
             'name' => 'required|string|max:255',
             'email' => 'nullable|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required',
-            'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
-        ]);
+            'phone' => ['required', 'string', 'regex:/^62[0-9]{9,12}$/', 'unique:users'], // Pastikan regex sudah benar
+        ], $messages); // <-- PASTIKAN $messages ADA DI SINI
 
         $validated['password'] = Hash::make($validated['password']);
 
