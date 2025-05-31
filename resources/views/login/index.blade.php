@@ -210,8 +210,11 @@
                 <div class="card-body p-0">
                     <div class="row">
                         <!-- Left Side Image -->
-                        <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
+                        <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center bg-login-image">
+                            <img src="{{ asset('img/login-image.png') }}" style="max-width: 80%; height: auto; border-radius: 15px;">
+                        </div>
 
+                        
                         <!-- Right Side Form -->
                         <div class="col-lg-6">
                             <div class="p-5">

@@ -213,8 +213,7 @@
                                         @csrf
                                         {{-- Role (Dropdown) --}}
                                         <div class="form-group">
-                                            <label for="role">Role</label>
-                                            <select name="role" id="role" class="form-control" required>
+                                            <select name="role" class="form-control" id="role" required style="border-radius: 50px; height: 50px;">
                                                 <option value="" disabled {{ old('role') ? '' : 'selected' }}>-- Select Role --</option>
                                                 <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>User</option>
                                                 <option value="sr" {{ old('role') == 'sr' ? 'selected' : '' }}>Senior Resident</option>

@@ -1837,6 +1837,13 @@ section,
   margin-right: 8px;
   color: var(--accent-color);
 }
+.bg-login-image {
+    background: url('/assets/img/login-image.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100%;
+}
 
 /*--------------------------------------------------------------
 # Starter Section Section
