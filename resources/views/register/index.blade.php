@@ -244,7 +244,7 @@
 
                                         {{-- Phone --}}
                                         <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" name="phone"
+                                            <input type="number" class="form-control form-control-user" name="phone"
                                                 placeholder="62xxxxxxxxx" value="{{ old('phone') }}" required>
                                             @error('phone')
                                                 <small class="text-danger">{{ $message }}</small>
