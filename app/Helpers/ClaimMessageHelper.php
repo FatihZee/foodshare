@@ -19,6 +19,7 @@ class ClaimMessageHelper
             . "━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
             . "✅ Mohon datang tepat waktu dan tunjukkan nomor antrean Anda kepada petugas.\n"
             . "🙏 Terima kasih telah menjadi bagian dari FoodShare! Tetap berbagi dan sebarkan kebaikan! ❤️\n"
-            . "#FoodShare #BerbagiItuPeduli";
+            . "#FoodShare #BerbagiItuPeduli\n\n"
+            . "🆘 *Ketik 'Halo' jika ingin mendapatkan bantuan lebih lanjut.*";
     }
 }

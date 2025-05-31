@@ -9,8 +9,15 @@
     </div>
 @endif
 
+@if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
 <div class="row">
     @foreach ($donations as $donation)
+
         <div class="col-md-4 mb-4">
             <div class="card shadow">
                 <div class="card-header py-3">
@@ -22,13 +29,31 @@
                     <p><strong>Jenis:</strong> {{ $donation->category->name ?? 'N/A' }}</p>
                     <p><strong>Lokasi:</strong> {{ $donation->location }}</p>
                     <p><strong>Kadaluwarsa:</strong> {{ $donation->expiration }}</p>
-                    <form action="{{ route('claims.store') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="donation_id" value="{{ $donation->id }}">
-                        <input type="hidden" name="status" value="pending">
-                        <input type="hidden" name="claim_time" value="{{ now() }}">
-                        <button type="submit" class="btn btn-success btn-block">Klaim Makanan</button>
-                    </form>
+
+                    @php
+                        $sudahKlaim = false;
+                        if (isset($claimedDonationIds) && is_array($claimedDonationIds)) {
+                            $sudahKlaim = in_array((int) $donation->id, $claimedDonationIds);
+                        }
+                    @endphp
+
+                    @if($sudahKlaim)
+                        <button type="button" class="btn btn-secondary btn-block" disabled>
+                            Sudah Diklaim
+                        </button>
+                    @else
+                        <form action="{{ route('claims.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="donation_id" value="{{ $donation->id }}">
+                            <input type="hidden" name="status" value="pending">
+                            <input type="hidden" name="claim_time" value="{{ now() }}">
+
+                            <button type="submit" class="btn btn-success btn-block">
+                                Klaim Makanan
+                            </button>
+                        </form>
+                    @endif
+
                 </div>
             </div>
         </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Donasi;
 use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PenerimaController extends Controller
 {
@@ -20,10 +21,17 @@ class PenerimaController extends Controller
         // // Mengembalikan view donasi.index dengan membawa data donasi
         // return view('user.index', compact('donasi', 'kategori'));
 
-        $donations = Donasi::all();
+        $donations = Donasi::with('category')->where('status', 'available')->get();
         $categories = KategoriDonasi::all();
-        return view('claims.create', compact('donations', 'categories'));
 
+        $claimedDonationIds = [];
+        if (Auth::check()) {
+            $claimedDonationIds = \App\Models\Claim::where('user_id', Auth::id())
+                ->pluck('donation_id')
+                ->map(fn($id) => (int) $id)
+                ->toArray();
+        }
+
+        return view('claims.create', compact('donations', 'categories', 'claimedDonationIds'));
     }
-
 }
