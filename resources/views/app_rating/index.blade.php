@@ -10,7 +10,11 @@
                 <th>Rating</th>
                 <th>Komentar</th>
                 <th>Tanggal</th>
-                <th>Aksi</th>
+                @if(Auth::user()->role === 'admin')
+                    <th>Aksi</th>
+                @endif
+
+                
             </tr>
         </thead>
         <tbody>
@@ -21,7 +25,7 @@
                     <td>{{ $rating->comment }}</td>
                     <td>{{ $rating->created_at->format('d-m-Y H:i') }}</td>
                     <td>
-                        @if($rating->user_id == Auth::id())
+                        @if(Auth::user()->role === 'admin')
                         <form action="{{ route('app_rating.destroy', $rating->id) }}" method="POST" onsubmit="return confirm('Hapus rating ini?')">
                             @csrf
                             @method('DELETE')
@@ -35,6 +39,7 @@
                     <td colspan="5" class="text-center">Belum ada rating.</td>
                 </tr>
             @endforelse
+
         </tbody>
     </table>
 </div>
