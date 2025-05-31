@@ -1,19 +1,20 @@
 <?php
 
-use App\Http\Controllers\AdminDashboardController;
-use App\Http\Controllers\ArticleController;
+use App\Http\Middleware\CheckUser;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DonasiController;
-use App\Http\Controllers\DonaturDashboardController;
-use App\Http\Controllers\KategoriDonasiController;
-use App\Http\Controllers\LandingPageController;
-use App\Http\Controllers\PenerimaController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\WishlistController;
-use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PenerimaController;
+use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\AppRatingController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\SRDashboardController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\KategoriDonasiController;
+use App\Http\Controllers\DonaturDashboardController;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
@@ -128,6 +129,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
 });
+
+Route::get('/sr', [SRDashboardController::class, 'index'])->name('sr.dashboard');
 
 // =========================== ROUTE MODULES - FATIH =========================== //
 // Penanggung Jawab : Fatih

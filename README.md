@@ -1,66 +1,270 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1c5d74,100:0d1e25&height=160&text=Welcome%20to%20FoodShare&fontSize=45&fontColor=F5F5F5&fontAlignY=45&animation=twinkling&desc=Reducing%20Food%20Waste%20in%20Campus%20Ecosystem&descSize=25&descAlignY=80&section=header" />
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PHP Version](https://img.shields.io/badge/PHP-8.3-blue)](https://www.php.net/releases/8.3/)
+[![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red)](https://laravel.com)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-orange)](https://www.mysql.com/)
 
-## About Laravel
+**FoodShare** adalah platform berbasis web yang dirancang khusus untuk mengurangi pemborosan makanan di lingkungan kampus. Dengan menghubungkan kantin, individu, atau penyelenggara acara kampus sebagai *donatur* dengan mahasiswa yang membutuhkan makanan, FoodShare menciptakan ekosistem berbagi yang efisien, inklusif, dan berkelanjutan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📖 Daftar Isi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- [Latar Belakang](#-latar-belakang)
+- [Tujuan Proyek](#-tujuan-proyek)
+- [Fitur Utama](#-fitur-utama)
+- [Teknologi yang Digunakan](#️-teknologi-yang-digunakan)
+- [Arsitektur Sistem](#-arsitektur-sistem)
+- [Roles & Hak Akses](#-roles--hak-akses)
+- [Alur Kerja Sistem](#-alur-kerja-sistem)
+- [Instalasi dan Setup](#-instalasi-dan-setup)
+- [Konfigurasi Environment](#-konfigurasi-environment)
+- [Database Schema](#-database-schema)
+- [API Documentation](#-api-documentation)
+- [Testing](#-testing)
+- [Deployment](#-deployment)
+- [Timeline Pengembangan](#-timeline-pengembangan)
+- [Tim Pengembang](#-tim-pengembang)
+- [Kontribusi](#-kontribusi)
+- [Lisensi](#-lisensi)
+- [FAQ](#-faq)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🌍 Latar Belakang
 
-## Learning Laravel
+### Masalah Global Food Waste
+Menurut laporan FAO (Food and Agriculture Organization), sekitar **30-40% makanan di dunia terbuang** setiap tahunnya. Di Indonesia, pemborosan makanan mencapai **23-48 kg per kapita per tahun**. Sementara itu, banyak mahasiswa mengalami kesulitan finansial dan tidak mampu membeli makanan yang layak setiap harinya.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Kondisi di Lingkungan Kampus
+Di lingkungan kampus, berbagai sumber pemborosan makanan sering terjadi:
+- **Kantin kampus** yang memiliki makanan berlebih di akhir hari
+- **Acara-acara kampus** (seminar, workshop, rapat) yang menyisakan makanan
+- **Mahasiswa atau dosen** yang membeli makanan berlebihan
+- **Katering organisasi** yang overestimate jumlah peserta
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Dampak Negatif
+Pemborosan makanan ini berdampak pada:
+- **Lingkungan**: Emisi gas rumah kaca dari pembusukan makanan
+- **Ekonomi**: Kerugian finansial bagi penyedia makanan
+- **Sosial**: Ketimpangan akses terhadap makanan berkualitas
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**FoodShare hadir sebagai solusi digital** untuk menjembatani kesenjangan ini dengan menciptakan platform yang menghubungkan surplus makanan dengan mahasiswa yang membutuhkan.
 
-## Laravel Sponsors
+## 🎯 Tujuan Proyek
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Tujuan Utama
+1. **Mengurangi Food Waste**: Mengurangi jumlah makanan terbuang di lingkungan kampus hingga 70%
+2. **Meningkatkan Food Security**: Memastikan mahasiswa mendapat akses makanan berkualitas
+3. **Membangun Komunitas Peduli**: Menciptakan kultur berbagi di lingkungan kampus
+4. **Edukasi Berkelanjutan**: Meningkatkan kesadaran tentang pentingnya mengurangi food waste
 
-### Premium Partners
+### Tujuan Spesifik
+- Menyalurkan minimal **porsi makanan** kepada mahasiswa
+- Melibatkan minimal **donatur aktif** (kantin, UKM, individu)
+- Mencapai **response time < 30 menit** untuk klaim donasi makanan
+- Membangun database **artikel edukasi** tentang ketahanan pangan
+- Mendukung pencapaian **SDGs Goal 2: Zero Hunger** dan **Goal 12: Responsible Consumption**
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 🚀 Fitur Utama
 
-## Contributing
+### 1. 📦 Manajemen Donasi Makanan
+- **CRUD Donasi Lengkap**: Donatur dapat menambah, mengedit, melihat, dan menghapus donasi
+- **Kategori Makanan**: Klasifikasi berdasarkan jenis (makanan berat, snack, minuman, buah)
+- **Status Tracking**: Real-time status (Tersedia, Diklaim, Diambil, Expired)
+- **Estimasi Porsi**: Informasi jumlah porsi yang tersedia
+- **Expired Time**: Sistem otomatis menandai makanan yang sudah kadaluarsa
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. 🎯 Sistem Klaim Cerdas
+- **Quick Claim**: Mahasiswa dapat mengklaim makanan dengan satu klik
+- **Queue System**: Sistem antrian jika banyak yang ingin mengklaim
+- **Instant Notification**: Notifikasi WhatsApp langsung saat berhasil mengklaim
 
-## Code of Conduct
+### 3. 📱 Notifikasi Multi-Channel
+- **WhatsApp Integration**: Notifikasi real-time via WhatsApp API Fonnte
+- **In-App Notification**: Push notification dalam aplikasi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. 🚨 Food Rescue System
+- **Auto-Trigger**: Sistem otomatis mengaktifkan rescue jika makanan tidak diklaim dalam 30 menit
+- **Food Rescuer Network**: Jaringan sukarelawan yang siap mengambil makanan
+- **Emergency Distribution**: Distribusi darurat ke tempat-tempat yang membutuhkan
 
-## Security Vulnerabilities
+### 5. 👤 Anonymous Mode
+- **Guest Access**: Donatur dan penerima dapat berpartisipasi tanpa registrasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 6. 📊 Dashboard Role-Based
+#### Admin Dashboard
+- **User Management**: Kelola semua pengguna dan role mereka
+- **Content Moderation**: Validasi donasi dan artikel yang disubmit
+- **System Settings**: Konfigurasi sistem dan parameter aplikasi
 
-## License
+#### Donatur Dashboard
+- **Donation History**: Riwayat lengkap semua donasi yang pernah dibuat
+- **Performance Metrics**: Statistik tingkat klaim dan feedback
+- **Quick Donation**: Fitur donation cepat untuk donatur reguler
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### Penerima Dashboard
+- **Available Food**: Daftar makanan yang tersedia untuk diklaim
+- **Claim History**: Riwayat makanan yang pernah diklaim
+- **Wishlist**: Daftar makanan yang diinginkan
+- **Review System**: Memberikan review dan rating untuk donasi
+
+### 7. 📚 Artikel Edukasi & Community
+- **Educational Content**: Artikel tentang food waste, nutrition, dan sustainability
+- **Success Stories**: Showcase dampak positif dari aktivitas berbagi
+- **Seasonal Campaigns**: Kampanye khusus pada momen tertentu (Ramadan, dll)
+
+### 8. 🎁 Wishlist & Request System
+- **Matching Algorithm**: Sistem yang mencocokkan donasi dengan wishlist
+
+### 9. 📈 Analytics & Reporting
+- **Real-time Dashboard**: Dashboard real-time untuk monitoring aktivitas
+
+## 🛠️ Teknologi yang Digunakan
+
+### Backend Technologies
+| Komponen | Teknologi | Versi | Deskripsi |
+|----------|-----------|-------|-----------|
+| **Web Framework** | Laravel | 12.x | Framework PHP modern dengan arsitektur MVC |
+| **Database** | MySQL | 8.0+ | Relational database untuk data utama |
+| **Cache** | Redis | 7.0+ | In-memory cache untuk performa optimal |
+| **Queue** | Laravel Queue | - | Background job processing |
+| **File Storage** | Laravel Storage | - | File upload dan management |
+
+### Frontend Technologies
+| Komponen | Teknologi | Versi | Deskripsi |
+|----------|-----------|-------|-----------|
+| **CSS Framework** | Bootstrap | 3.x | Utility-first CSS framework |
+| **Template Engine** | Blade | - | Laravel templating engine |
+| **JavaScript** | Normal | 3.x | Lightweight reactive framework |
+| **Icons** | Font Awesome | 2.x | Beautiful hand-crafted SVG icons |
+| **Charts** | Chart.js | 4.x | Interactive charts dan graphs |
+
+### Integration & Services
+| Service | Provider | Purpose |
+|---------|----------|---------|
+| **WhatsApp API** | Fonnte | Notifikasi dan authentication |
+| **Maps** | Google Maps API | Location services |
+
+### Development Tools
+| Tool | Purpose |
+|------|---------|
+| **Composer** | PHP dependency management |
+| **PHPUnit** | Unit testing framework |
+| **Laravel Dusk** | Browser testing |
+| **Prettier** | Code style fixing |
+
+## 📊 Arsitektur Sistem
+
+### 1. Use Case Diagram
+```
+                           ┌────────────────────────┐
+                           │        <<System>>      │
+                           │       FoodShare App    │
+                           └────────────────────────┘
+                                      ▲
+        ┌─────────────────────────────┼────────────────────────────┐
+        │                             │                            │
+┌─────────────┐               ┌──────────────┐              ┌──────────────┐
+│    Admin    │               │   Donatur    │              │  Mahasiswa   │
+└─────────────┘               └──────────────┘              └──────────────┘
+        │                             │                            │
+        │                             │                            │
+        ▼                             ▼                            ▼
+┌────────────────────┐      ┌────────────────────┐       ┌────────────────────┐
+│ Kelola Pengguna     │     │ Tambah Donasi       │       │ Lihat Donasi       │
+└────────────────────┘      └────────────────────┘       └────────────────────┘
+        │                             │                            │
+        ▼                             ▼                            ▼
+┌────────────────────┐      ┌────────────────────┐       ┌────────────────────┐
+│ Kelola Kategori     │     │ Edit / Hapus Donasi │       │ Klaim Donasi       │
+└────────────────────┘      └────────────────────┘       └────────────────────┘
+        │                             │                            │
+        ▼                             ▼                            ▼
+┌────────────────────┐      ┌────────────────────┐       ┌────────────────────┐
+│ Validasi Artikel    │     │ Tulis Artikel       │       │ Beri Ulasan/Rating │
+└────────────────────┘      └────────────────────┘       └────────────────────┘
+        │                                                     │
+        ▼                                                     ▼
+┌────────────────────┐                                ┌────────────────────┐
+│ Hapus Ulasan/Rating│                                │ Kelola Wishlist     │
+└────────────────────┘                                └────────────────────┘
+
+```
+
+## 🧩 Roles & Hak Akses
+
+### 1. 👨‍💼 Admin (Super User)
+#### Hak Akses:
+- ✅ **Full System Access**: Akses ke seluruh fitur aplikasi
+- ✅ **User Management**: CRUD semua pengguna dan role
+- ✅ **Content Moderation**: Approve/reject donasi dan artikel
+- ✅ **System Configuration**: Mengatur parameter sistem
+- ✅ **Analytics Access**: Melihat semua laporan dan statistik
+- ✅ **Database Management**: Backup dan maintenance database
+
+#### Fitur Khusus:
+- Dashboard administrator lengkap
+- Sistem notifikasi untuk aktivitas mencurigakan
+- Tools untuk moderasi konten
+- Export data untuk reporting
+- Sistem audit trail
+
+### 2. 🍽️ Donatur (Kantin/Individu/UKM)
+#### Hak Akses:
+- ✅ **Donation Management**: CRUD donasi makanan mereka sendiri
+- ✅ **Category Management**: Mengelola kategori makanan
+- ✅ **Article Publishing**: Menulis artikel edukasi (perlu approval admin)
+- ✅ **Analytics**: Melihat statistik donasi mereka
+- ✅ **Profile Management**: Update profil dan informasi kontak
+
+#### Pembatasan:
+- ❌ Tidak bisa mengakses user management
+- ❌ Tidak bisa mengubah sistem settings
+
+#### Sub-roles:
+- **Kantin**: Donatur resmi kampus dengan fitur tambahan
+- **Individual**: Mahasiswa/dosen yang sesekali berdonasi
+- **Organization**: UKM atau organisasi kampus
+
+### 3. 🎓 Mahasiswa/User (Penerima)
+#### Hak Akses:
+- ✅ **Browse Donations**: Melihat semua donasi yang tersedia
+- ✅ **Claim Food**: Mengklaim makanan yang dibutuhkan
+- ✅ **Wishlist Management**: Mengelola wishlist makanan
+- ✅ **Review System**: Memberikan rating dan review
+- ✅ **History Access**: Melihat riwayat klaim mereka
+
+#### Pembatasan:
+- ❌ Tidak bisa membuat donasi (kecuali upgrade ke donatur)
+- ❌ Tidak bisa mengakses data pengguna lain
+- ❌ Tidak bisa melihat analytics global
+
+#### Fitur Khusus:
+- Quick claim dengan satu tap
+- Notifikasi personal untuk makanan sesuai wishlist
+- Point system untuk user aktif
+- Priority access berdasarkan kebutuhan
+
+### 4. 🚨 Food Rescuer (Special Role)
+#### Hak Akses:
+- ✅ **Rescue Access**: Akses ke makanan yang tidak diklaim
+- ✅ **Emergency Distribution**: Distribusi darurat
+- ✅ **Rescue History**: Riwayat aktivitas rescue
+
+#### Tanggung Jawab:
+- Mengambil makanan yang tidak diklaim dalam 30 menit
+- Mendistribusikan ke tempat-tempat yang membutuhkan
+- Melaporkan kondisi makanan yang direscue
+- Koordinasi dengan admin untuk improvement sistem
+
+### 5. 👤 Anonymous User (Guest)
+#### Hak Akses Terbatas:
+- ✅ **Browse Limited**: Melihat donasi
+- ✅ **Quick Claim**: Klaim dengan download PDF
+- ✅ **Article Access**: Membaca artikel edukasi
+
+#### Pembatasan:
+- ❌ Tidak ada history
+- ❌ Tidak ada wishlist
+- ❌ Tidak ada review system
+- ❌ Limited notifications
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4daec8,100:091519&height=100&section=footer" />
