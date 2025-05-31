@@ -9,6 +9,9 @@
             --accent-color: #2563eb;
             --bg-color: #f9fafb;
             --text-color: #1f2937;
+            --error-bg: #fee2e2;
+            --error-border: #f87171;
+            --secondary-color: #6b7280;
         }
 
         * {
@@ -55,17 +58,40 @@
             width: 100%;
             padding: 12px;
             margin-top: 25px;
-            background-color: var(--primary-color);
-            color: white;
             border: none;
             border-radius: 8px;
             font-size: 16px;
             cursor: pointer;
+            color: white;
+            text-align: center;
+            text-decoration: none;
             transition: background-color 0.3s ease;
         }
 
-        .btn:hover {
+        .btn-primary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
             background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4b5563; /* darker gray */
+        }
+
+        .alert {
+            background-color: var(--error-bg);
+            color: var(--error-border);
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--error-border);
+            border-radius: 6px;
         }
 
         @media (max-width: 600px) {
@@ -83,16 +109,24 @@
     <div class="container">
         <h2>Form Klaim Makanan</h2>
 
+        @if(session('error'))
+            <div class="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <p><strong>Nama Makanan:</strong> {{ $donation->food_name }}</p>
         <p><strong>Jumlah Tersisa:</strong> {{ $donation->quantity }}</p>
         <p><strong>Lokasi:</strong> {{ $donation->location }}</p>
-        <p><strong>Kadaluwarsa:</strong> {{ $donation->expiration }}</p>
+        <p><strong>Kadaluwarsa:</strong> {{ \Carbon\Carbon::parse($donation->expiration)->format('d-m-Y') }}</p>
         <p><strong>Nomor Antrian Anda:</strong> {{ $queueNumber }}</p>
 
         <form action="{{ route('claims.guest.store', $donation->id) }}" method="POST">
             @csrf
-            <button type="submit" class="btn">Klaim Sekarang</button>
+            <button type="submit" class="btn btn-primary">Klaim Sekarang</button>
         </form>
+
+        <a href="{{ route('landingpage.index') }}" class="btn btn-secondary">Kembali ke Beranda</a>
     </div>
 </body>
 </html>
