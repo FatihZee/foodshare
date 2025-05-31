@@ -72,15 +72,9 @@
                     </tr>
                     @endforelse
 
-
                     @foreach ($claims as $claim)
                     
                     @endforeach
-                    {{-- @if($claims->isEmpty())
-                    <tr>
-                        <td colspan="6" class="text-center">Belum ada klaim.</td>
-                    </tr>
-                    @endif --}}
                 </tbody>
             </table>
         </div>

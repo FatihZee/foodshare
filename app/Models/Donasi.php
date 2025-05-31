@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\KategoriDonasi;
 
 class Donasi extends Model
 {
@@ -22,4 +23,9 @@ class Donasi extends Model
         'status',
         'category_id',
     ];
+    
+    public function category()
+    {
+        return $this->belongsTo(KategoriDonasi::class, 'category_id');
+    }
 }

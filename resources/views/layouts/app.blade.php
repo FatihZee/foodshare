@@ -76,11 +76,13 @@
 
         <!-- Sidebar -->
         @php
-        $user = Auth::user();
+            $user = Auth::user();
         @endphp
-        @if ($user->role != 'user')
-        @include('layouts.sidebar')
+
+        @if ($user->role != 'user' && $user->role != 'sr')
+            @include('layouts.sidebar')
         @endif
+
         <!-- End of Sidebar -->
 
         <!-- Content Wrapper -->
