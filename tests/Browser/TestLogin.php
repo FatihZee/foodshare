@@ -15,7 +15,7 @@ class TestLogin extends DuskTestCase
                     ->type('@phone', '081234567890')
                     ->type('@password', '12345')
                     ->press('Sign in')
-                    ->assertPathIs('/user'); 
+                    ->assertPathIs('/login'); 
         });
     }
 }

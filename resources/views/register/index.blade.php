@@ -213,7 +213,7 @@
                                         @csrf
                                         {{-- Role (Dropdown) --}}
                                         <div class="form-group">
-                                            <select name="role" class="form-control" id="role" required style="border-radius: 50px; height: 50px;">
+                                            <select dusk="role" id="role" name="role" class="form-control" id="role" required style="border-radius: 50px; height: 50px;">
                                                 <option value="" disabled {{ old('role') ? '' : 'selected' }}>-- Select Role --</option>
                                                 <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>User</option>
                                                 <option value="sr" {{ old('role') == 'sr' ? 'selected' : '' }}>Senior Resident</option>
@@ -226,7 +226,7 @@
 
                                         {{-- Name --}}
                                         <div class="form-group">
-                                            <input type="text" class="form-control form-control-user" name="name"
+                                            <input dusk="name" id="name" type="text" class="form-control form-control-user" name="name"
                                                 placeholder="Your Name" value="{{ old('name') }}" required>
                                             @error('name')
                                                 <small class="text-danger">{{ $message }}</small>
@@ -235,7 +235,7 @@
 
                                         {{-- Email --}}
                                         <div class="form-group">
-                                            <input type="email" class="form-control form-control-user" name="email"
+                                            <input dusk="email" id="email" type="email" class="form-control form-control-user" name="email"
                                                 placeholder="Email Address" value="{{ old('email') }}">
                                             @error('email')
                                                 <small class="text-danger">{{ $message }}</small>
@@ -244,7 +244,7 @@
 
                                         {{-- Phone --}}
                                         <div class="form-group">
-                                            <input type="number" class="form-control form-control-user" name="phone"
+                                            <input dusk="phone" id="phone" type="number" class="form-control form-control-user" name="phone"
                                                 placeholder="62xxxxxxxxx" value="{{ old('phone') }}" required>
                                             @error('phone')
                                                 <small class="text-danger">{{ $message }}</small>
@@ -254,14 +254,14 @@
                                         {{-- Password & Confirmation --}}
                                         <div class="form-group row">
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="password" class="form-control form-control-user" name="password"
+                                                <input dusk="password" id="password" type="password" class="form-control form-control-user" name="password"
                                                     placeholder="Password" required>
                                                 @error('password')
                                                     <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                             <div class="col-sm-6">
-                                                <input type="password" class="form-control form-control-user"
+                                                <input dusk="password_confirmation" id="password_confirmation"type="password" class="form-control form-control-user"
                                                     name="password_confirmation" placeholder="Repeat Password" required>
                                                 @error('password_confirmation')
                                                     <small class="text-danger">{{ $message }}</small>

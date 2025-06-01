@@ -103,15 +103,14 @@
         <p data-aos="fade-up" data-aos-delay="200">Ubah makanan berlebih jadi kebaikan!
           Temukan atau bagikan makanan di kampus dengan mudah.</p>
         <!<div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-          <a href="#about" class="btn-get-started">Cari Makanan</a>
+          <a href="#donasi" class="btn-get-started">Cari Makanan</a>
       </div>
       </div>
 
     </section><!-- /Hero Section -->
 
     <!-- About Section -->
-    <section id="donasi" class="about section">
-      <div class="container">
+      <div class="container" id="donasi" data-aos="fade-up" data-aos-delay="100">
         <div class="row gy-4">
           <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
             <h3>List Donasi</h3>
@@ -288,18 +287,18 @@
               </div>
 
               <div class="col-lg-6">
-                <form class="user" action="{{ route('app_rating.store') }}" method="POST" class="php-email-form"
+                <form class="user" action="{{ route(name: 'app_rating.store') }}" method="POST" class="php-email-form"
                   data-aos="fade-up" data-aos-delay="500">
                   @csrf
 
                   <div class="row gy-4">
                     <div class="col-md-12">
-                      <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment"
+                      <textarea dusk= "comment" id="comment" class="form-control" name="comment" rows="4" placeholder="Your Comment"
                         required></textarea>
                     </div>
 
                     <div class="col-md-12">
-                      <select name="rating" class="form-control" required>
+                      <select dusk= "rating" id="rating" name="rating" class="form-control" required>
                         <option value="">Select Rating</option>
                         <option value="5">★★★★★</option>
                         <option value="4">★★★★</option>

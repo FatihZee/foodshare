@@ -255,7 +255,7 @@
                                         </div>
                                     </div>
 
-                                    <button type="submit" class="btn btn-primary btn-user btn-block">
+                                    <button dusk="login-button" type="submit" class="btn btn-primary btn-user btn-block">
                                         Sign in
                                     </button>
                                 </form>

@@ -5,7 +5,7 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
 
-class cantTestLogin extends DuskTestCase
+class TestLoginFail extends DuskTestCase
 {
     public function testLoginFailsWithInvalidCredentials(): void
     {
