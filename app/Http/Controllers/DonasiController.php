@@ -7,21 +7,30 @@ use App\Models\KategoriDonasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\WishlistNotifController;
+use Illuminate\Database\QueryException;
 
 date_default_timezone_set("Asia/Jakarta");
 
 class DonasiController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         // Mengambil semua data donasi
-        $donasi = Donasi::all();
+        if (Auth::user()->role == 'admin') {
+            // Jika user adalah admin, ambil semua data donasi
+            $donasi = Donasi::all();
+        } else {
+            // Jika user bukan admin, ambil data donasi yang dibuat oleh user tersebut
+            $donasi = Donasi::where('donor_id', Auth::user()->id)->get();
+        }
         $kategori = KategoriDonasi::all();
 
         // Mengembalikan view donasi.index dengan membawa data donasi
         return view('donasi.datadonasi', compact('donasi', 'kategori'));
     }
 
-    public function getCreateForm() {
+    public function getCreateForm()
+    {
 
         $kategori_makanan = KategoriDonasi::all();
 
@@ -29,15 +38,16 @@ class DonasiController extends Controller
         return view('donasi.createdonasi', compact('kategori_makanan'));
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         // Validasi data yang diterima dari form
-        
+
         $validatedData = $request->validate([
-            'donor_name' => 'required',
-            'food_name' => 'required',
-            'quantity' => 'required|integer',
-            'location' => 'required',
-            'maps' => 'required',
+            'donor_name' => 'required|string',
+            'food_name' => 'required|string',
+            'quantity' => 'required|integer|min:1',
+            'location' => 'required|string',
+            'maps' => 'required|url|regex:/^https?:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/',
             'category_id' => 'required|integer',
         ]);
 
@@ -49,49 +59,56 @@ class DonasiController extends Controller
 
         // Menyimpan data donasi ke dalam database
         $donasi = Donasi::create($validatedData);
-        
+
         WishlistNotifController::kirim($donasi);
 
         // // Redirect ke halaman donasi.index setelah menyimpan data
         return redirect()->route('donasi.index')->with('success', 'Donasi berhasil ditambahkan.');
     }
 
-    public function delete($id) {
-        // Mengambil data donasi berdasarkan ID
-        $donasi = Donasi::findOrFail($id);
+    public function delete($id)
+    {
+        try {
+            $donasi = Donasi::findOrFail($id);
+            $donasi->delete();
 
-        // Menghapus data donasi
-        $donasi->delete();
+            return redirect()->route('donasi.index')->with('success', 'Donasi berhasil dihapus.');
+        } catch (QueryException $e) {
+            // Cek jika error-nya karena constraint (kode 1451 = foreign key constraint)
+            if ($e->errorInfo[1] == 1451) {
+                return back()->withErrors(['error' => 'Donasi tidak dapat dihapus karena masih memiliki relasi dengan data lain.']);
+            }
 
-        // Redirect ke halaman donasi.index setelah menghapus data
-        return redirect()->route('donasi.index')->with('success', 'Donasi berhasil dihapus.');
+            // Jika error lain, lempar lagi
+            throw $e;
+        }
     }
 
-    public function detail(Donasi $donasi) {
+    public function detail(Donasi $donasi)
+    {
         // Mengambil data donasi berdasarkan ID
         $kategori = KategoriDonasi::all();
         // Mengembalikan view donasi.detail dengan membawa data donasi
         return view('donasi.detaildonasi', compact('donasi', 'kategori'));
     }
 
-    public function edit(Donasi $donasi) {
-
+    public function edit(Donasi $donasi)
+    {
         $kategori = KategoriDonasi::all();
-        
+
         return view('donasi.edit', compact('donasi', 'kategori'));
     }
 
-    public function update (Request $request, Donasi $donasi) {
+    public function update(Request $request, Donasi $donasi)
+    {
         $validatedData = $request->validate([
-            'donor_name' => 'required',
-            'food_name' => 'required',
-            'quantity' => 'required|integer',
-            'location' => 'required',
-            'maps' => 'required',
+            'donor_name' => 'required|string',
+            'food_name' => 'required|string',
+            'quantity' => 'required|integer|min:1',
+            'location' => 'required|string',
+            'maps' => 'required|url|regex:/^https?:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/',
             'category_id' => 'required|integer',
         ]);
-
-        // dd($validatedData);
 
         $donasi->update($validatedData);
         $kategori = KategoriDonasi::all();

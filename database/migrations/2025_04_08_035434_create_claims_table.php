@@ -11,8 +11,8 @@ return new class extends Migration
     {
         Schema::create('claims', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade');
-            $table->foreignId('donation_id')->constrained('donations')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users');
+            $table->foreignId('donation_id')->constrained('donations');
             $table->timestamp('claim_time')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->integer('queue_number');
             $table->enum('status', ['pending', 'collected', 'cancelled'])->default('pending');
