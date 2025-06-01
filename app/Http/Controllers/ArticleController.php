@@ -36,7 +36,7 @@ class ArticleController extends Controller
         }
 
         // Cek role user yang menambahkan
-        if (auth()->user()->role === 'admin') {
+        if (Auth::user()->role == 'admin') {
             // Jika admin, langsung verified
             $validateData['is_verified'] = true;
         } else {
