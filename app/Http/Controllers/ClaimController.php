@@ -27,8 +27,18 @@ class ClaimController extends Controller
 
     public function create()
     {
-        $donations = Donasi::all();
-        return view('claims.create', compact('donations'));
+        $donations = Donasi::with('category')->where('status', 'available')->get();
+
+        $claimedDonationIds = [];
+
+        if (Auth::check()) {
+            $claimedDonationIds = Claim::where('user_id', Auth::id())
+                ->pluck('donation_id')
+                ->map(fn($id) => (int) $id)
+                ->toArray();
+        }
+
+        return view('claims.create', compact('donations', 'claimedDonationIds'));
     }
 
     public function store(Request $request)
@@ -39,8 +49,20 @@ class ClaimController extends Controller
             $donation = Donasi::findOrFail($request->donation_id);
             $user = Auth::user();
 
+            if (!$user) {
+                return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+            }
+
             if ($donation->quantity <= 0) {
                 return back()->with('error', 'Makanan sudah habis!');
+            }
+
+            $existingClaim = Claim::where('user_id', $user->id)
+                ->where('donation_id', $donation->id)
+                ->first();
+
+            if ($existingClaim) {
+                return back()->with('error', 'Anda sudah pernah klaim donasi ini.');
             }
 
             $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
@@ -141,35 +163,22 @@ class ClaimController extends Controller
             return back()->with('error', 'Makanan sudah habis!');
         }
 
-        $queueNumber = Claim::where('donation_id', $donation->id)->count() + 1;
-        $guestName = 'Guest' . now()->format('Ymd') . '_' . $queueNumber;
-        $claimTime = now('Asia/Jakarta');
-
-        Claim::create([
-            'user_id' => null,
-            'donation_id' => $donation->id,
-            'queue_number' => $queueNumber,
-            'status' => 'pending',
-            'claim_time' => $claimTime,
-            'claimer_name' => $guestName,
-        ]);
-
-        $donation->decrement('quantity');
-        if ($donation->quantity <= 0) {
-            $donation->update(['status' => 'completed']);
+        if ($this->hasGuestAlreadyClaimed($request, $donation)) {
+            return back()->with('error', 'Anda sudah pernah klaim donasi ini sebagai tamu.');
         }
 
-        $pdfData = [
-            'donation' => $donation,
-            'guestName' => $guestName,
-            'claimTime' => $claimTime,
-            'queueNumber' => $queueNumber,
-        ];
+        $queueNumber = $this->getNextQueueNumber($donation);
+        $guestName = $this->generateGuestName($queueNumber);
+        $claimTime = now('Asia/Jakarta');
 
-        $pdf = Pdf::loadView('claims.guest_claim_receipt', $pdfData);
+        $this->createGuestClaim($donation, $queueNumber, $guestName, $claimTime);
+        $this->updateDonationStock($donation);
+        $this->storeGuestClaimSession($request, $donation, $guestName);
+
+        $pdf = $this->generateGuestReceipt($donation, $guestName, $claimTime, $queueNumber);
         return $pdf->download("Struk_Klaim_$guestName.pdf");
     }
-    
+  
     // ===== PRIVATE METHODS ===== //
 
     private function validateClaimRequest(Request $request)
@@ -226,5 +235,63 @@ class ClaimController extends Controller
         } catch (\Exception $e) {
             Log::error("Error kirim WhatsApp: " . $e->getMessage());
         }
+    }
+    
+    private function hasGuestAlreadyClaimed(Request $request, Donasi $donation): bool
+    {
+        $sessionKey = 'claimed_donation_' . $donation->id;
+        $ipClaimedKey = 'ip_claimed_donasi_' . $donation->id;
+        $ipAddress = $request->ip();
+        $ipClaimList = cache()->get($ipClaimedKey, []);
+
+        return $request->session()->has($sessionKey) || in_array($ipAddress, $ipClaimList);
+    }
+
+    private function getNextQueueNumber(Donasi $donation): int
+    {
+        return Claim::where('donation_id', $donation->id)->count() + 1;
+    }
+
+    private function generateGuestName(int $queueNumber): string
+    {
+        return 'Guest' . now()->format('Ymd') . '_' . $queueNumber;
+    }
+
+    private function createGuestClaim(Donasi $donation, int $queueNumber, string $guestName, $claimTime): void
+    {
+        Claim::create([
+            'user_id' => null,
+            'donation_id' => $donation->id,
+            'queue_number' => $queueNumber,
+            'status' => 'pending',
+            'claim_time' => $claimTime,
+            'claimer_name' => $guestName,
+        ]);
+    }
+
+    private function storeGuestClaimSession(Request $request, Donasi $donation, string $guestName): void
+    {
+        $sessionKey = 'claimed_donation_' . $donation->id;
+        $ipClaimedKey = 'ip_claimed_donasi_' . $donation->id;
+        $ipAddress = $request->ip();
+
+        $request->session()->put($sessionKey, true);
+
+        $ipClaimList = cache()->get($ipClaimedKey, []);
+        $ipClaimList[] = $ipAddress;
+
+        cache()->put($ipClaimedKey, $ipClaimList, now()->addHours(24));
+    }
+
+    private function generateGuestReceipt(Donasi $donation, string $guestName, $claimTime, int $queueNumber)
+    {
+        $pdfData = [
+            'donation' => $donation,
+            'guestName' => $guestName,
+            'claimTime' => $claimTime,
+            'queueNumber' => $queueNumber,
+        ];
+
+        return Pdf::loadView('claims.guest_claim_receipt', $pdfData);
     }
 }

@@ -11,17 +11,33 @@
     <!-- Divider -->
     <hr class="sidebar-divider my-0">
 
+    @if (Auth::user()->role == 'admin')
     <!-- Nav Items -->
-    @if (Route::is('dashboard'))
+    @if (Route::is('dashboard.admin'))
     <li class="nav-item active">
         @else
     <li class="nav-item">
         @endif
-        <a class="nav-link" href="{{ route('dashboard') }}">
+        <a class="nav-link" href="{{ route('dashboard.admin') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span>
         </a>
     </li>
+    @endif
+
+    @if (Auth::user()->role == 'donatur')
+    <!-- Nav Items -->
+    @if (Route::is('dashboard.donatur'))
+    <li class="nav-item active">
+        @else
+    <li class="nav-item">
+        @endif
+        <a class="nav-link" href="{{ route('dashboard.donatur') }}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+    @endif
 
     @if (Auth::user()->role == 'admin')
     @if (Route::is('user.listUser'))

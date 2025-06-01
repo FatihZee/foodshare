@@ -12,11 +12,11 @@ class ProfileController extends Controller
     { 
         $role = Auth::user()->role;
         if ($role == 'admin') {
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/admin/dashboard');
         } elseif ($role == 'user') {
             return redirect()->intended('/user');
         } elseif ($role == 'donatur') {
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/donatur/dashboard');
         } else {
             return redirect()->intended('/sr');
         }
@@ -29,12 +29,16 @@ class ProfileController extends Controller
 
     public function update(Request $request)
     {
+         $messages = [
+            'phone.regex' => 'Nomor telepon harus dimulai dengan "62".',
+        ];
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'nullable|email|max:255',
-            'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
+            'phone' => ['required', 'string', 'regex:/^62[0-9]{9,12}$/', 'unique:users'],
             'password' => 'nullable|string|min:6|confirmed', // password harus dikonfirmasi (input password_confirmation)
-        ]);
+        ], $messages);
 
         $user = Auth::user();
 

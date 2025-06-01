@@ -36,7 +36,7 @@
 
         <div class="mb-3">
             <label for="phone">phone</label>
-            <input type="text"name="phone" class="form-control" value="{{ old('phone', $user->phone) }}">
+            <input type="text"name="phone" class="form-control" placeholder="62xxxxxxxxx" value="{{ old('phone', $user->phone) }}">
         </div>
         <div class="mb-3">
             <label for="password">Password lama (opsional)</label>

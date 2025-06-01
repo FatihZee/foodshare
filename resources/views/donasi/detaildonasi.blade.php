@@ -15,6 +15,16 @@
     }
 </style>
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+            {{ $error }}
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div>
     <div class="card shadow mb-4">
         <div class="card-header py-3 d-flex align-items-center justify-content-between w-100">

@@ -10,18 +10,28 @@
                 <th>Rating</th>
                 <th>Komentar</th>
                 <th>Tanggal</th>
-                <th>Aksi</th>
+                @if(Auth::user()->role === 'admin')
+                    <th>Aksi</th>
+                @endif
             </tr>
         </thead>
         <tbody>
             @forelse($ratings as $rating)
                 <tr>
                     <td>{{ $rating->user->name ?? 'Anonymous'}}</td>
-                    <td>{{ $rating->rating }}</td>
+                    <td>
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= $rating->rating)
+                                <span style="color: #ff4a17">★</span>
+                            @else
+                                <span style="color: #ccc">☆</span>
+                            @endif
+                        @endfor
+                    </td>
                     <td>{{ $rating->comment }}</td>
                     <td>{{ $rating->created_at->format('d-m-Y H:i') }}</td>
                     <td>
-                        @if($rating->user_id == Auth::id())
+                        @if(Auth::user()->role === 'admin')
                         <form action="{{ route('app_rating.destroy', $rating->id) }}" method="POST" onsubmit="return confirm('Hapus rating ini?')">
                             @csrf
                             @method('DELETE')

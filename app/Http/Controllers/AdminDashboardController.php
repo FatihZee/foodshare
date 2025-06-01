@@ -2,14 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppRating;
+use App\Models\Article;
+use App\Models\Claim;
+use App\Models\Donasi;
+use App\Models\KategoriDonasi;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AdminDashboardController extends Controller
 {
     public function index()
     {
-        return view('dashboard');
+        $dataDonasi = Donasi::count();
+
+        $dataDonasi = Donasi::select('status', DB::raw('COUNT(*) as total'))
+            ->groupBy('status')
+            ->get();
+
+        $dataPengguna = User::select('role', DB::raw('COUNT(*) as total'))
+            ->where('role', '!=', 'admin') // kecualikan admin
+            ->groupBy('role')
+            ->get();
+
+        $dataReview = AppRating::count();
+        $dataKategori = KategoriDonasi::count();
+        $dataArtikel = Article::count();
+        $dataClaim = Claim::count();
+
+        return view('admin.dashboard', compact('dataDonasi', 'dataPengguna', 'dataReview', 'dataKategori', 'dataArtikel', 'dataClaim'));
     }
 
     public function listUser()

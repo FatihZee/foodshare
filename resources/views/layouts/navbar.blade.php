@@ -37,7 +37,6 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('app_rating.index') }}">Rating</a>
             </li>
-
         </ul>
     </div>
 

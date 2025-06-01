@@ -48,10 +48,19 @@
                                 <td>{{ $donasi->expiration }}</td>
                                 <td>{{ $donasi->status }}</td>
                                 <td>
-                                    <a href="{{ route('donasi.detail', $donasi->id) }}" class="btn btn-info"
-                                        style="font-weight: 700">View</a>
-                                    <a href="{{ route('donations.claims', $donasi->id) }}" class="btn btn-info"
-                                        style="font-weight: 700">Klaim</a>
+                                    <a href="{{ route('donasi.detail', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">View</a>
+
+                                    @php
+                                        $sudahKlaim = \App\Models\Claim::where('user_id', Auth::id())
+                                            ->where('donation_id', $donasi->id)
+                                            ->exists();
+                                    @endphp
+
+                                    @if (!$sudahKlaim)
+                                        <a href="{{ route('donations.claims', $donasi->id) }}" class="btn btn-info" style="font-weight: 700">Klaim</a>
+                                    @else
+                                        <span class="badge bg-secondary">Sudah klaim</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

@@ -15,6 +15,7 @@ class MessageFormatterHelper
             . "*Maps:* {$donasi->maps}\n"
             . "*Kategori ID:* {$donasi->category_id}\n"
             . "*Donatur:* {$donasi->donor_name}\n\n"
-            . "Silakan segera ditindaklanjuti jika masih tersedia.";
+            . "Silakan segera ditindaklanjuti jika masih tersedia.\n\n"
+            . "🆘 *Ketik 'Halo' jika ingin mendapatkan bantuan lebih lanjut.*";
     }
 }
