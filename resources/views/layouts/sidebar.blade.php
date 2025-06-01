@@ -87,18 +87,16 @@
         </a>
     </li>
 
-@if (Auth::user()->role == 'admin')
     @if (Route::is('app_rating.index'))
     <li class="nav-item active">
         @else
     <li class="nav-item">
         @endif
-       <a class="nav-link" href="{{ route('app_rating.index') }}">
-            <i class="fas fa-star"></i>
-            Rating
+        <a class="nav-link" href="{{ route('app_rating.index') }}">
+            <i class="fas fa-fw fa-star"></i>
+            <span>Rating</span>
         </a>
     </li>
-    @endif
 
     @if (Auth::user()->role == 'admin')
     @if (Route::is('article.verification'))
@@ -125,16 +123,6 @@
 
     @endif
 
-    {{-- @if (Route::is('wishlist.list'))
-        <li class="nav-item active">
-    @else
-        <li class="nav-item">
-    @endif
-        <a class="nav-link" href="{{ route('wishlist.list') }}">
-    <i class="fas fa-fw fa-heart"></i>
-    <span>Wishlist</span>
-    </a>
-    </li> --}}
 
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">

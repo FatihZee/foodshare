@@ -39,6 +39,14 @@ class DatabaseSeeder extends Seeder
             'phone' => '098765432112',
         ]);
 
+        User::factory()->create([
+            'name' => 'sr',
+            'email' => 'sr@gmail.com',
+            'password' => bcrypt('12345'),
+            'role' => 'sr',
+            'phone' => '6152525225276',
+        ]);
+
 
         // Article::factory(0)->create();
     }
