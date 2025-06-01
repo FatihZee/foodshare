@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Notification;
+use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = Notification::where('user_id', auth()->id())
+        $userId = Auth::id();
+        
+        $notifications = Notification::where('user_id', $userId)
             ->latest()
             ->take(10)
             ->get();
@@ -19,7 +22,9 @@ class NotificationController extends Controller
 
     public function markAsRead(Request $request)
     {
-        Notification::where('user_id', auth()->id())
+        $userId = Auth::id();
+        
+        Notification::where('user_id', $userId)
             ->where('is_read', false)
             ->update(['is_read' => true]);
 
