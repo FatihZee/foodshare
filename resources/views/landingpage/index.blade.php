@@ -118,14 +118,17 @@
               <div class="col-md-4 mb-4">
                 <div class="card shadow">
                   <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">{{ $donation->food_name }}</h6>
+                    <h6 class="m-0 font-weight-bold text-primary">{{ $donation->food_name }}
+                    </h6>
                   </div>
                   <div class="card-body">
                     <p><strong>Donatur:</strong> {{ $donation->donor_name }}</p>
                     <p><strong>Jumlah:</strong> {{ $donation->quantity }}</p>
 
                     @php
-                    $kategoriMakanan = $kategori->where('id', $donation->category_id)->first();
+                    $kategoriMakanan = $kategori
+                    ->where('id', $donation->category_id)
+                    ->first();
                     @endphp
 
                     @if ($kategoriMakanan)
@@ -142,7 +145,8 @@
                       <input type="hidden" name="donation_id" value="{{ $donation->id }}">
                       <input type="hidden" name="status" value="pending">
                       <input type="hidden" name="claim_time" value="{{ now() }}">
-                      <button type="submit" class="btn btn-success btn-block">Klaim Makanan</button>
+                      <button type="submit" class="btn btn-success btn-block">Klaim
+                        Makanan</button>
                     </form>
                     @endauth
 
@@ -224,154 +228,154 @@
 
         </section><!-- /Stats Section -->
 
-        <!-- Services Section -->
+    </section>
+    <!-- Services Section -->
 
-        <section id="article" class="services section">
+    <section id="article" class="services section">
 
-          <!-- Section Title -->
-          <div class="container section-title" data-aos="fade-up">
-            <p>Article<br></p>
-            <!-- Daftar Artikel -->
-            <div class="row">
-              @forelse ($articles as $article)
-              <div class="col-md-4 mb-4">
-                <div class="card shadow-sm">
-                  <div class="card-wrapper">
-                    <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
-                    <div class="card-body d-flex flex-column">
-                      <h5 class="card-title">{{ $article->title }}</h5>
-                    </div>
-                  </div>
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <p>Article<br></p>
+        <!-- Daftar Artikel -->
+        <div class="row">
+          @forelse ($articles as $article)
+          <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+              <div class="card-wrapper">
+                <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">{{ $article->title }}</h5>
                 </div>
-              </div>
-              @empty
-              <div class="col-12 text-center py-4">
-                <p class="text-muted">No articles available.</p>
-              </div>
-              @endforelse
-              <h2></h2>
-            </div><!-- End Section Title -->
-
-        </section>
-
-        <!-- Contact Section -->
-        <section id="rating" class="contact section">
-
-          <!-- Section Title -->
-          <div class="container section-title" data-aos="fade-up">
-            <p>Reviews</p>
-          </div><!-- End Section Title -->
-
-          <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-4">
-              <div class="col-lg-6">
-                {{-- Rating Cards --}}
-                @foreach ($ratings as $rating)
-                <div class="card mb-3">
-                  <div class="card-body">
-                    <h5 class="card-title">{{ $rating->user->name ?? 'Anonymous' }}</h5>
-                    <span class="card-text">{{ $rating->comment }}</span>
-                    <div class="stars">
-                      @for ($i = 0; $i < $rating->rating; $i++)
-                        <i class="bi bi-star-fill star-orange"></i>
-                        @endfor
-                        @for ($i = $rating->rating; $i < 5; $i++) <i class="bi bi-star star-grey"></i>
-                          @endfor
-                    </div>
-                  </div>
-                </div>
-                @endforeach
-                {{-- End Rating Cards --}}
-              </div>
-
-              <div class="col-lg-6">
-                <form class="user" action="{{ route('app_rating.store') }}" method="POST" class="php-email-form"
-                  data-aos="fade-up" data-aos-delay="500">
-                  @csrf
-
-                  <div class="row gy-4">
-                    <div class="col-md-12">
-                      <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment"
-                        required></textarea>
-                    </div>
-
-                    <div class="col-md-12">
-                      <select name="rating" class="form-control" required>
-                        <option value="">Select Rating</option>
-                        <option value="5">★★★★★</option>
-                        <option value="4">★★★★</option>
-                        <option value="3">★★★</option>
-                        <option value="2">★★</option>
-                        <option value="1">★</option>
-                      </select>
-                    </div>
-                  </div>
-                  <button class="btn btn-primary btn-user"
-                    style="margin-top: 1rem; width: 100%; background-color: #ff4a17" type="submit">Send
-                    Message</button>
-                </form>
               </div>
             </div>
           </div>
-
-          <!-- End Contact Form -->
-
+          @empty
+          <div class="col-12 text-center py-4">
+            <p class="text-muted">No articles available.</p>
           </div>
+          @endforelse
+          <h2></h2>
+        </div><!-- End Section Title -->
 
-          </div>
+    </section>
 
-        </section><!-- /Contact Section -->
+    <!-- Contact Section -->
+    <section id="rating" class="contact section">
 
-      </main>
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <p>Reviews</p>
+      </div><!-- End Section Title -->
 
-      <footer id="footer" class="footer dark-background">
-
-        <div class="container footer-top">
-          <div class="row gy-4">
-            <div class="col-lg-4 col-md-6 footer-about">
-              <a href="index.html" class="logo d-flex align-items-center">
-                <span class="sitename">FOODSHARE</span>
-              </a>
-              <div class="footer-contact pt-3">
-                <p>KELOMPOK 362</p>
-                <p>Bojongsoang, Bandung</p>
-                <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
-              </div>
-              <div class="social-links d-flex mt-4">
-                <a href=""><i class="bi bi-twitter-x"></i></a>
-                <a href=""><i class="bi bi-facebook"></i></a>
-                <a href=""><i class="bi bi-instagram"></i></a>
-                <a href=""><i class="bi bi-linkedin"></i></a>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            {{-- Rating Cards --}}
+            @foreach ($ratings as $rating)
+            <div class="card mb-3">
+              <div class="card-body">
+                <h5 class="card-title">{{ $rating->user->name ?? 'Anonymous' }}</h5>
+                <span class="card-text">{{ $rating->comment }}</span>
+                <div class="stars">
+                  @for ($i = 0; $i < $rating->rating; $i++)
+                    <i class="bi bi-star-fill star-orange"></i>
+                    @endfor
+                    @for ($i = $rating->rating; $i < 5; $i++) <i class="bi bi-star star-grey"></i>
+                      @endfor
+                </div>
               </div>
             </div>
+            @endforeach
+            {{-- End Rating Cards --}}
+          </div>
 
-            <div class="container copyright text-center mt-4">
-              <p>© <span>Copyright</span></p>
-              <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you've purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a
-                  href=“https://themewagon.com>ThemeWagon </div> </div> </footer> <!-- Scroll Top -->
-                  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-                      class="bi bi-arrow-up-short"></i></a>
+          <div class="col-lg-6">
+            <form class="user" action="{{ route('app_rating.store') }}" method="POST" class="php-email-form"
+              data-aos="fade-up" data-aos-delay="500">
+              @csrf
 
-                  <!-- Preloader -->
-                  <div id="preloader"></div>
+              <div class="row gy-4">
+                <div class="col-md-12">
+                  <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment" required></textarea>
+                </div>
 
-                  <!-- Vendor JS Files -->
-                  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-                  <script src="{{ asset('vendor/php-email-form/validate.js') }}"></script>
-                  <script src="{{ asset('vendor/aos/aos.js') }}"></script>
-                  <script src="{{ asset('vendor/glightbox/js/glightbox.min.js') }}"></script>
-                  <script src="{{ asset('vendor/purecounter/purecounter_vanilla.js') }}"></script>
-                  <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
-                  <script src="{{ asset('vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
-                  <script src="{{ asset('vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+                <div class="col-md-12">
+                  <select name="rating" class="form-control" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★</option>
+                    <option value="3">★★★</option>
+                    <option value="2">★★</option>
+                    <option value="1">★</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-user" style="margin-top: 1rem; width: 100%; background-color: #ff4a17"
+                type="submit">Send
+                Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
 
-                  <!-- Main JS File -->
-                  <script src="{{ asset('js/main.js') }}"></script>
+      <!-- End Contact Form -->
+
+      </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">FOODSHARE</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>KELOMPOK 362</p>
+            <p>Bojongsoang, Bandung</p>
+            <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="container copyright text-center mt-4">
+          <p>© <span>Copyright</span></p>
+          <div class="credits">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a
+              href=“https://themewagon.com>ThemeWagon </div> </div> </footer> <!-- Scroll Top -->
+              <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+                  class="bi bi-arrow-up-short"></i></a>
+
+              <!-- Preloader -->
+              <div id="preloader"></div>
+
+              <!-- Vendor JS Files -->
+              <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+              <script src="{{ asset('vendor/php-email-form/validate.js') }}"></script>
+              <script src="{{ asset('vendor/aos/aos.js') }}"></script>
+              <script src="{{ asset('vendor/glightbox/js/glightbox.min.js') }}"></script>
+              <script src="{{ asset('vendor/purecounter/purecounter_vanilla.js') }}"></script>
+              <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
+              <script src="{{ asset('vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
+              <script src="{{ asset('vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+
+              <!-- Main JS File -->
+              <script src="{{ asset('js/main.js') }}"></script>
 
 </body>
 

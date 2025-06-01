@@ -14,7 +14,7 @@ return new class extends Migration {
         });
 
         Schema::table('donations', function (Blueprint $table) {
-            $table->foreignId('category_id')->nullable()->constrained('categories')->onDelete('set null');
+            $table->foreignId('category_id')->nullable()->constrained('categories');
         });
     }
 

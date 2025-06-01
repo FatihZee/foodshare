@@ -38,9 +38,9 @@ class AuthController extends Controller
             // return redirect()->intended("/user");
         }
 
-        // return back()->withErrors([
-        //  'phone' => 'The provided credentials do not match our records.',
-        // ]);
+        return back()->withErrors([
+            'phone' => 'The provided credentials do not match our records.',
+        ]);
     }
 
     public function logout(Request $request)
