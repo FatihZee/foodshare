@@ -114,10 +114,10 @@
             </div>
             <div class="mt-4 text-center small">
                 <span class="mr-2">
-                    <i class="fas fa-circle text-primary"></i> Penerima
+                    <i class="fas fa-circle text-primary"></i> Donatur
                 </span>
                 <span class="mr-2">
-                    <i class="fas fa-circle text-success"></i> Donatur
+                    <i class="fas fa-circle text-success"></i> Penerima
                 </span>
                 <span class="mr-2">
                     <i class="fas fa-circle text-info"></i> Senior Resident
