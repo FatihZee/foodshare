@@ -28,7 +28,6 @@ class ArticleController extends Controller
         $validateData = $request->validate([
             'title' => 'required',
             'content' => 'required',
-            'video_url' => 'nullable|url',
             'image' => 'nullable',
         ]);
         
@@ -36,17 +35,25 @@ class ArticleController extends Controller
             $validateData['image'] = $request->file('image')->store('articles', 'public');
         }
 
-        $validateData['is_verified'] = false;
-        
-        if(Auth::id() == null) {
-            $validateData['user_id'] = null;
+        // Cek role user yang menambahkan
+        if (auth()->user()->role === 'admin') {
+            // Jika admin, langsung verified
+            $validateData['is_verified'] = true;
         } else {
-            $validateData['user_id'] = Auth::id();
+            // User biasa harus verifikasi dulu
+            $validateData['is_verified'] = false;
         }
-
+    
+        $validateData['user_id'] = auth()->id();
+    
         Article::create($validateData);
 
-        return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
+        // Redirect sesuai role
+        if (Auth::user() && Auth::user()->role === 'admin') {
+            return redirect()->route('article.verification')->with('success', 'Artikel berhasil dikirim.');
+        } else {
+            return redirect()->route('article.verification')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
+        }
     }
 
     public function show($id)
@@ -65,20 +72,20 @@ class ArticleController extends Controller
     $request->validate([
         'title' => 'required|string|max:255',
         'content' => 'required|string',
-        'video_url' => 'nullable|url',
         'image' => 'nullable|image|max:2048',
     ]);
 
     $article->title = $request->title;
     $article->content = $request->content;
-    $article->video_url = $request->video_url;
 
     if ($request->hasFile('image')) {
         $path = $request->file('image')->store('articles', 'public');
         $article->image = $path;
     }
 
-    $article->is_verified = false; // Set is_verified to false when updating
+     if (Auth::user()->role !== 'admin') {
+        $article->is_verified = false;
+    }
 
     $article->save();
 
@@ -86,7 +93,7 @@ class ArticleController extends Controller
     if (Auth::user()->role === 'admin') {
         return redirect()->route('article.verification')->with('success', 'Artikel berhasil diperbarui.');
     } else {
-        return redirect()->route('article.index')->with('success', 'Artikel berhasil diperbarui.');
+        return redirect()->route('article.usermanage')->with('success', 'Artikel berhasil diperbarui, menunggu verifikasi kembali.');
     }
     }
 
@@ -99,7 +106,7 @@ class ArticleController extends Controller
 
     public function verificationPage()
     {
-        $articles = Article::all();
+        $articles = Article::orderBy('created_at', 'desc')->get();
 
         return view('article.verification', compact('articles'));
     }
@@ -115,10 +122,12 @@ class ArticleController extends Controller
     }
 
     public function userManage() {
-        $user = Auth::user();
-        $articles = \App\Models\Article::where('user_id', $user->id)->get();
-        
-        return view('article.usermanage', compact('articles'));
+    $user = Auth::user();
+    $articles = \App\Models\Article::where('user_id', $user->id)
+                                   ->where('is_verified', true)
+                                   ->get();
+    
+    return view('article.usermanage', compact('articles'));
     }
 
 }
