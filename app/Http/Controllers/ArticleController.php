@@ -52,7 +52,7 @@ class ArticleController extends Controller
         if (Auth::user() && Auth::user()->role === 'admin') {
             return redirect()->route('article.verification')->with('success', 'Artikel berhasil dikirim.');
         } else {
-            return redirect()->route('article.verification')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
+            return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim untuk diverifikasi.');
         }
     }
 
