@@ -18,10 +18,6 @@ use App\Http\Controllers\DonaturDashboardController;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
-Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
-    Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
-
-    
 Route::middleware(['guest'])->group(function () {
     // Login
     Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
@@ -32,8 +28,12 @@ Route::middleware(['guest'])->group(function () {
     Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
 });
 
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware(['auth'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
+    Route::get('/user', [PenerimaController::class, 'index'])->name('user.index');
 
     // Route wishlist
     Route::get('/wishlist', [WishlistController::class, 'list'])->name('wishlist.list');
@@ -50,21 +50,19 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin,donatur'])->group(
     Route::get('/donasi/edit/{donasi}', [DonasiController::class, 'edit'])->name('donasi.edit');
     Route::post('/donasi/update/{donasi}', [DonasiController::class, 'update'])->name('donasi.update');
     Route::delete('/donasi/delete/{donasi}', [DonasiController::class, 'delete'])->name('donasi.delete');
+});
 
-
+Route::middleware(['auth', EnsureUserHasRole::class . ':sr'])->group(function () {
+    Route::get('/sr', [SRDashboardController::class, 'index'])->name('sr.dashboard');
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':donatur'])->group(function () {
     Route::get('/donatur/dashboard', [DonaturDashboardController::class, 'index'])->name('dashboard.donatur');
-
 });
-
-
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user,admin,donatur'])->group(function () {
     // Route detail donasi
     Route::get('/donasi/detail/{donasi}', [DonasiController::class, 'detail'])->name('donasi.detail');
-
 });
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function () {
@@ -78,7 +76,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
     Route::get('/listUser', [AdminDashboardController::class, 'listUser'])->name('user.listUser');
     Route::get('/listUser/filter', [AdminDashboardController::class, 'filter'])->name('users.filter');
 
-        // Route Kategori
+    // Route Kategori
     Route::get('/kategori/create', [KategoriDonasiController::class, 'create'])->name('kategori.create');
     Route::post('/kategori/store', [KategoriDonasiController::class, 'store'])->name('kategori.store');
     Route::get('/kategori', [KategoriDonasiController::class, 'indexdonasi'])->name('kategori.index');
@@ -88,21 +86,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
 
     // Hapus kategori
     Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
-
 });
-
-Route::middleware(['guest'])->group(function () {
-    // Login
-    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login');
-
-    // Sign Up
-    Route::get('/sign-up', [AuthController::class, 'signUpPage'])->name('sign-up');
-    Route::post('/sign-up', [AuthController::class, 'signUp'])->name('sign-up');
-});
-
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // article
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
@@ -112,8 +96,6 @@ Route::get('/articles/{id}', [ArticleController::class, 'show'])->name('article.
 Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
 Route::put('/article/{article}', [ArticleController::class, 'update'])->name('article.update');
 Route::get('/article/usermanage', [ArticleController::class, 'userManage'])->name('article.usermanage');
-
-
 
 //rating
 Route::get('/app-rating', [AppRatingController::class, 'index'])->name('app_rating.index');
@@ -127,10 +109,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'backFromProfile'])->name('profile.back');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
-
 });
-
-Route::get('/sr', [SRDashboardController::class, 'index'])->name('sr.dashboard');
 
 // =========================== ROUTE MODULES - FATIH =========================== //
 // Penanggung Jawab : Fatih

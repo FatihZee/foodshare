@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('donor_id')->nullable()->constrained('users')->onDelete('cascade');
+            $table->foreignId('donor_id')->nullable()->constrained('users');
             $table->string('donor_name')->nullable();
             $table->string('food_name');
             $table->integer('quantity');
