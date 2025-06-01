@@ -59,8 +59,17 @@
           <li class="dropdown"><a href="#"><span>{{ Auth::user()->name }}</span> <i
                 class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              @if (Auth::user()->role == 'admin')
-              <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+              @if (Auth::user()->role === 'admin')
+              <li><a href="{{ route('dashboard.admin') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'donatur')
+              <li><a href="{{ route('dashboard.donatur') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'user')
+              <li><a href="{{ route('user.index') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'sr')
+              <li><a href="{{ route('sr.dashboard') }}">Dashboard</a></li>
               @endif
               <li><a href="{{ route('donasi.create') }}">Donasi Makanan</a></li>
               <li><a href="{{ route('claims.create') }}">Claim Makanan</a></li>
