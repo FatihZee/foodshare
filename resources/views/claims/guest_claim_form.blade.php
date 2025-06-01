@@ -82,7 +82,7 @@
         }
 
         .btn-secondary:hover {
-            background-color: #4b5563; /* darker gray */
+            background-color: #4b5563;
         }
 
         .alert {
