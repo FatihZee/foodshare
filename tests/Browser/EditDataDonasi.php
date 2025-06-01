@@ -18,13 +18,20 @@ class EditDataDonasi extends DuskTestCase
                     ->assertPathIs('/donasi')
                     ->assertSee('Data Donasi')
                     ->clickLink('View')
-                    ->assertPathIs('/donasi/detail/1')
+                    ->assertPathIs('/donasi/detail/2')
                     ->assertSee('Hapus')
                     ->assertSee('Edit Data Donasi')
                     ->assertSee('Kembali ke Data Donasi')
                     ->clickLink('Edit Data Donasi')
-                    ->assertPathIs('/donasi/edit/1')
-                    ->assertSee('Update Data Donasi');
+                    ->assertPathIs('/donasi/edit/2')
+                    ->assertSee('Update Data Donasi')
+                    ->type('#donor_name', 'Nama Donatur')
+                    ->select('category_id', 1)
+                    ->type('#food_name', 'Nama Makanan')
+                    ->type('#quantity', '10')
+                    ->type('#location', 'Lokasi Donasi')
+                    ->type('#maps', 'https://maps.app.goo.gl/example')
+                    ->press('Edit Data Donasi');
         });
     }
 }
