@@ -276,9 +276,9 @@
                     <p><strong>Jumlah:</strong> {{ $donation->quantity }}</p>
 
                     @php
-                    $kategoriMakanan = $kategori
-                    ->where('id', $donation->category_id)
-                    ->first();
+  $kategoriMakanan = $kategori
+    ->where('id', $donation->category_id)
+    ->first();
                     @endphp
 
                     @if ($kategoriMakanan)
@@ -400,10 +400,11 @@
                 </a>
             </div>
         @empty
-            <div class="col-12 text-center no-articles-message">
-                <p>Belum ada artikel yang tersedia saat ini. Yuk, jadi yang pertama berbagi inspirasi!</p>
-            </div>
-        @endforelse
+        <div class="col-12 text-center no-articles-message">
+              <p class="no-articles-text">Belum ada artikel yang tersedia saat ini.</p>
+        </div>
+
+    @endforelse
     </div>
 
     <!-- Contact Section -->
