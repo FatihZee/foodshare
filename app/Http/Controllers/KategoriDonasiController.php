@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\KategoriDonasi;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class KategoriDonasiController extends Controller
@@ -56,11 +57,22 @@ class KategoriDonasiController extends Controller
     }
 
     // Menghapus data kategori
-    public function destroy($id)
-    {
+   public function destroy($id)
+{
+    try {
         $kategori = KategoriDonasi::findOrFail($id);
         $kategori->delete();
 
-        return redirect()->route('kategori.index')->with('success', 'Kategori Donasi berhasil dihapus!');
+        return redirect()->route('kategori.index')->with('success', 'kategori berhasil dihapus.');
+    } catch (QueryException $e) {
+        // Cek jika error-nya karena constraint (kode 1451 = foreign key constraint)
+        if ($e->errorInfo[1] == 1451) {
+            return back()->withErrors(['error' => 'Donasi tidak dapat dihapus karena masih memiliki relasi dengan data lain.']);
+        }
+
+        // Jika error lain, lempar lagi
+        throw $e;
     }
+}
+
 }

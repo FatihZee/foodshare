@@ -55,6 +55,9 @@
           <li><a href="#donasi">List Donasi</a></li>
           <li><a href="#article">Article</a></li>
           <li><a href="#rating">Rating</a></li>
+          <li><a href="{{ route('dashboard.pdf') }}" target="_blank" >
+    <i class="fas fa-download fa-sm text-white-50"></i> Generate PDF
+</a></li>
           @if (Auth::check())
           <li class="dropdown"><a href="#"><span>{{ Auth::user()->name }}</span> <i
                 class="bi bi-chevron-down toggle-dropdown"></i></a>

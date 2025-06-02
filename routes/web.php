@@ -16,6 +16,14 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\DonaturDashboardController;
 
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+
+Route::get('/admin/dashboard-pdf', [AdminDashboardController::class, 'generatePdf'])->name('dashboard.pdf');
+
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['auth', EnsureUserHasRole::class . ':user'])->group(function () {
@@ -88,7 +96,7 @@ Route::middleware(['auth', EnsureUserHasRole::class . ':admin'])->group(function
 
     // Hapus kategori
     Route::delete('/kategori/{id}', [KategoriDonasiController::class, 'destroy'])->name('kategori.destroy');
-
+    
 });
 
 Route::middleware(['guest'])->group(function () {
