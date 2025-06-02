@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class KategoriDonasiController extends Controller
 {
+    //menaruh function yang diperlukan
     // Menampilkan daftar kategori donasi
     public function indexdonasi()
     {
