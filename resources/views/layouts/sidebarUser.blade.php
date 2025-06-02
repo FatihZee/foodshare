@@ -95,6 +95,17 @@
         </a>
         </li>
 
+        @if (Route::is('article.index'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
+        @endif
+        <a class="nav-link" href="{{ route('article.index') }}">
+            <i class="fas fa-fw fa-newspaper"></i>
+            <span>Artikel</span>
+        </a>
+        </li>
+
     @endif
 
 

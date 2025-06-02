@@ -16,6 +16,14 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\KategoriDonasiController;
 use App\Http\Controllers\DonaturDashboardController;
 
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+
+Route::get('/admin/dashboard-pdf', [AdminDashboardController::class, 'generatePdf'])->name('dashboard.pdf');
+
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 
 Route::middleware(['guest'])->group(function () {
