@@ -439,7 +439,7 @@
 
               <div class="row gy-4">
                 <div class="col-md-12">
-                  <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment" required></textarea>
+                  <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment"></textarea>
                 </div>
 
                 <div class="col-md-12">

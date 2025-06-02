@@ -58,7 +58,7 @@ class AppRatingController extends Controller
 
     public function destroy($id)
     {
-        $rating = AppRating::where('user_id', Auth::id())->findOrFail($id);
+        $rating = AppRating::findOrFail($id);
         $rating->delete();
         return redirect()->route('app_rating.index')->with('success', 'Rating berhasil dihapus.');
     }

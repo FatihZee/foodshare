@@ -26,30 +26,30 @@
 
         <div class="mb-3">
             <label for="name">name</label>
-            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
+            <input dusk="name" id="name" type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
         </div>
 
         <div class="mb-3">
             <label for="email">email</label>
-            <input type="text" name="email" class="form-control" value="{{ old('email', $user->email) }}">
+            <input dusk="email" id="email" type="text" name="email" class="form-control" value="{{ old('email', $user->email) }}">
         </div>
 
         <div class="mb-3">
             <label for="phone">phone</label>
-            <input type="text"name="phone" class="form-control" placeholder="62xxxxxxxxx" value="{{ old('phone', $user->phone) }}">
+            <input dusk="phone" id="phone" type="text"name="phone" class="form-control" placeholder="62xxxxxxxxx" value="{{ old('phone', $user->phone) }}">
         </div>
         <div class="mb-3">
-            <label for="password">Password lama (opsional)</label>
-            <input type="password" name="password" class="form-control">
+            <label for="password_lama">Password lama (opsional)</label>
+            <input dusk="password" id="password" type="password" name="password" class="form-control">
         </div>
         <div class="mb-3">
             <label for="password">Password Baru (opsional)</label>
-            <input type="password" name="password" class="form-control">
+            <input dusk="password" id="password" type="password" name="password" class="form-control">
         </div>
 
         <div class="mb-3">
             <label for="password_confirmation">Konfirmasi Password Baru</label>
-            <input type="password" name="password_confirmation" class="form-control">
+            <input dusk="password_confirmation" id="password_confirmation" type="password" name="password_confirmation" class="form-control">
         </div>
 
         
