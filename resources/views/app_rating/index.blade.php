@@ -30,15 +30,15 @@
                     </td>
                     <td>{{ $rating->comment }}</td>
                     <td>{{ $rating->created_at->format('d-m-Y H:i') }}</td>
-                    <td>
                         @if(Auth::user()->role === 'admin')
+                    <td>
                         <form action="{{ route('app_rating.destroy', $rating->id) }}" method="POST" onsubmit="return confirm('Hapus rating ini?')">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-danger btn-sm">Hapus</button>
                         </form>
-                        @endif
                     </td>
+                        @endif
                 </tr>
             @empty
                 <tr>
