@@ -225,7 +225,6 @@
                                 @if (session('success'))
                                     <div class="alert alert-success alert-dismissible fade show" role="alert">
                                         {{ session('success') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                     </div>
                                 @endif
 
@@ -248,14 +247,6 @@
                                         <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
-
-                                    <div class="form-group">
-                                        <div class="custom-control custom-checkbox small">
-                                            <input type="checkbox" class="custom-control-input" id="rememberMe">
-                                            <label class="custom-control-label" for="rememberMe">Remember Me</label>
-                                        </div>
-                                    </div>
-
                                     <button type="submit" class="btn btn-primary btn-user btn-block">
                                         Sign in
                                     </button>
