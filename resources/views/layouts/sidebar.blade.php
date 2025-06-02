@@ -12,114 +12,114 @@
     <hr class="sidebar-divider my-0">
 
     @if (Auth::user()->role == 'admin')
-    <!-- Nav Items -->
-    @if (Route::is('dashboard.admin'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        <!-- Nav Items -->
+        @if (Route::is('dashboard.admin'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('dashboard.admin') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span>
         </a>
-    </li>
+        </li>
     @endif
 
     @if (Auth::user()->role == 'donatur')
-    <!-- Nav Items -->
-    @if (Route::is('dashboard.donatur'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        <!-- Nav Items -->
+        @if (Route::is('dashboard.donatur'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('dashboard.donatur') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span>
         </a>
-    </li>
+        </li>
     @endif
 
     @if (Auth::user()->role == 'admin')
-    @if (Route::is('user.listUser'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        @if (Route::is('user.listUser'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('user.listUser') }}">
             <i class="fas fa-fw fa-users"></i>
             <span>User</span>
         </a>
-    </li>
+        </li>
     @endif
 
     @if (Auth::user()->role == 'admin')
-    @if (Route::is('kategori.index'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        @if (Route::is('kategori.index'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('kategori.index') }}">
             <i class="fas fa-fw fa-list"></i>
             <span>Kategori</span>
         </a>
-    </li>
+        </li>
     @endif
 
     @if (Route::is('donasi.index'))
-    <li class="nav-item active">
+        <li class="nav-item active">
         @else
-    <li class="nav-item">
-        @endif
-        <a class="nav-link" href="{{ route('donasi.index') }}">
-            <i class="fas fa-fw fa-hand-holding-heart"></i>
-            <span>Donasi</span>
-        </a>
+        <li class="nav-item">
+    @endif
+    <a class="nav-link" href="{{ route('donasi.index') }}">
+        <i class="fas fa-fw fa-hand-holding-heart"></i>
+        <span>Donasi</span>
+    </a>
     </li>
 
     @if (Route::is('claims.index'))
-    <li class="nav-item active">
+        <li class="nav-item active">
         @else
-    <li class="nav-item">
-        @endif
-        <a class="nav-link" href="{{ route('claims.index') }}">
-            <i class="fas fa-fw fa-file-invoice"></i>
-            <span>Klaim</span>
-        </a>
+        <li class="nav-item">
+    @endif
+    <a class="nav-link" href="{{ route('claims.index') }}">
+        <i class="fas fa-fw fa-file-invoice"></i>
+        <span>Klaim</span>
+    </a>
     </li>
 
     @if (Route::is('app_rating.index'))
-    <li class="nav-item active">
+        <li class="nav-item active">
         @else
-    <li class="nav-item">
-        @endif
-        <a class="nav-link" href="{{ route('app_rating.index') }}">
-            <i class="fas fa-fw fa-star"></i>
-            <span>Rating</span>
-        </a>
+        <li class="nav-item">
+    @endif
+    <a class="nav-link" href="{{ route('app_rating.index') }}">
+        <i class="fas fa-fw fa-star"></i>
+        <span>Rating</span>
+    </a>
     </li>
 
     @if (Auth::user()->role == 'admin')
-    @if (Route::is('article.verification'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        @if (Route::is('article.verification'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('article.verification') }}">
             <i class="fas fa-fw fa-newspaper"></i>
             <span>Artikel</span>
         </a>
-    </li>
+        </li>
     @elseif (Auth::user()->role == 'donatur')
-    @if (Route::is('article.index'))
-    <li class="nav-item active">
-        @else
-    <li class="nav-item">
+        @if (Route::is('article.index'))
+            <li class="nav-item active">
+            @else
+            <li class="nav-item">
         @endif
         <a class="nav-link" href="{{ route('article.index') }}">
             <i class="fas fa-fw fa-newspaper"></i>
             <span>Artikel</span>
         </a>
-    </li>
+        </li>
 
     @endif
 
