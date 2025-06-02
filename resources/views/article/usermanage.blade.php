@@ -51,7 +51,7 @@
 <!-- Modal untuk lihat artikel -->
 <div class="modal fade" id="articleModal" tabindex="-1" role="dialog" aria-labelledby="articleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
+    <div class="modal-content" style="border-radius: 12px;">
       <div class="modal-header">
         <h5 class="modal-title" id="modalTitle">Judul Artikel</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -61,7 +61,6 @@
       <div class="modal-body">
         <div id="modalImage" class="mb-3"></div>
         <p id="modalContent"></p>
-        <div id="modalVideo"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
@@ -69,6 +68,28 @@
     </div>
   </div>
 </div>
+
+<!-- Modal untuk notifikasi sukses -->
+@if(session('success'))
+<div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content rounded">
+      <div class="modal-header">
+        <h5 class="modal-title">Berhasil</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        {{ session('success') }}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+@endif
 @endsection
 
 @section('styles')
@@ -80,34 +101,43 @@
     .action-btn:last-child {
         margin-right: 0;
     }
+
+    .modal-footer {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .modal-body {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
 </style>
 @endsection
 
 @section('scripts')
 <script>
   $('#articleModal').on('show.bs.modal', function (event) {
-    var button = $(event.relatedTarget); // Tombol yang klik
+    var button = $(event.relatedTarget); // Tombol yang diklik
     
     var title = button.data('title');
     var content = button.data('content');
     var image = button.data('image');
-    var video = button.data('video');
     
     var modal = $(this);
     modal.find('#modalTitle').text(title);
-    modal.find('#modalContent').text(content);
+    modal.find('#modalContent').html(content.replace(/\n/g, '<br>'));
 
     if (image) {
       modal.find('#modalImage').html('<img src="' + image + '" class="img-fluid rounded" alt="Gambar Artikel">');
     } else {
       modal.find('#modalImage').html('');
     }
-
-    if (video) {
-      modal.find('#modalVideo').html('<a href="' + video + '" target="_blank">' + video + '</a>');
-    } else {
-      modal.find('#modalVideo').html('');
-    }
   });
+
+  @if(session('success'))
+  $(document).ready(function() {
+    $('#successModal').modal('show');
+  });
+  @endif
 </script>
 @endsection

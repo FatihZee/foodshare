@@ -67,19 +67,6 @@
         >{{ old('content', $article->content) }}</textarea>
       </div>
 
-      {{-- URL Youtube --}}
-      <div class="col-12">
-        <label for="video_url" class="form-label" style="font-weight: 700;">Url Youtube</label>
-        <input
-          type="text"
-          class="form-control"
-          id="video_url"
-          name="video_url"
-          value="{{ old('video_url', $article->video_url) }}"
-          placeholder="Masukkan URL Youtube di sini..."
-        >
-      </div>
-
       {{-- Upload Gambar --}}
       <div class="col-12">
         <label for="image" class="form-label" style="font-weight: 700;">Upload Gambar</label>
@@ -92,11 +79,38 @@
 
       {{-- Tombol Submit --}}
       <div class="col-12 d-flex justify-content-center mt-4">
-        <button type="submit" class="btn btn-custom px-5 py-2">Update</button>
+        <button type="submit" class="btn btn-custom px-5 py-2" style="margin-bottom: 20px">Update</button>
       </div>
     </form>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Modal sukses -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 12px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="successModalLabel" style="font-size: 1.5rem;">Berhasil!</h5>
+      </div>
+      <div class="modal-body fs-5" style="text-align: justify; white-space: pre-wrap; line-height: 1.6;">
+        {{ session('success') }}
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <a href="{{ route('article.index') }}" class="btn btn-success">Oke</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if(session('success'))
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    successModal.show();
+  });
+</script>
+@endif
+
 </body>
 </html>

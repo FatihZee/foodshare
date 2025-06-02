@@ -12,11 +12,11 @@ class ProfileController extends Controller
     { 
         $role = Auth::user()->role;
         if ($role == 'admin') {
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/admin/dashboard');
         } elseif ($role == 'user') {
             return redirect()->intended('/user');
         } elseif ($role == 'donatur') {
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/donatur/dashboard');
         } else {
             return redirect()->intended('/sr');
         }

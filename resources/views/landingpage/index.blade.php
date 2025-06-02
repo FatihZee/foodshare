@@ -27,7 +27,7 @@
   <link href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="{{ asset('css/main.css') }}" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Dewi
@@ -36,6 +36,138 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+  <style>
+      .article-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        background-color: #ffffff;
+        height: 100%;
+    }
+
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .article-card-img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+
+    .article-card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .article-card-title {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 0;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+    }
+
+    .article-card:hover .article-card-title {
+        color: #e04314;
+    }
+
+    .btn-foodshare-orange {
+        background-color: #ff4a17;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 10px rgba(255, 74, 23, 0.3);
+    }
+
+    .btn-foodshare-orange:hover {
+        background-color: #e04314;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 74, 23, 0.4);
+    }
+
+    .btn-foodshare-dark {
+        background-color: #4a4a4a;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-foodshare-dark:hover {
+        background-color: #333333;
+        transform: translateY(-2px);
+    }
+
+    .button-group {
+        margin-top: 60px;
+        margin-bottom: 80px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .no-articles-message {
+        padding: 60px 0;
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
+
+    .container-fluid {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    @media (max-width: 767.98px) {
+        h1 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .article-card-img {
+            height: 220px !important;
+            width: 100% !important;
+            object-fit: cover !important;
+        }
+
+        .article-card-title {
+            font-size: 1.2rem;
+        }
+
+        .btn-foodshare-orange,
+        .btn-foodshare-dark {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+
+        .button-group {
+            margin-top: 40px;
+            margin-bottom: 60px;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+    }
+    </style>
 </head>
 
 <body class="index-page">
@@ -63,13 +195,27 @@
           <li class="dropdown"><a href="#"><span>{{ Auth::user()->name }}</span> <i
                 class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              @if (Auth::user()->role == 'admin')
-              <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+              @if (Auth::user()->role === 'admin')
+              <li><a href="{{ route('dashboard.admin') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'donatur')
+              <li><a href="{{ route('dashboard.donatur') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'user')
+              <li><a href="{{ route('user.index') }}">Dashboard</a></li>
+              @endif
+              @if (Auth::user()->role === 'sr')
+              <li><a href="{{ route('sr.dashboard') }}">Dashboard</a></li>
               @endif
               <li><a href="{{ route('donasi.create') }}">Donasi Makanan</a></li>
               <li><a href="{{ route('claims.create') }}">Claim Makanan</a></li>
               <li><a href="{{ route('wishlist.list') }}">Wishlist</a></li>
+              @if (Auth::user()->role === 'admin')
+              <li><a href="{{ route('article.verification') }}">Artikel</a></li>
+              @endif
+              @if (Auth::user()->role === 'user')
               <li><a href="{{ route('article.index') }}">Artikel</a></li>
+              @endif
               <li><a href="{{ route('logout') }}"
                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
               </li>
@@ -122,14 +268,17 @@
               <div class="col-md-4 mb-4">
                 <div class="card shadow">
                   <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">{{ $donation->food_name }}</h6>
+                    <h6 class="m-0 font-weight-bold text-primary">{{ $donation->food_name }}
+                    </h6>
                   </div>
                   <div class="card-body">
                     <p><strong>Donatur:</strong> {{ $donation->donor_name }}</p>
                     <p><strong>Jumlah:</strong> {{ $donation->quantity }}</p>
 
                     @php
-                    $kategoriMakanan = $kategori->where('id', $donation->category_id)->first();
+                    $kategoriMakanan = $kategori
+                    ->where('id', $donation->category_id)
+                    ->first();
                     @endphp
 
                     @if ($kategoriMakanan)
@@ -146,7 +295,8 @@
                       <input type="hidden" name="donation_id" value="{{ $donation->id }}">
                       <input type="hidden" name="status" value="pending">
                       <input type="hidden" name="claim_time" value="{{ now() }}">
-                      <button type="submit" class="btn btn-success btn-block">Klaim Makanan</button>
+                      <button type="submit" class="btn btn-success btn-block">Klaim
+                        Makanan</button>
                     </form>
                     @endauth
 
@@ -228,154 +378,151 @@
 
         </section><!-- /Stats Section -->
 
-        <!-- Services Section -->
+    </section>
+    
+    <!-- Articles Section -->
 
-        <section id="article" class="services section">
+    <section id="article" class="services section">
+  
 
-          <!-- Section Title -->
-          <div class="container section-title" data-aos="fade-up">
-            <p>Article<br></p>
-            <!-- Daftar Artikel -->
-            <div class="row">
-              @forelse ($articles as $article)
-              <div class="col-md-4 mb-4">
-                <div class="card shadow-sm">
-                  <div class="card-wrapper">
-                    <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
-                    <div class="card-body d-flex flex-column">
-                      <h5 class="card-title">{{ $article->title }}</h5>
+  <div class="container section-title" data-aos="fade-up">
+    <p>Article<br></p>
+ <div class="row justify-content-center">
+        @forelse ($articles as $article)
+            <div class="col-md-6 col-lg-4 mb-5">
+                <a href="{{ route('article.show', $article->id) }}" class="text-decoration-none">
+                    <div class="card article-card h-100">
+                        <img src="{{ asset('storage/' . $article->image) }}" class="article-card-img" alt="Image">
+                        <div class="card-body article-card-body">
+                            <h5 class="article-card-title">{{ $article->title }}</h5>
+                        </div>
                     </div>
-                  </div>
+                </a>
+            </div>
+        @empty
+            <div class="col-12 text-center no-articles-message">
+                <p>Belum ada artikel yang tersedia saat ini. Yuk, jadi yang pertama berbagi inspirasi!</p>
+            </div>
+        @endforelse
+    </div>
+
+    <!-- Contact Section -->
+    <section id="rating" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <p>Reviews</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            {{-- Rating Cards --}}
+            @foreach ($ratings as $rating)
+            <div class="card mb-3">
+              <div class="card-body">
+                <h5 class="card-title">{{ $rating->user->name ?? 'Anonymous' }}</h5>
+                <span class="card-text">{{ $rating->comment }}</span>
+                <div class="stars">
+                  @for ($i = 0; $i < $rating->rating; $i++)
+                    <i class="bi bi-star-fill star-orange"></i>
+                    @endfor
+                    @for ($i = $rating->rating; $i < 5; $i++) <i class="bi bi-star star-grey"></i>
+                      @endfor
                 </div>
               </div>
-              @empty
-              <div class="col-12 text-center py-4">
-                <p class="text-muted">No articles available.</p>
-              </div>
-              @endforelse
-              <h2></h2>
-            </div><!-- End Section Title -->
+            </div>
+            @endforeach
+            {{-- End Rating Cards --}}
+          </div>
 
-        </section>
+          <div class="col-lg-6">
+            <form class="user" action="{{ route('app_rating.store') }}" method="POST" class="php-email-form"
+              data-aos="fade-up" data-aos-delay="500">
+              @csrf
 
-        <!-- Contact Section -->
-        <section id="rating" class="contact section">
-
-          <!-- Section Title -->
-          <div class="container section-title" data-aos="fade-up">
-            <p>Reviews</p>
-          </div><!-- End Section Title -->
-
-          <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-4">
-              <div class="col-lg-6">
-                {{-- Rating Cards --}}
-                @foreach ($ratings as $rating)
-                <div class="card mb-3">
-                  <div class="card-body">
-                    <h5 class="card-title">{{ $rating->user->name ?? 'Anonymous' }}</h5>
-                    <span class="card-text">{{ $rating->comment }}</span>
-                    <div class="stars">
-                      @for ($i = 0; $i < $rating->rating; $i++)
-                        <i class="bi bi-star-fill star-orange"></i>
-                        @endfor
-                        @for ($i = $rating->rating; $i < 5; $i++) <i class="bi bi-star star-grey"></i>
-                          @endfor
-                    </div>
-                  </div>
+              <div class="row gy-4">
+                <div class="col-md-12">
+                  <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment"></textarea>
                 </div>
-                @endforeach
-                {{-- End Rating Cards --}}
+
+                <div class="col-md-12">
+                  <select name="rating" class="form-control" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★</option>
+                    <option value="3">★★★</option>
+                    <option value="2">★★</option>
+                    <option value="1">★</option>
+                  </select>
+                </div>
               </div>
-
-              <div class="col-lg-6">
-                <form class="user" action="{{ route('app_rating.store') }}" method="POST" class="php-email-form"
-                  data-aos="fade-up" data-aos-delay="500">
-                  @csrf
-
-                  <div class="row gy-4">
-                    <div class="col-md-12">
-                      <textarea class="form-control" name="comment" rows="4" placeholder="Your Comment"
-                        required></textarea>
-                    </div>
-
-                    <div class="col-md-12">
-                      <select name="rating" class="form-control" required>
-                        <option value="">Select Rating</option>
-                        <option value="5">★★★★★</option>
-                        <option value="4">★★★★</option>
-                        <option value="3">★★★</option>
-                        <option value="2">★★</option>
-                        <option value="1">★</option>
-                      </select>
-                    </div>
-                  </div>
-                  <button class="btn btn-primary btn-user"
-                    style="margin-top: 1rem; width: 100%; background-color: #ff4a17" type="submit">Send
-                    Message</button>
-                </form>
-              </div>
-            </div>
+              <button class="btn btn-primary btn-user" style="margin-top: 1rem; width: 100%; background-color: #ff4a17"
+                type="submit">Send
+                Message</button>
+            </form>
           </div>
+        </div>
+      </div>
 
-          <!-- End Contact Form -->
+      <!-- End Contact Form -->
 
+      </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">FOODSHARE</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>KELOMPOK 362</p>
+            <p>Bojongsoang, Bandung</p>
+            <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
           </div>
-
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
           </div>
+        </div>
 
-        </section><!-- /Contact Section -->
+        <div class="container copyright text-center mt-4">
+          <p>© <span>Copyright</span></p>
+          <div class="credits">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a
+              href=“https://themewagon.com>ThemeWagon </div> </div> </footer> <!-- Scroll Top -->
+              <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+                  class="bi bi-arrow-up-short"></i></a>
 
-      </main>
+              <!-- Preloader -->
+              <div id="preloader"></div>
 
-      <footer id="footer" class="footer dark-background">
+              <!-- Vendor JS Files -->
+              <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+              <script src="{{ asset('vendor/php-email-form/validate.js') }}"></script>
+              <script src="{{ asset('vendor/aos/aos.js') }}"></script>
+              <script src="{{ asset('vendor/glightbox/js/glightbox.min.js') }}"></script>
+              <script src="{{ asset('vendor/purecounter/purecounter_vanilla.js') }}"></script>
+              <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
+              <script src="{{ asset('vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
+              <script src="{{ asset('vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
 
-        <div class="container footer-top">
-          <div class="row gy-4">
-            <div class="col-lg-4 col-md-6 footer-about">
-              <a href="index.html" class="logo d-flex align-items-center">
-                <span class="sitename">FOODSHARE</span>
-              </a>
-              <div class="footer-contact pt-3">
-                <p>KELOMPOK 362</p>
-                <p>Bojongsoang, Bandung</p>
-                <p><strong>Email:</strong> <span>klp362@gmail.com</span></p>
-              </div>
-              <div class="social-links d-flex mt-4">
-                <a href=""><i class="bi bi-twitter-x"></i></a>
-                <a href=""><i class="bi bi-facebook"></i></a>
-                <a href=""><i class="bi bi-instagram"></i></a>
-                <a href=""><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-
-            <div class="container copyright text-center mt-4">
-              <p>© <span>Copyright</span></p>
-              <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you've purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a
-                  href=“https://themewagon.com>ThemeWagon </div> </div> </footer> <!-- Scroll Top -->
-                  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-                      class="bi bi-arrow-up-short"></i></a>
-
-                  <!-- Preloader -->
-                  <div id="preloader"></div>
-
-                  <!-- Vendor JS Files -->
-                  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-                  <script src="{{ asset('vendor/php-email-form/validate.js') }}"></script>
-                  <script src="{{ asset('vendor/aos/aos.js') }}"></script>
-                  <script src="{{ asset('vendor/glightbox/js/glightbox.min.js') }}"></script>
-                  <script src="{{ asset('vendor/purecounter/purecounter_vanilla.js') }}"></script>
-                  <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
-                  <script src="{{ asset('vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
-                  <script src="{{ asset('vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
-
-                  <!-- Main JS File -->
-                  <script src="{{ asset('js/main.js') }}"></script>
+              <!-- Main JS File -->
+              <script src="{{ asset('js/main.js') }}"></script>
 
 </body>
 
