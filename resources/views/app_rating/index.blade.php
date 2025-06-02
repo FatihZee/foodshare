@@ -2,7 +2,10 @@
 @section('content')
 <div class="container">
     <h1>Daftar Rating Aplikasi</h1>
-    <a href="{{ route('app_rating.create') }}" class="btn btn-success mb-3">Beri Rating</a>
+    @if (Auth::user()->role != 'admin')
+        <a href="{{ route('app_rating.create') }}" class="btn btn-success mb-3">Beri Rating</a>    
+    @endif
+    
     <table class="table table-bordered">
         <thead>
             <tr>
