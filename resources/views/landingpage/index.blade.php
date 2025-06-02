@@ -27,7 +27,7 @@
   <link href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="{{ asset('css/main.css') }}" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Dewi
@@ -36,6 +36,138 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+  <style>
+      .article-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        background-color: #ffffff;
+        height: 100%;
+    }
+
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .article-card-img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+
+    .article-card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .article-card-title {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 0;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+    }
+
+    .article-card:hover .article-card-title {
+        color: #e04314;
+    }
+
+    .btn-foodshare-orange {
+        background-color: #ff4a17;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 10px rgba(255, 74, 23, 0.3);
+    }
+
+    .btn-foodshare-orange:hover {
+        background-color: #e04314;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 74, 23, 0.4);
+    }
+
+    .btn-foodshare-dark {
+        background-color: #4a4a4a;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-foodshare-dark:hover {
+        background-color: #333333;
+        transform: translateY(-2px);
+    }
+
+    .button-group {
+        margin-top: 60px;
+        margin-bottom: 80px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .no-articles-message {
+        padding: 60px 0;
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
+
+    .container-fluid {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    @media (max-width: 767.98px) {
+        h1 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .article-card-img {
+            height: 220px !important;
+            width: 100% !important;
+            object-fit: cover !important;
+        }
+
+        .article-card-title {
+            font-size: 1.2rem;
+        }
+
+        .btn-foodshare-orange,
+        .btn-foodshare-dark {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+
+        .button-group {
+            margin-top: 40px;
+            margin-bottom: 60px;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+    }
+    </style>
 </head>
 
 <body class="index-page">
@@ -74,7 +206,12 @@
               <li><a href="{{ route('donasi.create') }}">Donasi Makanan</a></li>
               <li><a href="{{ route('claims.create') }}">Claim Makanan</a></li>
               <li><a href="{{ route('wishlist.list') }}">Wishlist</a></li>
+              @if (Auth::user()->role === 'admin')
+              <li><a href="{{ route('article.verification') }}">Artikel</a></li>
+              @endif
+              @if (Auth::user()->role === 'user')
               <li><a href="{{ route('article.index') }}">Artikel</a></li>
+              @endif
               <li><a href="{{ route('logout') }}"
                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
               </li>
@@ -238,35 +375,32 @@
         </section><!-- /Stats Section -->
 
     </section>
-    <!-- Services Section -->
+    
+    <!-- Articles Section -->
 
     <section id="article" class="services section">
+  
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <p>Article<br></p>
-        <!-- Daftar Artikel -->
-        <div class="row">
-          @forelse ($articles as $article)
-          <div class="col-md-4 mb-4">
-            <div class="card shadow-sm">
-              <div class="card-wrapper">
-                <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">{{ $article->title }}</h5>
-                </div>
-              </div>
+  <div class="container section-title" data-aos="fade-up">
+    <p>Article<br></p>
+ <div class="row justify-content-center">
+        @forelse ($articles as $article)
+            <div class="col-md-6 col-lg-4 mb-5">
+                <a href="{{ route('article.show', $article->id) }}" class="text-decoration-none">
+                    <div class="card article-card h-100">
+                        <img src="{{ asset('storage/' . $article->image) }}" class="article-card-img" alt="Image">
+                        <div class="card-body article-card-body">
+                            <h5 class="article-card-title">{{ $article->title }}</h5>
+                        </div>
+                    </div>
+                </a>
             </div>
-          </div>
-          @empty
-          <div class="col-12 text-center py-4">
-            <p class="text-muted">No articles available.</p>
-          </div>
-          @endforelse
-          <h2></h2>
-        </div><!-- End Section Title -->
-
-    </section>
+        @empty
+            <div class="col-12 text-center no-articles-message">
+                <p>Belum ada artikel yang tersedia saat ini. Yuk, jadi yang pertama berbagi inspirasi!</p>
+            </div>
+        @endforelse
+    </div>
 
     <!-- Contact Section -->
     <section id="rating" class="contact section">

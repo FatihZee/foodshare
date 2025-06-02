@@ -17,9 +17,10 @@ class Article extends Model
         'user_id',
         "title",
         "content",
-        "image"
+        "image",
+        "is_verified"
     ];
     public function user(): BelongsTo {
-        return $this->belongsTo(User::Class);
+        return $this->belongsTo(User::class);
     }
 }
