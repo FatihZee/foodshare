@@ -68,22 +68,19 @@
 </head>
 
 
-
 <body id="page-top">
 
     <!-- Page Wrapper -->
     <div id="wrapper">
 
         <!-- Sidebar -->
-        @php
-            $user = Auth::user();
-        @endphp
 
-        @if ($user->role != 'user' && $user->role != 'sr')
+        @if (Auth::check() && Auth::user()->role != 'user' && Auth::user()->role != 'sr')
             @include('layouts.sidebar')
         @else
             @include('layouts.sidebarUser')
         @endif
+
 
         <!-- End of Sidebar -->
 
