@@ -68,20 +68,19 @@
 </head>
 
 
-
 <body id="page-top">
 
     <!-- Page Wrapper -->
     <div id="wrapper">
 
         <!-- Sidebar -->
-        @php
-            $user = Auth::user();
-        @endphp
 
-        @if ($user->role != 'user' && $user->role != 'sr')
+        @if (Auth::check() && Auth::user()->role != 'user' && Auth::user()->role != 'sr')
             @include('layouts.sidebar')
+        @else
+            @include('layouts.sidebarUser')
         @endif
+
 
         <!-- End of Sidebar -->
 
@@ -151,33 +150,34 @@
         </div>
     </div>
 
-   <!-- Article Detail Modal -->
-<div class="modal fade" id="articleModal" tabindex="-1" role="dialog" aria-labelledby="articleModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-    
-      <div class="modal-header">
-        <h5 class="modal-title" id="articleModalLabel">Detail Artikel</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
+    <!-- Article Detail Modal -->
+    <div class="modal fade" id="articleModal" tabindex="-1" role="dialog" aria-labelledby="articleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
 
-      <div class="modal-body">
-        <h4 id="modalTitle" class="mb-3" style="font-weight: 700; color: #2c3e50;"></h4>
-        <p id="modalContent" style="line-height: 1.6; font-size: 1rem; color: #444;"></p>
-        <div id="modalImage" class="mb-4"></div>
-        <div id="modalVideo"></div>
-      </div>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="articleModalLabel">Detail Artikel</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-      </div>
-    
+                <div class="modal-body">
+                    <h4 id="modalTitle" class="mb-3" style="font-weight: 700; color: #2c3e50;"></h4>
+                    <p id="modalContent" style="line-height: 1.6; font-size: 1rem; color: #444;"></p>
+                    <div id="modalImage" class="mb-4"></div>
+                    <div id="modalVideo"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                </div>
+
+            </div>
+        </div>
     </div>
-  </div>
-</div>
-    
+
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
@@ -189,7 +189,7 @@
     <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
 
-@yield('scripts')
+    @yield('scripts')
 
 </body>
 

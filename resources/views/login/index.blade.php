@@ -233,15 +233,16 @@
                                     @csrf
 
                                     <div class="form-group mb-3">
-                                        <input dusk="phone" id="phone" type="number" name="phone" class="form-control form-control-user"
-                                               placeholder="Enter Phone Number..." required value="{{ old('phone') }}">
+                                        <input id="phone" type="text" name="phone" class="form-control form-control-user"
+       placeholder="Enter Phone Number..." required value="{{ old('phone') }}">
+
                                         @error('phone')
                                         <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
 
                                     <div class="form-group mb-3">
-                                        <input dusk= "password" id="password" type="password" name="password" class="form-control form-control-user"
+                                        <input id="password" type="password" name="password" class="form-control form-control-user"
                                                placeholder="Enter Password..." required>
                                         @error('password')
                                         <small class="text-danger">{{ $message }}</small>
@@ -255,7 +256,7 @@
                                         </div>
                                     </div>
 
-                                    <button dusk="login-button" type="submit" class="btn btn-primary btn-user btn-block">
+                                    <button type="submit" class="btn btn-primary btn-user btn-block">
                                         Sign in
                                     </button>
                                 </form>

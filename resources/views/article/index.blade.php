@@ -1,135 +1,210 @@
 @extends('layouts.app')
 @section('content')
 
-<!-- Tambahkan Google Fonts dan styling langsung di sini -->
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-  body {
-    font-family: 'Poppins', sans-serif;
-  }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8f9fa;
+    }
 
-  .card-title {
-    font-weight: 600;
-    transition: color 0.3s ease; 
-    border-radius: 30px;
-  }
+    h1 {
+        text-align: center;
+        color: #ff4a17;
+        font-weight: 700;
+        margin-top: 60px;
+        margin-bottom: 50px;
+        font-size: 2.8rem;
+        letter-spacing: 0.5px;
+    }
 
-  .btn {
-    font-weight: 500;
-  }
+    .article-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        background-color: #ffffff;
+        height: 100%;
+    }
 
-  /* Styling untuk h1 */
-  h1 {
-    text-align: center;
-    color: #ff4a17;
-    font-weight: 600;
-    margin-top: 50px;
-    margin-bottom: 40px; 
-  }
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
 
-  /* Styling untuk tombol tambah artikel */
-  .btn-custom-orange {
-    background-color: #ff4a17;
-    color: white;
-    border: none;
-    padding: 12px 32px;
-    font-size: 18px;
-    border-radius: 8px;
-  }
+    .article-card-img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
 
-  .btn-custom-orange:hover {
-    background-color: #e04314;
-  }
+    .article-card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
 
-  .btn-custom-grey {
-    background-color: #444444;
-    color: white;
-    border: none;
-    padding: 12px 32px;
-    font-size: 18px;
-    border-radius: 8px;
-  }
+    .article-card-title {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 0;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+    }
 
-  .btn-custom-grey:hover {
-    background-color: #444444;
-  }
+    .article-card:hover .article-card-title {
+        color: #e04314;
+    }
 
+    .btn-foodshare-orange {
+        background-color: #ff4a17;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 10px rgba(255, 74, 23, 0.3);
+    }
 
-  /* Menambahkan jarak bawah untuk tombol */
-  .add-article-btn {
-    margin-top: 30px;
-    text-align: center;
-  }
+    .btn-foodshare-orange:hover {
+        background-color: #e04314;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 74, 23, 0.4);
+    }
 
-  /* Membungkus card dan tombol agar tombol berada di bawah card */
-  .articles-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 20px; 
-  }
+    .btn-foodshare-dark {
+        background-color: #4a4a4a;
+        color: white;
+        border: none;
+        padding: 14px 38px;
+        font-size: 1.15rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
 
-  /* Styling hover pada card */
-  .card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer; 
-  }
+    .btn-foodshare-dark:hover {
+        background-color: #333333;
+        transform: translateY(-2px);
+    }
 
-  .card:hover {
-    transform: translateY(-5px); 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
-  }
+    .button-group {
+        margin-top: 60px;
+        margin-bottom: 80px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
 
-  /* Membungkus gambar dan konten card */
-  .card-wrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-  }
+    .no-articles-message {
+        padding: 60px 0;
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
 
-  .card-img-top {
-    height: 200px;
-    object-fit: cover;
-  }
+    .container-fluid {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
 
-  /* Membatasi hover hanya untuk gambar dan konten card, bukan judul */
-  .card-wrapper:hover .card-title {
-    color: #e04314; 
-  }
+    @media (max-width: 767.98px) {
+        h1 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
 
+        .article-card-img {
+            height: 220px !important;
+            width: 100% !important;
+            object-fit: cover !important;
+        }
+
+        .article-card-title {
+            font-size: 1.2rem;
+        }
+
+        .btn-foodshare-orange,
+        .btn-foodshare-dark {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+
+        .button-group {
+            margin-top: 40px;
+            margin-bottom: 60px;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+    }
 </style>
 
-<h1>Jelajahi Artikel Inspiratif di FoodShare!</h1>
+<div class="container-fluid">
+    <h1>Jelajahi Artikel Inspiratif di FoodShare!</h1>
 
-<div class="articles-wrapper">
-  <!-- Daftar Artikel -->
-  <div class="row">
-    @forelse ($articles as $article)
-      <div class="col-md-4 mb-4">
-        <div class="card shadow-sm">
-          <div class="card-wrapper">
-            <img src="{{ asset('storage/' . $article->image) }}" class="card-img-top" alt="Image">
-            <div class="card-body d-flex flex-column">
-                <a href="{{ route('article.show', $article->id) }}" class="text-decoration-none text-dark">
-                <h5 class="card-title">{{ $article->title }}</h5>
+    <div class="row justify-content-center">
+        @forelse ($articles as $article)
+            <div class="col-md-6 col-lg-4 mb-5">
+                <a href="{{ route('article.show', $article->id) }}" class="text-decoration-none">
+                    <div class="card article-card h-100">
+                        <img src="{{ asset('storage/' . $article->image) }}" class="article-card-img" alt="Image">
+                        <div class="card-body article-card-body">
+                            <h5 class="article-card-title">{{ $article->title }}</h5>
+                        </div>
+                    </div>
                 </a>
             </div>
-          </div>
-        </div>
-      </div>
-    @empty
-      <div class="col-12 text-center py-4">
-        <p class="text-muted">No articles available.</p>
-      </div>
-    @endforelse
-  </div>
+        @empty
+            <div class="col-12 text-center no-articles-message">
+                <p>Belum ada artikel yang tersedia saat ini. Yuk, jadi yang pertama berbagi inspirasi!</p>
+            </div>
+        @endforelse
+    </div>
 
-  <div class="d-flex justify-content-center mt-5">
-    <a href="{{ route('article.create') }}" class="btn btn-custom-orange me-10">Tambah Artikel</a>
-    <a href="{{ route('article.usermanage') }}" class="btn btn-custom-grey">Lihat Daftar Article</a>
-  </div>
-
+    <div class="button-group">
+        <a href="{{ route('article.create') }}" class="btn btn-foodshare-orange">Tambah Artikel Baru</a>
+        <a href="{{ route('article.usermanage') }}" class="btn btn-foodshare-dark">Lihat Daftar Artikel Saya</a>
+    </div>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center" style="border-radius: 15px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 fw-bold fs-3" id="successModalLabel" style="font-weight: 800;">Berhasil!</h5>
+      </div>
+      <div class="modal-body fs-5 fw-bold" style="font-size: 1.25rem;">
+        {{ session('success') }}
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <a href="{{ route('article.index') }}" class="btn btn-success px-4 py-2" style="border-radius: 30px; font-weight: 600;">
+          Oke
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (session('success'))
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    successModal.show();
+  });
+</script>
+@endif
 
 @endsection

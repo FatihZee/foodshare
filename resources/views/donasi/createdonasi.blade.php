@@ -5,6 +5,16 @@
         <div class=""></div> Lihat Data Donasi
 </a></h1>
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+            {{ $error }}
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="card o-hidden border-0 shadow-lg">
     <div class="card-body p-0">
         <div>
